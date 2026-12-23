@@ -1,1 +1,1 @@
-Nikhil Duttaroy builds frontends, leads a team, and picks up backend work too. Doors to a profile, a video player and receipts.
+Nikhil Duttaroy leads a frontend team at Juspay, and at Jio cut a 15-second load to 1. Below: three doors to a player, a profile and receipts.

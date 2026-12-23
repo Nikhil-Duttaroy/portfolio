@@ -84,7 +84,8 @@ export function ViewShell({
             the facts and the final say are mine. Try{" "}
             <Link href={first.href}>{first.name}</Link>, made with {first.skill}, or{" "}
             <Link href={second.href}>{second.name}</Link>, made with{" "}
-            {second.skill}.
+            {second.skill}. There&apos;s also <Link href="/terminal">a terminal</Link>{" "}
+            and <Link href="/original">the original site</Link>.
           </p>
         </footer>
       </div>

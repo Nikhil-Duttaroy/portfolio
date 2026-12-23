@@ -78,6 +78,15 @@ export function CareerPlayer() {
 
   useFrames(running, (seconds) => setTime((t) => Math.min(t + seconds, END)));
 
+  // The front page's door says "play", so the click that opened this page also
+  // starts the film, once the door has finished growing.
+  useEffect(() => {
+    const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (window.location.hash !== "#play" || calm) return;
+    const timer = setTimeout(() => setWantsPlay(true), 1100);
+    return () => clearTimeout(timer);
+  }, []);
+
   const togglePlay = () => {
     if (ended) setTime(0);
     setWantsPlay(!playing);

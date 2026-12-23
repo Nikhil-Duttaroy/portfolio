@@ -45,7 +45,7 @@
 }
 
 ::view-transition-group(.morph-player) {
-  background: var(--ch-stream);
+  background: var(--pl-pop);
 }
 
 ::view-transition-group(.morph-receipts) {

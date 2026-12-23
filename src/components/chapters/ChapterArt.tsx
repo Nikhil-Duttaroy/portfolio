@@ -155,9 +155,13 @@ const captions = [
   { from: 15, text: "That was the wait before." },
 ];
 
-function WatchArt({ at }: ArtProps) {
+/** `small` puts the two next to each other and leaves out the subtitles. */
+export function WatchArt({ at, small }: ArtProps & { small?: boolean }) {
   return (
-    <div className={styles.race} aria-hidden="true">
+    <div
+      className={`${styles.race} ${small ? styles.small : ""}`}
+      aria-hidden="true"
+    >
       {loads.map(({ label, seconds }) => {
         const loaded = at >= seconds;
         return (
@@ -167,7 +171,7 @@ function WatchArt({ at }: ArtProps) {
               {loaded ? (
                 <g className={styles.enter} style={enter(at, seconds - 0.01)}>
                   <rect width="320" height="180" fill="var(--art-sky)" />
-                  <circle cx="262" cy="66" r="17" fill="var(--pl-pop)" />
+                  <circle cx="234" cy="58" r="17" fill="var(--pl-pop)" />
                   <path
                     d="M0 146 60 94l46 36 64-76 56 65 40-32 54 43v50H0z"
                     fill="var(--art-hill)"
@@ -175,7 +179,7 @@ function WatchArt({ at }: ArtProps) {
                   <path d="M0 158h320v22H0z" fill="var(--pl-ink)" />
                   <circle
                     className={styles.runner}
-                    cx="70"
+                    cx="96"
                     cy="147"
                     r="11"
                     fill="var(--ch-stream)"
@@ -201,14 +205,16 @@ function WatchArt({ at }: ArtProps) {
             <p>
               <span>{label}</span>
               <b>{Math.min(at, seconds).toFixed(1)} s</b>
-              <span>{loaded ? "Playing" : "Loading"}</span>
+              {!small && <span>{loaded ? "Playing" : "Loading"}</span>}
             </p>
           </div>
         );
       })}
-      <p className={styles.caption}>
-        {captions.findLast(({ from }) => at >= from)?.text}
-      </p>
+      {!small && (
+        <p className={styles.caption}>
+          {captions.findLast(({ from }) => at >= from)?.text}
+        </p>
+      )}
     </div>
   );
 }
