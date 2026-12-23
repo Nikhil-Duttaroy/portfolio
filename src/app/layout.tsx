@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
+import dynamic from "next/dynamic";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { Visited } from "@/components/motion/Visited";
-import { PalettePicker } from "@/components/PalettePicker";
 import { NAME, SITE } from "@/content/share";
 import "./globals.css";
 import "./palettes.css";
@@ -14,6 +14,15 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image" },
 };
 
+// For choosing colours while developing. Importing it behind this check keeps
+// its code out of the built site.
+const PalettePicker =
+  process.env.NODE_ENV === "development"
+    ? dynamic(() =>
+        import("@/components/PalettePicker").then((file) => file.PalettePicker)
+      )
+    : null;
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -24,7 +33,7 @@ export default function RootLayout({
       <body className="antialiased">
         {children}
         <Visited />
-        {process.env.NODE_ENV === "development" && <PalettePicker />}
+        {PalettePicker && <PalettePicker />}
         <GoogleAnalytics gaId={`${process.env.NEXT_PUBLIC_GA_ID}`} />
       </body>
     </html>
