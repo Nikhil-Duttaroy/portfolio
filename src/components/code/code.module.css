@@ -1,0 +1,36 @@
+/* A view can set --code-bg, --code-ink and --code-dim. */
+.code {
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--code-bg, var(--pl-ink));
+  color: var(--code-ink, var(--pl-paper));
+  font-family: var(--code-font, ui-monospace), Menlo, Consolas, monospace;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.code figcaption {
+  padding: 14px 20px 0;
+  font-weight: 700;
+}
+
+/* The browser gives both of these a font of their own. */
+.code :is(pre, code) {
+  font-family: inherit;
+}
+
+.code pre {
+  overflow-x: auto;
+  padding: 10px 20px 20px;
+}
+
+.code pre:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: -5px;
+  border-radius: 14px;
+}
+
+.code i {
+  color: var(--code-dim, color-mix(in oklab, currentColor, transparent 28%));
+  font-style: normal;
+}
