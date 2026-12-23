@@ -1,64 +1,25 @@
-import type { Metadata, Viewport } from "next";
-import { Fira_Code, Geist, Geist_Mono } from "next/font/google";
-import "./globals.css";
+import type { Metadata } from "next";
 import { GoogleAnalytics } from "@next/third-parties/google";
+import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-const Fira = Fira_Code({
-  variable: "--font-fira",
-  subsets: ["latin"],
-});
+const description =
+  "Frontend engineer at Juspay, leading a team of 9–10 and picking up backend work too. Shoppable video, live streaming and expense apps.";
 
 export const metadata: Metadata = {
-  title: "Nikhil Duttaroy",
-  description: "Nikhil Duttaroy's Portfolio website as a Software Developer",
-  keywords: [
-    "Nikhil Duttaroy",
-    "Nikhil",
-    "Duttaroy",
-    "Software Developer",
-    "Front End Developer",
-    "Portfolio",
-    "Website",
-    "Personal Website",
-    "React",
-    "Next.js",
-    "Tailwind CSS",
-    "TypeScript",
-    "JavaScript",
-  ],
+  metadataBase: new URL("https://nikhilduttaroy.netlify.app"),
+  title: {
+    default: "Nikhil Duttaroy, frontend engineer",
+    template: "%s | Nikhil Duttaroy",
+  },
+  description,
   openGraph: {
-    title: "Nikhil Duttaroy",
-    description: "Nikhil Duttaroy's Portfolio website",
+    title: "Nikhil Duttaroy, frontend engineer",
+    description,
     type: "website",
-    url: "https://www.nikhilduttaroy.com",
+    url: "/",
     siteName: "Nikhil Duttaroy",
-    //get a hosted image and add it here
-    // images: [
-    //   {
-    //     url: "dummy image",
-    //     width: 800,
-    //     height: 600,
-    //     alt: "Nikhil Duttaroy",
-    //   },
-    // ],
     locale: "en_IN",
   },
-};
-
-const Viewport: Viewport = {
-  width: "device-width",
-  initialScale: 1,
-  maximumScale: 1,
-  userScalable: false,
 };
 
 export default function RootLayout({
@@ -68,9 +29,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body
-        className={`${Fira.className} ${geistSans.className} ${geistMono.className} antialiased`}
-      >
+      <body className="antialiased">
         {children}
         <GoogleAnalytics gaId={`${process.env.NEXT_PUBLIC_GA_ID}`} />
       </body>
