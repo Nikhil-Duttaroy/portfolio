@@ -35,11 +35,11 @@ export const techStack = [
     name: "TypeScript",
   },
   {
-    icons: <SiRescript size={20} />,
+    icons: <SiRescript size={20} aria-hidden="true" />,
     name: "ReScript",
   },
   {
-    icons: <SiHaskell size={20} />,
+    icons: <SiHaskell size={20} aria-hidden="true" />,
     name: "Haskell",
   },
   {
@@ -63,7 +63,7 @@ export const techStack = [
     name: "Tailwind CSS",
   },
   {
-    icons: <SiRedux size={20} />,
+    icons: <SiRedux size={20} aria-hidden="true" />,
     name: "Redux",
   },
   {
@@ -75,11 +75,11 @@ export const techStack = [
     name: "Docker",
   },
   {
-    icons: <SiJenkins size={20} />,
+    icons: <SiJenkins size={20} aria-hidden="true" />,
     name: "Jenkins",
   },
   {
-    icons: <SiClaude size={20} />,
+    icons: <SiClaude size={20} aria-hidden="true" />,
     name: "Claude",
   },
 ];

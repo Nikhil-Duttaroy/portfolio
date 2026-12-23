@@ -8,10 +8,10 @@ interface CardTitleProps {
 
 const CardTitle = ({ title, icon: Icon, size = 24 }: CardTitleProps) => {
   return (
-    <h1 className="text-primaryForeground font-bold text-lg flex items-center gap-2 self-center ">
+    <h2 className="text-primaryForeground font-bold text-lg flex items-center gap-2 self-center ">
       <Icon className="text-primaryAccent" size={size} />
       {title}
-    </h1>
+    </h2>
   );
 };
 

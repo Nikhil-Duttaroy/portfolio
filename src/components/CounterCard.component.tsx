@@ -16,10 +16,16 @@ const CounterCard = ({ count, icon: Icon, label }: CounterCardProps) => {
       type="counter"
     >
       <div className="flex justify-center items-center gap-2">
-        <h1 className="text-7xl">{count}</h1>
+        <p className="text-7xl">{count}</p>
         <CalendlyEmbed
           url="https://calendly.com/nsdr2000/30min"
-          text={<FaPlus className="text-primaryAccent" />}
+          text={
+            <FaPlus
+              className="text-primaryAccent"
+              role="img"
+              title="Schedule a call"
+            />
+          }
         />
       </div>
       <span className="flex justify-center items-center gap-2 text-sm">
