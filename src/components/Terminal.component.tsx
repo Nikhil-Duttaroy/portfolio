@@ -97,9 +97,11 @@ export function Terminal() {
         if (project?.githubLink) {
           window.open(project?.githubLink, "_blank");
           output = `Redirecting to ${project.name} GitHub page...`;
-        } else {
+        } else if (project?.siteLink) {
           window.open(project?.siteLink, "_blank");
           output = `Redirecting to ${project.name} `;
+        } else {
+          output = `${project.name}: ${project.description}`;
         }
         break;
 

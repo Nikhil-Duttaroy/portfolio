@@ -2,6 +2,7 @@ import TextCollabo from "../../public/assets/TextCollabo.png";
 import ShoppersLoop from "../../public/assets/Shoopers.png";
 import YoutubeClone from "../../public/assets/Youtube.png";
 import Portfolio from "../../public/assets/Portfolio.png";
+import ExpenseManagement from "../../public/assets/ExpenseManagement.png";
 import JioStream from "../../public/assets/JioStream.png";
 import JioWatch from "../../public/assets/JioWatch.png";
 import ShortUrl from "../../public/assets/ShortUrl.png";
@@ -67,6 +68,15 @@ export const personalProjectDetails = [
 export const professionalProjectDetails = [
   {
     id: 1,
+    name: "Expense Management",
+    description:
+      "Took Juspay's expense app from zero to live in 1.5 months, leading the frontend team. Covers claims, travel and virtual cards on web and mobile.",
+    imgLink: ExpenseManagement,
+    siteLink: "",
+    githubLink: "",
+  },
+  {
+    id: 2,
     name: "JioStream",
     description:
       "A Video commerce platform for creating shoppable videos for brands and influencers. Developed and maintained web applications and websites.",
@@ -75,7 +85,7 @@ export const professionalProjectDetails = [
     githubLink: "",
   },
   {
-    id: 2,
+    id: 3,
     name: "JioGames Watch",
     description:
       "A content SaaS application for streaming games and watching live streams. Developed and improved performance for mobile and web platforms.",

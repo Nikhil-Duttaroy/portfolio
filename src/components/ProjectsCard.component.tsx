@@ -95,12 +95,14 @@ const ProjectsCard = () => {
                 </div>
 
                 <div className="flex flex-col lg:flex-row items-center gap-2 flex-wrap w-full">
-                  <Pill
-                    name="Live Project"
-                    url={project.siteLink}
-                    icon={<FaGlobe />}
-                    className="px-4 py-1 w-fit justify-center items-center gap-4 hover:text-primaryAccent hover:outline hover:outline-primaryAccent"
-                  />
+                  {project.siteLink && (
+                    <Pill
+                      name="Live Project"
+                      url={project.siteLink}
+                      icon={<FaGlobe />}
+                      className="px-4 py-1 w-fit justify-center items-center gap-4 hover:text-primaryAccent hover:outline hover:outline-primaryAccent"
+                    />
+                  )}
                 </div>
               </div>
             </div>
