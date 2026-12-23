@@ -6,19 +6,33 @@ import ProjectsCard from "@/components/ProjectsCard.component";
 import SocialCard from "@/components/SocialCard.component";
 import TechStackCard from "@/components/TechStackCard.component";
 import { Terminal } from "@/components/Terminal.component";
+import { CalmMotion } from "@/components/motion/CalmMotion";
+import { Morph } from "@/components/motion/Morph";
 import type { Metadata } from "next";
+import Link from "next/link";
 import { fira } from "../fonts";
 
-// The first version of this site, kept for reference and hidden from search.
+// The first version of this site. Visitors reach it from the front page, but
+// search engines should list the new one.
 export const metadata: Metadata = {
-  title: "Original version",
+  title: "The original site",
   robots: { index: false },
 };
 
 export default function Home() {
   return (
-    <div className={`original ${fira.className}`}>
-    <div className=" w-full h-dvh p-12 2xl:p-24 flex flex-col landscapes:flex landscapes:flex-col landscapes:h-full lg:grid lg:grid-cols-12 lg:grid-rows-9 gap-4 bg-darkBackground">
+    <Morph view="original">
+    <CalmMotion>
+    <div className={`original relative ${fira.className}`}>
+    <nav aria-label="Site">
+    <Link
+      href="/"
+      className="absolute z-10 top-2 left-12 2xl:left-24 py-1 text-sm hover:text-primaryAccent underline underline-offset-4"
+    >
+      Back to the new site
+    </Link>
+    </nav>
+    <main className=" w-full min-h-dvh lg:h-dvh p-12 2xl:p-24 flex flex-col landscapes:flex landscapes:flex-col lg:grid lg:grid-cols-12 lg:grid-rows-9 gap-4 bg-darkBackground">
       <IntroCard />
       <ProjectCounter />
       <ExperienceCounter />
@@ -28,7 +42,9 @@ export default function Home() {
       <ConnectCard />
       {/* Terminal Popup Button */}
       <Terminal />
+    </main>
     </div>
-    </div>
+    </CalmMotion>
+    </Morph>
   );
 }
