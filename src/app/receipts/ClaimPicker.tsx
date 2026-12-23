@@ -5,6 +5,7 @@ import {
   type MouseEvent,
   type ReactNode,
   useEffect,
+  useLayoutEffect,
   useState,
 } from "react";
 import { flushSync } from "react-dom";
@@ -15,6 +16,31 @@ import styles from "./receipts.module.css";
 export function ClaimPicker({ children }: { children: ReactNode }) {
   const [openId, setOpenId] = useState(claims[0].id);
   const [tornId, setTornId] = useState<string | null>(null);
+
+  // Links such as /receipts#load open that claim, before the page is painted.
+  // The hash is not the id of anything, or the browser would scroll there
+  // while the wrong receipt is still open.
+  const [linkedId, setLinkedId] = useState<string | null>(null);
+  useLayoutEffect(() => {
+    const open = () => {
+      const claim = claims.find(({ id }) => `#${id}` === window.location.hash);
+      if (!claim) return;
+      setOpenId(claim.id);
+      setLinkedId(claim.id);
+    };
+    open();
+    window.addEventListener("hashchange", open);
+    return () => window.removeEventListener("hashchange", open);
+  }, []);
+
+  // On phones the claim can be far down. On wider screens its receipt is
+  // already at the top, in the second column.
+  useLayoutEffect(() => {
+    if (!linkedId || matchMedia("(min-width: 960px)").matches) return;
+    document
+      .querySelector(`[aria-controls="receipt-${linkedId}"]`)!
+      .scrollIntoView({ behavior: "instant" });
+  }, [linkedId]);
 
   useEffect(() => {
     if (!tornId) return;
