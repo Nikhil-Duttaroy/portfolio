@@ -10,6 +10,7 @@ import {
 } from "react";
 import { flushSync } from "react-dom";
 import { claims } from "@/content/profile";
+import { Drafts } from "./Drafts";
 import { Receipt } from "./Receipt";
 import styles from "./receipts.module.css";
 
@@ -88,11 +89,13 @@ export function ClaimPicker({ children }: { children: ReactNode }) {
               className={styles.receipt}
               hidden={!open}
             >
-              <Receipt key={String(open)} {...claim} />
+              <Receipt key={String(open)} {...claim}>
+                {claim.id === "site" && <Drafts />}
+              </Receipt>
             </div>
             {claim.id === tornId && !open && (
               <div className={`${styles.receipt} ${styles.torn}`} aria-hidden="true" inert>
-                <Receipt {...claim} />
+                <Receipt {...claim}>{claim.id === "site" && <Drafts />}</Receipt>
               </div>
             )}
           </Fragment>

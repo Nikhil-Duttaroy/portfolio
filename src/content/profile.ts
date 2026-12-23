@@ -258,4 +258,23 @@ export const claims: Claim[] = [
     total: ["In one go", "50K+ products"],
     how: "Frontend is my main job. When a feature needs work behind the interface, I can do that as well.",
   },
+  {
+    id: "site",
+    claim: "I directed Claude to build this site",
+    where: "This site",
+    shop: "This site",
+    date: "December 2026",
+    lines: [
+      ["Built by", "Claude"],
+      ["First front page", "Sent back"],
+      ["Stiff animations", "Sent back"],
+      ["Player flicker", "Sent back"],
+    ],
+    total: ["Final say", "Mine"],
+    how: "The first front page had four equal doors, and three of them named the tool that made them. It looked plain, and it talked about tools instead of work.",
+    more: {
+      href: "https://github.com/Nikhil-Duttaroy/portfolio",
+      text: "Read the code",
+    },
+  },
 ];

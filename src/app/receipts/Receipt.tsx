@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { useSeen } from "@/components/motion/Seen";
 import type { Claim } from "@/content/profile";
 import styles from "./receipts.module.css";
@@ -8,6 +9,8 @@ import styles from "./receipts.module.css";
 interface ReceiptProps extends Pick<Claim, "shop" | "date" | "lines" | "total" | "more"> {
   how?: string;
   wide?: boolean;
+  /** Printed under the explanation. */
+  children?: ReactNode;
 }
 
 export function Receipt({
@@ -18,6 +21,7 @@ export function Receipt({
   how,
   more,
   wide,
+  children,
 }: ReceiptProps) {
   const Heading = wide ? "h3" : "h2";
   const [ref, seen] = useSeen<HTMLDivElement>(0.25);
@@ -44,6 +48,7 @@ export function Receipt({
             </div>
           </dl>
           {how && <p className={styles.how}>{how}</p>}
+          {children}
           {more && (
             <Link href={more.href} className={styles.more}>
               {more.text}

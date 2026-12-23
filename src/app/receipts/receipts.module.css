@@ -112,7 +112,9 @@
   font-size: 16px;
   line-height: 1.45;
   mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg)
-    50% / 16px 100%;
+    50% / 16px 100% repeat-x;
+  /* Without this, a sheet of uneven height gets a faint line under its teeth. */
+  clip-path: inset(0 0 1px);
 }
 
 .paper h2,
@@ -140,6 +142,11 @@
   display: flex;
   justify-content: space-between;
   gap: 20px;
+}
+
+.paper dl > :not(.total) dt {
+  flex: none;
+  max-width: 60%;
 }
 
 .paper dd {
@@ -176,6 +183,46 @@
 
 .how {
   margin-top: 24px;
+}
+
+.drafts {
+  display: grid;
+  gap: 20px;
+  margin-top: 24px;
+}
+
+.drafts figure {
+  position: relative;
+}
+
+.drafts img {
+  width: 100%;
+  height: auto;
+  border: 2px solid #1c1c1a;
+}
+
+.drafts figcaption {
+  margin-top: 8px;
+}
+
+/* A rubber stamp in the corner of the picture. */
+.drafts b {
+  position: absolute;
+  right: 10px;
+  /* The caption under the picture is one line and its margin. */
+  bottom: calc(1.45em + 20px);
+  padding: 4px 14px;
+  border: 3px solid currentColor;
+  border-radius: 8px;
+  background: #fdfdfb;
+  color: #b3300a;
+  font-size: 1.1em;
+  rotate: -5deg;
+}
+
+.drafts b[data-stamp="Kept"] {
+  color: #0d6b45;
+  rotate: 3deg;
 }
 
 .more {
@@ -434,9 +481,10 @@
     font-size: 18px;
   }
 
+  /* The words, eight claims, and the rest of the receipt's height. */
   .picker {
     grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-    grid-template-rows: repeat(8, auto) 1fr;
+    grid-template-rows: repeat(9, auto) 1fr;
   }
 
   .intro,
