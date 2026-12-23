@@ -1,0 +1,117 @@
+.view {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  min-height: 560px;
+  padding: 0 clamp(20px, 3.4vw, 48px) clamp(20px, 3vh, 32px);
+  background: var(--pf-ink);
+  color: #f4f3f8;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.view :focus-visible {
+  outline: 3px solid var(--tm-accent);
+  outline-offset: 3px;
+}
+
+.header,
+.header nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(12px, 4vw, 24px);
+}
+
+.header {
+  padding-block: 16px;
+}
+
+.header a {
+  padding: 9px 0;
+  white-space: nowrap;
+}
+
+.header nav a:hover {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+.header .change {
+  padding-inline: 14px;
+  border-radius: 10px;
+  box-shadow: inset 0 0 0 2px currentColor;
+}
+
+.main {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 14px 40px;
+  padding-block: 8px 22px;
+}
+
+.pixels {
+  width: min(100%, 430px);
+  fill: var(--tm-accent);
+}
+
+.title h1 {
+  flex: 1 1 260px;
+  max-width: 24em;
+  font-size: 20px;
+  line-height: 1.35;
+}
+
+.screen {
+  flex: 1;
+  min-height: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pixels rect {
+    animation: pixel 0.7s calc(0.1s + var(--x) * 0.022s) var(--glide) backwards;
+  }
+}
+
+@keyframes pixel {
+  from {
+    fill: var(--tm-chip);
+    transform: translateY(14px);
+  }
+}
+
+@media (max-width: 360px) {
+  .header {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 600px) {
+  .hints > div {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin-inline: -20px;
+    padding: 4px 20px;
+    scrollbar-width: none;
+  }
+
+  .hints button {
+    flex: none;
+  }
+
+  .pixels {
+    width: min(100%, 250px);
+  }
+
+  .title h1 {
+    font-size: 16px;
+  }
+}
