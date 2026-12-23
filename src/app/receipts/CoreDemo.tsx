@@ -34,7 +34,8 @@ export function CoreDemo() {
           <p>{screen === "Watch" ? "Claim" : "New claim"}</p>
           <label className={styles.amount}>
             <span>Amount</span>
-            <output>{rupees(amount)}</output>
+            {/* Not an <output>: it would take the label from the slider. */}
+            <b>{rupees(amount)}</b>
             <input
               type="range"
               min={200}

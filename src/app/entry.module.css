@@ -196,6 +196,8 @@
   max-width: none;
   height: auto;
   transform: translate(-50%, 27%);
+  /* The middle of the picture's lower edge, once it has been moved over. */
+  transform-origin: 0 100%;
 }
 
 .player {
@@ -273,11 +275,14 @@
 }
 
 .paper {
+  /* Extra length, hidden above the printer, so the receipt can feed out on
+     hover without coming loose. */
+  --spare: 32px;
   position: absolute;
-  inset: 7px 14px auto;
+  inset: calc(7px - var(--spare)) 14px auto;
   display: grid;
   gap: 8px;
-  padding: 30px 20px 34px;
+  padding: calc(30px + var(--spare)) 20px 34px;
   background: #fdfdfb;
   color: #1c1c1a;
   font-family: var(--font-sometype), monospace;
@@ -441,7 +446,6 @@
   }
 
   /* Under a hand, every drawing leans in and settles back the same way. */
-  .screen,
   .screen svg,
   .paper,
   .portrait,
@@ -456,10 +460,6 @@
     transition: scale 1.4s var(--glide);
   }
 
-  .door:is(:hover, :focus-visible) .screen {
-    translate: 0 -10px;
-  }
-
   .door:is(:hover, :focus-visible) .screen svg {
     scale: 1.3;
   }
@@ -472,8 +472,9 @@
     translate: 0 26px;
   }
 
+  /* Grows from the shoulders: moving it up would show where they are cut. */
   .door:is(:hover, :focus-visible) .portrait {
-    translate: 0 -7%;
+    scale: 1.06;
   }
 
   .more a:is(:hover, :focus-visible) .prompt {
@@ -595,6 +596,11 @@
   .profile {
     grid-column: 1 / -1;
   }
+
+  /* On the left edge now, so its text lines up with everything above it. */
+  .player {
+    padding-left: clamp(20px, 3.4vw, 48px);
+  }
 }
 
 @media (max-width: 600px) {
@@ -666,8 +672,8 @@
   }
 
   .paper {
-    inset: 7px 6px auto;
-    padding: 22px 8px 26px;
+    inset: calc(7px - var(--spare)) 6px auto;
+    padding: calc(22px + var(--spare)) 8px 26px;
     font-size: clamp(11px, 3.3vw, 14px);
   }
 
