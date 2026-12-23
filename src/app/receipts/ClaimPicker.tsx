@@ -49,17 +49,21 @@ export function ClaimPicker({ children }: { children: ReactNode }) {
               type="button"
               className={styles.claim}
               aria-expanded={open}
-              aria-controls={open ? `receipt-${claim.id}` : undefined}
+              aria-controls={`receipt-${claim.id}`}
               onClick={(event) => pick(event, claim.id)}
             >
               <span>{claim.claim}</span>
               <span>{claim.where}</span>
             </button>
-            {open && (
-              <div id={`receipt-${claim.id}`} className={styles.receipt}>
-                <Receipt {...claim} />
-              </div>
-            )}
+            {/* Closed receipts stay in the page so search engines can read them.
+                The key prints a receipt afresh each time it opens. */}
+            <div
+              id={`receipt-${claim.id}`}
+              className={styles.receipt}
+              hidden={!open}
+            >
+              <Receipt key={String(open)} {...claim} />
+            </div>
             {claim.id === tornId && !open && (
               <div className={`${styles.receipt} ${styles.torn}`} aria-hidden="true" inert>
                 <Receipt {...claim} />
