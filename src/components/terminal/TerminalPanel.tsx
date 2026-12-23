@@ -1,6 +1,13 @@
 "use client";
 
-import { type FormEvent, type KeyboardEvent, useEffect, useRef, useState } from "react";
+import {
+  type FormEvent,
+  type KeyboardEvent,
+  type MouseEvent,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import { complete, type Entry } from "./useTerminal";
 import styles from "./terminal.module.css";
 
@@ -16,13 +23,44 @@ interface TerminalPanelProps {
 export function TerminalPanel({ log, run, files, tall }: TerminalPanelProps) {
   const [value, setValue] = useState("");
   const panel = useRef<HTMLDivElement>(null);
+  const field = useRef<HTMLInputElement>(null);
   const asked = useRef<string[]>([]);
   const back = useRef(0); // how far up the visitor has gone in what they asked
   const latest = log.at(-1)?.id;
 
+  // Keeps the newest answer and the prompt under it in sight.
   useEffect(() => {
-    if (tall) panel.current?.scrollTo({ top: panel.current.scrollHeight });
+    const box = panel.current!;
+    if (tall) {
+      box.scrollTo({ top: box.scrollHeight });
+    } else if (latest) {
+      const form = field.current!.form!;
+      const answer = form.previousElementSibling!.lastElementChild ?? form;
+      const height =
+        form.getBoundingClientRect().bottom - answer.getBoundingClientRect().top;
+      if (height > innerHeight * 0.8) answer.scrollIntoView({ block: "start" });
+      else form.scrollIntoView({ block: "nearest" });
+    }
   }, [tall, latest]);
+
+  // When the terminal is the whole page, typing works from anywhere on it.
+  useEffect(() => {
+    if (!tall) return;
+    const type = (event: globalThis.KeyboardEvent) => {
+      const { key, ctrlKey, metaKey, altKey } = event;
+      if (key.length > 1 || key === " " || ctrlKey || metaKey || altKey) return;
+      field.current?.focus();
+    };
+    window.addEventListener("keydown", type);
+    return () => window.removeEventListener("keydown", type);
+  }, [tall]);
+
+  // A click anywhere in the window goes to the prompt, unless it was for
+  // copying some text or following a link.
+  const toPrompt = (event: MouseEvent<HTMLDivElement>) => {
+    if ((event.target as Element).closest("a")) return;
+    if (getSelection()?.isCollapsed) field.current?.focus({ preventScroll: true });
+  };
 
   const submit = (event: FormEvent) => {
     event.preventDefault();
@@ -54,6 +92,7 @@ export function TerminalPanel({ log, run, files, tall }: TerminalPanelProps) {
     <div
       ref={panel}
       className={`${styles.panel} ${tall ? styles.tall : ""}`}
+      onClick={toPrompt}
       tabIndex={tall ? 0 : undefined}
       role={tall ? "region" : undefined}
       aria-label={tall ? "Terminal" : undefined}
@@ -69,6 +108,7 @@ export function TerminalPanel({ log, run, files, tall }: TerminalPanelProps) {
       <form onSubmit={submit}>
         <label htmlFor="command">visitor ~$</label>
         <input
+          ref={field}
           id="command"
           value={value}
           onChange={(event) => setValue(event.target.value)}
@@ -83,8 +123,26 @@ export function TerminalPanel({ log, run, files, tall }: TerminalPanelProps) {
   );
 }
 
+// Addresses in an answer, with or without https in front.
+const ADDRESS =
+  /(https?:\/\/\S+|(?:calendly|linkedin|github)\.com\/\S+|[\w.]+@[\w-]+\.\w+)/;
+
+const withLinks = (text: string) =>
+  text.split(ADDRESS).map((part, i) => {
+    if (i % 2 === 0) return part;
+    const href = part.includes("@")
+      ? `mailto:${part}`
+      : part.replace(/^(?!https?:)/, "https://");
+    return (
+      <a key={i} href={href}>
+        {part}
+      </a>
+    );
+  });
+
 /** Types its text out. Screen readers get all of it at once, and the space it
- *  needs is held from the start so nothing below it moves. */
+ *  needs is held from the start so nothing below it moves. The full text takes
+ *  over once the typing is done, which is when its links can be used. */
 function Typed({ text, instant }: { text: string; instant: boolean }) {
   const [shown, setShown] = useState(instant ? text.length : 0);
 
@@ -102,13 +160,16 @@ function Typed({ text, instant }: { text: string; instant: boolean }) {
     return () => cancelAnimationFrame(frame);
   }, [text, instant]);
 
+  const done = shown >= text.length;
   return (
     <p>
-      <span className={styles.only}>{text}</span>
-      <span aria-hidden="true">
-        {text.slice(0, shown)}
-        <span className={styles.rest}>{text.slice(shown)}</span>
-      </span>
+      <span className={done ? undefined : styles.only}>{withLinks(text)}</span>
+      {!done && (
+        <span aria-hidden="true">
+          {text.slice(0, shown)}
+          <span className={styles.rest}>{text.slice(shown)}</span>
+        </span>
+      )}
     </p>
   );
 }

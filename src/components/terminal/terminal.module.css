@@ -32,7 +32,13 @@
 
 .entry {
   margin-bottom: 14px;
-  white-space: pre-line;
+  scroll-margin-block: 96px 24px;
+  white-space: pre-wrap;
+}
+
+.entry a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 .entry p:first-child,
@@ -44,6 +50,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
+  scroll-margin-block: 96px 24px;
 }
 
 .panel label {
@@ -58,6 +65,12 @@
   padding: 0 6px;
   background: transparent;
   color: #ffffff;
+}
+
+/* A line under the prompt. A box would make it look like a form. */
+.panel input:focus-visible {
+  outline-color: transparent;
+  box-shadow: 0 2px var(--tm-accent);
 }
 
 .panel input::placeholder {

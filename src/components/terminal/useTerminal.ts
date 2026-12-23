@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import {
   backend,
   background,
@@ -25,7 +25,7 @@ const sideByName = (name: string) => {
 };
 
 const ANSWERS: Record<string, string> = {
-  help: "Ask about: work, projects, skills, experience, education, team, ai, sdk, backend, speed, size, users, mobile, sales, resume, hire, contact\nOr by name: expense, jiostream, jiogames, mediamorph, textcollabo\nGo to: player, receipts, profile, original, home\nRead code: ls, then cat and a file name\nTab completes, up brings back the last one, clear clears",
+  help: "Ask about: work, projects, skills, experience, education, team, ai, sdk, backend, speed, size, users, mobile, sales, proof, code, resume, hire, contact\nOr by name: expense, jiostream, jiogames, mediamorph, textcollabo\nGo to: player, receipts, profile, original, home\nRead code: ls, then cat and a file name\nTab completes, up brings back the last one, clear clears",
   hello: "Hi! Ask me what I've built, what I work with, or how to reach me.",
   about: `I'm Nikhil, a frontend engineer in ${place}. I lead a team of ${team} at Juspay and pick up backend tasks too. Before that I spent three years on video at Reliance Jio.`,
   work: projects.map((p) => `${p.name} (${p.company}): ${p.result}`).join("\n"),
@@ -41,26 +41,39 @@ const ANSWERS: Record<string, string> = {
     "JioGames Watch took 15 seconds to show its main content. One API call returned the layout and every video at once, so the page froze until all of it arrived. I drew the layout first, split the API so it answered in chunks, asked only for what was on screen and fetched the rest in the background. It came down to 1 second.\nThe long version: type profile",
   sales: byId("stream"),
   proof:
-    "The 400% came from our sales team, from a low starting point. I don't have their exact before and after. My part was the player.",
+    "Load time, 15 seconds to 1: Largest Contentful Paint, the moment the main content shows.\nFeatures, 2 weeks to 3 days: working days, so 10 before and 3 after.\nThe 400%: reported by our sales team, from a low starting point. I don't have their exact before and after. My part was the player.\nEach one has a receipt: type receipts",
   sdk: "Every feature is its own SDK, with over-the-air updates, so any app can plug in only the ones it needs. Two layers sit underneath: Core is plain business logic, UI is our components and design system. A module stitches them together. Type cat claim.ts to see what a core looks like.",
   ai: "At Juspay I built workflows that help our developers use AI effectively, with rules and skills based on our design system. Features went from 2 weeks to 3 days.",
   mobile: "I build mobile apps with React Native and Expo. The expense app at Juspay runs on web and mobile.",
   users: "JioGames Watch had 500K+ people a month, and 1,000+ creators and admins ran it. The JioStream player handled 200K+ requests a day.",
   size: "The app I work on at Juspay was 130 MB. I got it down to 40 MB.",
-  site: "I directed Claude to build this site, with a different design skill for each view. The idea, the facts and the final say are mine.",
+  site: "I directed Claude to build this site, with a different design skill for each view. The idea, the facts and the final say are mine.\nRead the code: https://github.com/Nikhil-Duttaroy/portfolio",
+  code: "This site: https://github.com/Nikhil-Duttaroy/portfolio\nMediaMorph: https://github.com/Nikhil-Duttaroy/Converter\nTextCollabo: https://github.com/Nikhil-Duttaroy/Online-Text-Collab\nOr read the demo files right here: type ls",
+  title: `Software Development Engineer at Juspay, where I lead the frontend team of ${team}. It was the same title at Reliance Jio.`,
   experience: `${background.years}. Reliance Jio from 2022 to 2025, and Juspay since September 2025.`,
   education: `${background.degree}, ${background.school}, ${background.studied}.`,
-  team: `I lead a frontend team of ${team} at Juspay.`,
+  team: `I lead a frontend team of ${team} at Juspay. I designed the SDKs everything is built from, built the workflows that help the team use AI effectively and mentor people on them, and helped set up how we work with QA in Git and Jenkins.`,
   where: `I'm based in ${place}. For remote work or moving, ask me directly: ${links.address}`,
-  start: `That depends on the role, so ask me directly: ${links.address}`,
+  start: `I'd rather tell you that directly. Write to ${links.address}`,
   money: `That's one for a conversation. Write to ${links.address}`,
   why: "At Juspay I led an app from nothing to live in 1.5 months and got features from 2 weeks down to 3 days. At Jio I cut a load time from 15 seconds to 1 and built the video player behind what our sales team reported as a 400% rise in purchase conversions.",
   resume: "It's a PDF, and it's opening in a new tab.",
   hire: `I'd like to hear about it. Book 30 minutes: calendly.com/nsdr2000/30min\nOr write to ${links.address}`,
   contact: `${links.address}\nlinkedin.com/in/nikhil-duttaroy\ngithub.com/Nikhil-Duttaroy`,
+  thanks: `Thanks for asking. Whenever you like: ${links.address}`,
   secret: "Oh no, you don't have root access...",
   sudo: "Root access granted...",
 };
+
+// Questions that name a tool but aren't about knowing it, such as "did you
+// write this or did Claude?". They are looked at before the tools are.
+const FIRST: [RegExp, string][] = [
+  [/\b(claude|ai)\b.*\b(this|site|portfolio|page)\b|\b(this|site|portfolio|page)\b.*\b(claude|ai)\b|\bclaude do\b/, "site"],
+  [/\b(did (you|claude|ai)|who|was|is)\b.*\b(writ|wrote|cod|buil|design|ma[dk]e)\w*.*\b(this|site|portfolio|page|claude|ai)\b/, "site"],
+  [/\b(source|repo(sitory)?|(your|the|see|read) code)\b/, "code"],
+  [/\b(title|designation)\b/, "title"],
+  [/\bmentor(s|ed|ing)?\b|\b(a|as|you|team) (.* )?(lead|leader|leading|manager|manage)\b/, "team"],
+];
 
 // How people ask for the same things. The first match wins, so the specific
 // ones come before the general ones.
@@ -72,20 +85,20 @@ const ALSO: [RegExp, string][] = [
   [/\b(case stud(y|ies))\b/, "speed"],
   [/\b(app size|mb|smaller|lighter)\b/, "size"],
   [/\b(measured?|prove|proof|how (did|do) you know)\b/, "proof"],
-  [/\b(sdks?|architecture|monorepo|plug|modules?|core)\b/, "sdk"],
+  [/\b(sdks?|architecture|monorepo|plug|modules?|core|design systems?|components?)\b/, "sdk"],
   [/\b(expenses?|claims|travel|virtual cards?)\b/, "expense"],
   [/\b(jio ?stream|shoppable)\b/, "jiostream"],
   [/\b(jio ?games|watch)\b/, "jiogames"],
   [/\b(media ?morph|converter)\b/, "mediamorph"],
   [/\b(text ?collabo?)\b/, "textcollabo"],
   [/\b(ios|android|mobile)\b/, "mobile"],
-  [/\byour (role|title|position|current job)\b/, "about"],
+  [/\byour (role|position|current job)\b/, "about"],
   [/\b(salary|pay|ctc|compensation)\b/, "money"],
-  [/\b(hire|hiring|job|roles?|available|call|book|open to)\b/, "hire"],
-  [/\b(contact|e-?mail|linkedin|reach|message|github)\b/, "contact"],
+  [/^(?!.*\bdid you\b).*\b(hire|hiring|job|roles?|available|call|book|open to)\b/, "hire"],
+  [/\b(contact|e-?mail|linkedin|reach|message|github|talk|chat|phone)\b/, "contact"],
   [/\b(study|studied|education|degree|college|university|graduated?)\b/, "education"],
   [/\b(this|the|your) (web ?)?(site|page|portfolio)\b/, "site"],
-  [/\b(back ?-?end|api|server)\b/, "backend"],
+  [/\b(back ?-?end|apis?|servers?)\b/, "backend"],
   [/\b(ai|gpt|llms?)\b/, "ai"],
   [/\b(speed|fast|faster|slow|load|loading|performance|lcp)\b/, "speed"],
   [/\b(sales|conversions?|revenue|purchases?|bundle)\b/, "sales"],
@@ -95,10 +108,11 @@ const ALSO: [RegExp, string][] = [
   [/\bsize\b/, "size"],
   [/\b(skills?|stack|tech|technologies|tools|languages?|frameworks?|work with)\b/, "skills"],
   [/\b(buil[dt]|made|shipped|projects?|portfolio|apps?)\b/, "projects"],
-  [/\b(where|location|based|live|country|city)\b/, "where"],
+  [/\b(where|location|based|live|country|city|india)\b|\bare you in\b/, "where"],
   [/\b(work|works|worked|career|jobs|juspay|jio|company)\b/, "work"],
   [/\b(who|yourself|introduce|nikhil|your name|what do you do)\b/, "about"],
   [/^(hi|hello|hey|yo|namaste)\b/, "hello"],
+  [/^(thanks?|thx|cheers|bye|cool|nice|great)\b/, "thanks"],
 ];
 
 const SKILLS = skills.flatMap(({ items }) => items.split(", "));
@@ -124,6 +138,14 @@ const UNLISTED =
   /\b(flutter|angular|vue|svelte|graphql|jest|vitest|cypress|playwright|unit test(s|ing)?|testing tools?|python|java|golang|kotlin|swift|kubernetes|php|ruby|rust)\b/;
 const NOT_LISTED = `Not something I list. Type skills to see what I work with, or ask me directly: ${links.address}`;
 
+// What each company's work was built with.
+const stackAt = (company: string) => {
+  const used = projects
+    .filter((p) => p.company === company)
+    .flatMap((p) => p.stack.split(", "));
+  return [...new Set(used)].join(", ");
+};
+
 /** The tools a question names. Longest first, so "react native" is not read
  *  as React. */
 const toolsIn = (question: string) => {
@@ -143,8 +165,23 @@ const toolsIn = (question: string) => {
 
 const answer = (question: string) => {
   if (Object.hasOwn(ANSWERS, question)) return { topic: question };
+  const first = FIRST.find(([words]) => words.test(question))?.[1];
+  if (first) return { topic: first };
   const tools = toolsIn(question);
-  if (tools.length) {
+  // "Did you use TypeScript at Jio?" gets what was used there, not a yes.
+  const company = question.match(/\b(juspay|jio|reliance)\b/)?.[1];
+  const asksWhatWith =
+    tools.length || /\b(stack|tech|technologies|tools|languages?)\b/.test(question);
+  if (company && asksWhatWith) {
+    const name = company === "juspay" ? "Juspay" : "Reliance Jio";
+    return { text: `My main projects at ${name} used ${stackAt(name)}.` };
+  }
+  // Only a question about knowing a tool gets a yes: a few words such as
+  // "react native?", or one that asks what I use.
+  const asksIfIKnow =
+    question.split(" ").length < 4 ||
+    /\b(you|your|know|use|used|using|experienced?|familiar)\b/.test(question);
+  if (tools.length && asksIfIKnow) {
     return { text: `Yes, I work with ${tools.join(" and ")}. Type skills for the full list.` };
   }
   if (UNLISTED.test(question)) return { text: NOT_LISTED };
@@ -194,13 +231,16 @@ export const complete = (typed: string, files: string[]) => {
  *  `files` are the ones it can print, by name. */
 export function useTerminal(keep: number, files: Record<string, string>) {
   const router = useRouter();
+  const leaving = useRef<ReturnType<typeof setTimeout>>(undefined);
   const [log, setLog] = useState<Entry[]>([
     { id: 0, command: "about", output: ANSWERS.about },
   ]);
 
   const run = (raw: string) => {
-    const command = raw.trim().toLowerCase();
+    const typed = raw.trim();
+    const command = typed.toLowerCase();
     if (!command) return;
+    clearTimeout(leaving.current);
     if (command === "clear") {
       setLog([]);
       return;
@@ -224,12 +264,18 @@ export function useTerminal(keep: number, files: Record<string, string>) {
     if (place) {
       const { path, name } = PLACES[destination];
       output = `Opening ${name}.`;
-      setTimeout(() => router.push(path), 500);
+      leaving.current = setTimeout(() => router.push(path), 400);
+      // Clicking something else first calls it off. Capturing skips the click
+      // that got us here, if it was one.
+      window.addEventListener("click", () => clearTimeout(leaving.current), {
+        capture: true,
+        once: true,
+      });
     } else if (topic && Object.hasOwn(OPENS, topic)) {
       window.open(OPENS[topic], "_blank", "noopener");
     }
     setLog((entries) =>
-      [...entries, { id: Date.now(), command, output }].slice(-keep)
+      [...entries, { id: Date.now(), command: typed, output }].slice(-keep)
     );
   };
 
