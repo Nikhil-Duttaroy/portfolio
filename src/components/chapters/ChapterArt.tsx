@@ -216,7 +216,15 @@ function WatchArt({ at }: ArtProps) {
 /** Newest first, so everything opens on the current job. `length` is in
  *  seconds; `still` is the moment to show when nothing is playing. */
 export const SCENES = [
-  { id: "expense", length: 10, still: 8.5, Art: ExpenseArt },
-  { id: "stream", length: 10, still: 8, Art: StreamArt },
-  { id: "watch", length: 17, still: 5, Art: WatchArt },
-] satisfies { id: ProjectId; length: number; still: number; Art: unknown }[];
+  // On the profile the expense drawing starts with two requests already there,
+  // so it never looks empty.
+  { id: "expense", length: 10, still: 8.5, from: 5, Art: ExpenseArt },
+  { id: "stream", length: 10, still: 8, from: 0, Art: StreamArt },
+  { id: "watch", length: 17, still: 5, from: 0, Art: WatchArt },
+] satisfies {
+  id: ProjectId;
+  length: number;
+  still: number;
+  from: number;
+  Art: unknown;
+}[];

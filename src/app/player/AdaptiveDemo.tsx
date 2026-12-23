@@ -20,12 +20,21 @@ export function AdaptiveDemo() {
   const [paused, setPaused] = useState<boolean | null>(null);
   const [view, setView] = useState<Stream>(startStream);
   const [box, seen] = useSeen<HTMLDivElement>(0.4);
+  const [near, setNear] = useState(true);
   const canvas = useRef<HTMLCanvasElement>(null);
   const stream = useRef(view);
 
   // It starts by itself once it is on screen, unless the visitor prefers less
-  // motion, and the pause button always wins.
-  const running = paused === null ? seen === "yes" : !paused;
+  // motion. The pause button always wins, and it rests while out of sight.
+  const running = near && (paused === null ? seen === "yes" : !paused);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(([entry]) =>
+      setNear(entry.isIntersecting)
+    );
+    observer.observe(box.current!);
+    return () => observer.disconnect();
+  }, [box]);
 
   useEffect(() => {
     const picture = canvas.current!;

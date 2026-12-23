@@ -7,10 +7,11 @@ import styles from "./chapters.module.css";
 
 /** One player chapter on its own. */
 export function LiveChapter({ id }: { id: ProjectId }) {
-  const { Art, length, still } = SCENES.find((scene) => scene.id === id)!;
+  const { Art, length, still, from } = SCENES.find((s) => s.id === id)!;
   const { box, at, running, ended, toggle } = useClip<HTMLDivElement>({
     length,
     still,
+    from,
   });
 
   return (
