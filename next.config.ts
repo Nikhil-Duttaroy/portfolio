@@ -8,8 +8,7 @@ const SECURITY = {
     "frame-ancestors 'self'; base-uri 'self'; form-action 'self'; object-src 'none'",
   "X-Content-Type-Options": "nosniff",
   "Referrer-Policy": "strict-origin-when-cross-origin",
-  "Permissions-Policy":
-    "camera=(), microphone=(), geolocation=(), browsing-topics=()",
+  "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
 };
 
 const developing = process.env.NODE_ENV === "development";
