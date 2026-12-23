@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import { Seen } from "@/components/motion/Seen";
 import shell from "@/components/view/view.module.css";
+import { Merging } from "./Merging";
 import styles from "./profile.module.css";
 
 const STEPS = [
@@ -51,6 +52,7 @@ export function Leading() {
           </li>
         ))}
       </ol>
+      <Merging />
       <p className={styles.standard}>
         The SDKs everything is built from came from me too. So did the workflows
         that help us use AI effectively, which I also mentor people on.

@@ -85,7 +85,6 @@ export function SdkStory() {
       <SdkDemo />
       <p className={styles.links}>
         <Link href="/receipts#core">Run one core under three screens</Link>
-        <Link href="/receipts#qa">See how QA tests every branch from one link</Link>
       </p>
     </section>
   );

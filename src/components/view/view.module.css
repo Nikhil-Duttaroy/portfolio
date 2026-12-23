@@ -221,11 +221,12 @@
   }
 
   /* Sections glide up with the scroll itself, so the motion is exactly as fast
-     as the reader. Browsers without scroll timelines show them in place. The
-     work section stays still, since links point at its rows. (Written as an
+     as the reader. Browsers without scroll timelines show them in place. What a
+     link points at stays still, or the page would scroll to the wrong place:
+     the rows of the work section, and anything with an id. (Written as an
      attribute because CSS modules rename ids.) */
   @supports (animation-timeline: view()) {
-    .main > section:not(:first-child, [id="work"]) > *,
+    .main > section:not(:first-child, [id="work"]) > :not([id]),
     .contactInner > * {
       animation: glide linear both;
       animation-timeline: view();

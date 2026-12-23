@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Code } from "@/components/code/Code";
 import { ViewShell } from "@/components/view/ViewShell";
 import shell from "@/components/view/view.module.css";
@@ -58,9 +59,12 @@ export default function ReceiptsView() {
         <div>
           <h2>QA tests every branch from one link</h2>
           <p>
-            I helped set up our Jenkins and Git workflow so testers can switch
-            between branches without leaving the address they&apos;re on. A
-            cookie or the browser&apos;s user agent decides which one they see.
+            I updated our Jenkins setup so several branches run in one
+            deployment, at one address. A cookie or the browser&apos;s user agent
+            decides which one you see, so QA can test them side by side.
+          </p>
+          <p>
+            <Link href="/profile#merging">Why we test before we merge</Link>
           </p>
         </div>
         <BranchDemo />

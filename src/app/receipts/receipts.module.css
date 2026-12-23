@@ -207,6 +207,15 @@
 .proof > div:first-child > p {
   max-width: 46ch;
   margin-top: 20px;
+  text-wrap: pretty;
+}
+
+.proof > div:first-child a {
+  display: inline-block;
+  padding-block: 8px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 .proof figure {
