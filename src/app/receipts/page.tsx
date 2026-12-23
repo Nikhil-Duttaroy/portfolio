@@ -12,8 +12,8 @@ import { Receipt } from "./Receipt";
 import styles from "./receipts.module.css";
 
 export const metadata = share(
-  "Receipts",
-  "Claims about my work at Juspay and Reliance Jio, with the numbers behind each one.",
+  "Results and the numbers behind them",
+  "App size from 130 MB to 40 MB, load time from 15 seconds to 1, features in 3 days instead of 2 weeks. See which part was mine.",
   "/receipts"
 );
 

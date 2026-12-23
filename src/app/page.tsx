@@ -2,10 +2,19 @@ import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { Backdrop, Morph } from "@/components/motion/Morph";
-import { links, teamSize } from "@/content/profile";
+import { Schema } from "@/components/Schema";
+import { links, team, teamSize } from "@/content/profile";
+import { homeSchema } from "@/content/schema";
+import { share } from "@/content/share";
 import portrait from "../../public/assets/NikhilCutout.png";
 import { archivo, onest, sofiaCondensed, sometype } from "./fonts";
 import styles from "./entry.module.css";
+
+export const metadata = share(
+  "Nikhil Duttaroy | Frontend and React Native engineer, India",
+  `Frontend engineer in India, leading a team of ${team} at Juspay in React Native and React. Before that, three years of video and live streaming at Reliance Jio.`,
+  "/"
+);
 
 const order = (n: number) => ({ "--n": n }) as CSSProperties;
 
@@ -18,6 +27,7 @@ const RESULTS = [
 export default function Entry() {
   return (
     <Backdrop>
+      <Schema data={homeSchema} />
       <div
         className={`${styles.page} ${onest.variable} ${archivo.variable} ${sofiaCondensed.variable} ${sometype.variable}`}
       >

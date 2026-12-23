@@ -2,18 +2,15 @@ import type { Metadata } from "next";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { Visited } from "@/components/motion/Visited";
 import { PalettePicker } from "@/components/PalettePicker";
-import { team } from "@/content/profile";
-import { SITE, share } from "@/content/share";
+import { NAME, SITE } from "@/content/share";
 import "./globals.css";
 import "./palettes.css";
 
-const title = "Nikhil Duttaroy, frontend engineer";
-const description = `Frontend engineer at Juspay, leading a team of ${team} and picking up backend work too. Shoppable video, live streaming and expense apps.`;
-
+// Each page describes itself with share(). Only what fits every page is here,
+// because /original and missing pages inherit it.
 export const metadata: Metadata = {
-  ...share(title, description, "/"),
   metadataBase: new URL(SITE),
-  title: { default: title, template: "%s | Nikhil Duttaroy" },
+  title: { default: NAME, template: `%s | ${NAME}` },
   twitter: { card: "summary_large_image" },
 };
 

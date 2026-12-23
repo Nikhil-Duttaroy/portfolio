@@ -3,6 +3,8 @@ import { links } from "@/content/profile";
 import styles from "./entry.module.css";
 import { onest } from "./fonts";
 
+export const metadata = { title: "Page not found" };
+
 export default function NotFound() {
   return (
     <main className={`${styles.page} ${styles.lost} ${onest.variable}`}>

@@ -9,8 +9,8 @@ import { PixelName } from "./PixelName";
 import styles from "./terminal.module.css";
 
 export const metadata = share(
-  "Terminal",
-  "Ask Nikhil Duttaroy's terminal about his work at Juspay and Reliance Jio.",
+  "Ask about my work in a terminal",
+  "Type a question and get a short answer about my work at Juspay and Reliance Jio, what I work with, and how to reach me.",
   "/terminal"
 );
 

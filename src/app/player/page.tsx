@@ -10,8 +10,8 @@ import { CareerPlayer } from "./CareerPlayer";
 import styles from "./player.module.css";
 
 export const metadata = share(
-  "Career player",
-  "Play through three projects, then try to break a small adaptive video player.",
+  "Career player and adaptive video demo",
+  "Play my three biggest projects like a video, then try to break an adaptive bitrate player and read the TypeScript that picks the quality.",
   "/player"
 );
 

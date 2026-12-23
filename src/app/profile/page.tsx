@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { CSSProperties } from "react";
 import { LiveChapter } from "@/components/chapters/LiveChapter";
 import { Seen } from "@/components/motion/Seen";
+import { Schema } from "@/components/Schema";
 import { ViewShell } from "@/components/view/ViewShell";
 import {
   backend,
@@ -15,6 +16,7 @@ import {
   skills,
   teamSize,
 } from "@/content/profile";
+import { profileSchema } from "@/content/schema";
 import { share } from "@/content/share";
 import { demoFiles } from "@/demos/source";
 import jioStream from "../../../public/assets/JioStream.png";
@@ -62,8 +64,8 @@ function Screens({ project }: { project: Project }) {
 }
 
 export const metadata = share(
-  "Profile",
-  "Nikhil Duttaroy's work at Juspay and Reliance Jio, side projects and skills, on one page.",
+  "Frontend work at Juspay and Reliance Jio",
+  "A React Native expense app and its SDKs at Juspay, shoppable 4K video and live streaming at Reliance Jio, side projects and skills.",
   "/profile"
 );
 
@@ -209,6 +211,7 @@ export default function ProfileView() {
       </section>
 
       <AskTerminal files={demoFiles()} />
+      <Schema data={profileSchema} />
     </ViewShell>
   );
 }
