@@ -1,27 +1,21 @@
-import type { Metadata } from "next";
+import { Code } from "@/components/code/Code";
 import { ViewShell } from "@/components/view/ViewShell";
 import shell from "@/components/view/view.module.css";
-import {
-  backend,
-  projects,
-  sideProjects,
-  skills,
-  teamSize,
-} from "@/content/profile";
+import { skills, teamSize } from "@/content/profile";
+import { share } from "@/content/share";
+import { demoSource } from "@/demos/source";
 import { sofia, sofiaCondensed, sometype } from "../fonts";
 import { BranchDemo } from "./BranchDemo";
 import { ClaimPicker } from "./ClaimPicker";
+import { CoreDemo } from "./CoreDemo";
 import { Receipt } from "./Receipt";
 import styles from "./receipts.module.css";
-import { SwapDemo } from "./SwapDemo";
 
-export const metadata: Metadata = {
-  title: "Receipts",
-  description:
-    "Five claims about my work at Juspay and Reliance Jio, with the numbers behind each one.",
-};
-
-const jio = projects.filter((project) => project.company === "Reliance Jio");
+export const metadata = share(
+  "Receipts",
+  "Claims about my work at Juspay and Reliance Jio, with the numbers behind each one.",
+  "/receipts"
+);
 
 export default function ReceiptsView() {
   return (
@@ -41,19 +35,24 @@ export default function ReceiptsView() {
         </ClaimPicker>
       </section>
 
-      <section className={`${shell.wrap} ${styles.section} ${styles.proof}`}>
+      <section
+        id="core"
+        className={`${shell.wrap} ${styles.section} ${styles.proof}`}
+      >
         <div>
-          <h2>Swap the screen, the logic stays put</h2>
+          <h2>Change the screen, keep the rules</h2>
           <p>
-            I designed each module of the expense app as its own SDK. The rules
-            live in a JavaScript core with no framework, so we can change the
-            interface without rewriting them.
+            Every module I design at Juspay keeps its rules in a core with no
+            framework. Here is a tiny one, running. Move the amount, switch the
+            screen, and the answer still comes from the same file.
           </p>
+          <Code name="claim.ts" source={demoSource("claim.ts")} />
         </div>
-        <SwapDemo />
+        <CoreDemo />
       </section>
 
       <section
+        id="qa"
         className={`${shell.wrap} ${styles.section} ${styles.proof} ${styles.flipped}`}
       >
         <div>
@@ -65,40 +64,6 @@ export default function ReceiptsView() {
           </p>
         </div>
         <BranchDemo />
-      </section>
-
-      <section className={`${shell.wrap} ${styles.section} ${styles.jio}`}>
-        <h2>Three years of video came first</h2>
-        {jio.map((project) => (
-          <article key={project.id}>
-            <h3>
-              <a href={project.url}>{project.name}</a>
-            </h3>
-            <p>{project.story}</p>
-          </article>
-        ))}
-      </section>
-
-      <section className={`${shell.wrap} ${styles.section} ${styles.objection}`}>
-        <h2>Is it only frontend? No.</h2>
-        <p>{backend.text}</p>
-      </section>
-
-      <section
-        id="projects"
-        className={`${shell.wrap} ${styles.section} ${styles.projects}`}
-      >
-        <h2>Paid for with weekends</h2>
-        <div>
-          {sideProjects.map((project) => (
-            <div key={project.name}>
-              <h3>
-                <a href={project.url}>{project.name}</a>
-              </h3>
-              <p>{project.text}</p>
-            </div>
-          ))}
-        </div>
       </section>
 
       <section className={`${shell.wrap} ${styles.section}`}>

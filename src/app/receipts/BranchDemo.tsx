@@ -1,8 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import type { CSSProperties } from "react";
 import { Choices } from "./Choices";
 import styles from "./receipts.module.css";
+import { useTour } from "./useTour";
 
 const BRANCHES = ["main", "travel-form", "card-limits"] as const;
 type Branch = (typeof BRANCHES)[number];
@@ -20,23 +21,25 @@ const PAGES: Record<Branch, { title: string; rows: string[] }> = {
 };
 
 export function BranchDemo() {
-  const [branch, setBranch] = useState<Branch>("main");
+  const { ref, value: branch, pick } = useTour(BRANCHES);
   const page = PAGES[branch];
 
   return (
-    <div className={styles.demo}>
+    <div ref={ref} className={styles.demo}>
       <Choices
         label="Branch"
         options={BRANCHES}
         value={branch}
-        onChange={setBranch}
+        onChange={pick}
       />
       <div className={styles.browser} data-branch={branch}>
         <p className={styles.address}>expense-qa.example</p>
         <div className={styles.build}>
-          <p>{page.title}</p>
-          {page.rows.map((row) => (
-            <span key={row}>{row}</span>
+          <p key={page.title}>{page.title}</p>
+          {page.rows.map((row, i) => (
+            <span key={row} style={{ "--i": i + 1 } as CSSProperties}>
+              {row}
+            </span>
           ))}
         </div>
         <p className={styles.cookie}>Cookie: branch={branch}</p>

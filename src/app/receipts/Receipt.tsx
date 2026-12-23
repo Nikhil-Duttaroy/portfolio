@@ -1,18 +1,31 @@
+"use client";
+
+import Link from "next/link";
+import { useSeen } from "@/components/motion/Seen";
 import type { Claim } from "@/content/profile";
 import styles from "./receipts.module.css";
 
-interface ReceiptProps extends Pick<Claim, "shop" | "date" | "lines" | "total"> {
+interface ReceiptProps extends Pick<Claim, "shop" | "date" | "lines" | "total" | "more"> {
   how?: string;
   wide?: boolean;
 }
 
-export function Receipt({ shop, date, lines, total, how, wide }: ReceiptProps) {
+export function Receipt({
+  shop,
+  date,
+  lines,
+  total,
+  how,
+  more,
+  wide,
+}: ReceiptProps) {
   const Heading = wide ? "h3" : "h2";
+  const [ref, seen] = useSeen<HTMLDivElement>(0.25);
 
   return (
     <div>
       <div className={styles.slot} />
-      <div className={styles.mouth}>
+      <div ref={ref} className={styles.mouth} data-seen={seen}>
         <article className={`${styles.paper} ${wide ? styles.wide : ""}`}>
           <Heading>{shop}</Heading>
           <p className={styles.date}>{date}</p>
@@ -25,10 +38,17 @@ export function Receipt({ shop, date, lines, total, how, wide }: ReceiptProps) {
             ))}
             <div className={styles.total}>
               <dt>{total[0]}</dt>
-              <dd>{total[1]}</dd>
+              <dd>
+                <mark>{total[1]}</mark>
+              </dd>
             </div>
           </dl>
           {how && <p className={styles.how}>{how}</p>}
+          {more && (
+            <Link href={more.href} className={styles.more}>
+              {more.text}
+            </Link>
+          )}
         </article>
       </div>
     </div>
