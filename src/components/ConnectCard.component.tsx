@@ -9,7 +9,7 @@ import Pill from "./Pill.component";
 const ConnectCard = () => {
   return (
     <Card
-      className="col-span-6 row-span-2 col-start-8 row-start-7 flex flex-col gap-6  justify-center "
+      className="col-span-6 row-span-3 col-start-8 row-start-7 flex flex-col gap-6  justify-center "
       type="connect"
     >
       <CardTitle title="Your Vision, My Code" icon={HiMiniSquare3Stack3D} />

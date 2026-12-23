@@ -1,7 +1,6 @@
 import ConnectCard from "@/components/ConnectCard.component";
 import ExperienceCounter from "@/components/ExperinceCounter.component";
 import IntroCard from "@/components/IntroCard.component";
-import JokeCard from "@/components/JokeCard.component";
 import ProjectCounter from "@/components/ProjectCounter.component";
 import ProjectsCard from "@/components/ProjectsCard.component";
 import SocialCard from "@/components/SocialCard.component";
@@ -19,7 +18,6 @@ export default function Home() {
       <SocialCard />
       <ProjectsCard />
       <ConnectCard />
-      <JokeCard />
       {/* Terminal Popup Button */}
       <Terminal />
     </div>

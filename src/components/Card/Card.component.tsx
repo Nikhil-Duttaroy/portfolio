@@ -11,8 +11,7 @@ interface cardProps {
   | "social"
   | "connect"
   | "projects"
-  | "counter"
-  | "joke";
+  | "counter";
   children?: ReactNode;
 }
 
@@ -49,7 +48,6 @@ const Card = ({ className, type, children }: cardProps) => {
       initial: { y: "-100%", opacity: 0 },
       animate: { y: 0, opacity: 1 },
     },
-    joke: { initial: { x: "100%", opacity: 0 }, animate: { x: 0, opacity: 1 } },
     default: { initial: { scale: 0, opacity: 0 }, animate: { scale: 1, opacity: 1 } },
   };
 
