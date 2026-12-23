@@ -2,7 +2,7 @@
 // Headlines and section text live in each page.
 
 export const team = "9–10";
-export const place = "India";
+export const place = "Mumbai, India";
 
 // The joiners stop "9–10" from breaking across two lines.
 export const teamSize = team.replace("–", "\u2060–\u2060");

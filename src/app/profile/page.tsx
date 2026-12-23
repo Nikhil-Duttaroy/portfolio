@@ -9,6 +9,7 @@ import {
   backend,
   background,
   links,
+  place,
   type Project,
   type ProjectId,
   projects,
@@ -81,8 +82,11 @@ export default function ProfileView() {
             <h1>I&apos;m Nikhil. I build the frontend and lead the team doing it.</h1>
             <p>
               Right now that&apos;s an expense app at Juspay with a team of{" "}
-              {teamSize}. Before that, video commerce and live streaming at Reliance
-              Jio.
+              {teamSize}, in React Native, React and TypeScript. Before that, video
+              commerce and live streaming at Reliance Jio.
+            </p>
+            <p className={styles.facts}>
+              {place}. {background.years} of experience.
             </p>
             <div className={styles.heroLinks}>
               <a href="#work">See my work</a>

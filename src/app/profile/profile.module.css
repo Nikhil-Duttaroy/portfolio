@@ -46,6 +46,11 @@
   font-weight: 500;
 }
 
+.heroText > .facts {
+  margin-top: 14px;
+  font-weight: 700;
+}
+
 .heroLinks {
   display: flex;
   flex-wrap: wrap;

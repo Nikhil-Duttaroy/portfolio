@@ -13,7 +13,11 @@ const person = {
   jobTitle: "Frontend engineer",
   worksFor: { "@type": "Organization", name: "Juspay" },
   alumniOf: { "@type": "CollegeOrUniversity", name: background.school },
-  address: { "@type": "PostalAddress", addressCountry: "IN" },
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Mumbai",
+    addressCountry: "IN",
+  },
   knowsAbout: skills.flatMap(({ items }) => items.split(", ")),
   sameAs: [links.linkedin, links.github],
 };
