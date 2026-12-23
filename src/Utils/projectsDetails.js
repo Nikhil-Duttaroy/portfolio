@@ -31,7 +31,7 @@ export const personalProjectDetails = [
     id: 3,
     name: "Short Url",
     description:
-      "A Full Stack MERN Application for shortening URLs. It uses ReactJS, NodeJS, ExpressJS, and MongoDB.",
+      "A full-stack application for shortening URLs. It uses Next.js, Node.js, Express and MongoDB.",
     imgLink: ShortUrl,
     siteLink: "https://isyoururlshort.netlify.app/login",
     githubLink: "https://github.com/Nikhil-Duttaroy/Short_URL",
@@ -90,7 +90,7 @@ export const professionalProjectDetails = [
     description:
       "A content SaaS application for streaming games and watching live streams. Developed and improved performance for mobile and web platforms.",
     imgLink: JioWatch,
-    siteLink: "https://watch.jiogames.com/",
+    siteLink: "",
     githubLink: "",
   },
 ];
