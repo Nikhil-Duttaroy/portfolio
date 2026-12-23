@@ -1,26 +1,71 @@
-import type { Metadata } from "next";
-import Image from "next/image";
+import Image, { type StaticImageData } from "next/image";
+import Link from "next/link";
+import type { CSSProperties } from "react";
+import { LiveChapter } from "@/components/chapters/LiveChapter";
+import { Seen } from "@/components/motion/Seen";
 import { ViewShell } from "@/components/view/ViewShell";
 import {
   backend,
+  background,
   links,
+  type Project,
+  type ProjectId,
   projects,
   sideProjects,
   skills,
   teamSize,
 } from "@/content/profile";
-import portrait from "../../../public/assets/Nikhil.jpeg";
+import { share } from "@/content/share";
+import { demoFiles } from "@/demos/source";
+import jioStream from "../../../public/assets/JioStream.png";
+import jioWatch from "../../../public/assets/JioWatch.png";
+import mediaMorph from "../../../public/assets/MediaMorphInUse.png";
+import portrait from "../../../public/assets/NikhilCutout.png";
+import textCollabo from "../../../public/assets/TextCollaboInUse.png";
 import { fira, onest } from "../fonts";
 import { AskTerminal } from "./AskTerminal";
+import { LoadingStory, SdkStory } from "./Stories";
 import { OpenFromHash } from "./OpenFromHash";
+import { WorkRow } from "./WorkRow";
 import shell from "@/components/view/view.module.css";
 import styles from "./profile.module.css";
 
-export const metadata: Metadata = {
-  title: "Profile",
-  description:
-    "Nikhil Duttaroy's work at Juspay and Reliance Jio, side projects and skills, on one page.",
+const SHOTS: Record<string, StaticImageData> = {
+  MediaMorph: mediaMorph,
+  TextCollabo: textCollabo,
 };
+
+// These files are only 234px wide, so they are shown small to stay sharp.
+const SCREENS: Partial<
+  Record<ProjectId, { src: StaticImageData; alt: string }>
+> = {
+  stream: {
+    src: jioStream,
+    alt: "Four JioStream screens: a sales page, a live shopping video with chat, a phone preview and swipeable layouts",
+  },
+  watch: {
+    src: jioWatch,
+    alt: "Four JioGames Watch screens: the home page, the game library, sign-in and a game's page",
+  },
+};
+
+function Screens({ project }: { project: Project }) {
+  const screens = SCREENS[project.id];
+  if (!screens) return null;
+
+  return (
+    <figure className={styles.screens}>
+      <Image src={screens.src} alt={screens.alt} unoptimized />
+      <figcaption>Real screens from {project.name}</figcaption>
+    </figure>
+  );
+}
+
+export const metadata = share(
+  "Profile",
+  "Nikhil Duttaroy's work at Juspay and Reliance Jio, side projects and skills, on one page.",
+  "/profile"
+);
 
 export default function ProfileView() {
   return (
@@ -58,36 +103,67 @@ export default function ProfileView() {
         <OpenFromHash />
         <div className={styles.work}>
           {projects.map((project, index) => (
-            <details key={project.id} id={project.id} open={index === 0}>
-              <summary>
-                <h3>{project.name}</h3>
-                <span>{project.result}</span>
-                <svg viewBox="0 0 20 20" aria-hidden="true">
-                  <path d="M4 7l6 6 6-6" />
-                </svg>
-              </summary>
-              <div className={styles.detail}>
-                <p>{project.story}</p>
-                <div>
-                  <p>
-                    <strong>
-                      {project.company}, {project.dates}
-                    </strong>
+            <WorkRow
+              key={project.id}
+              id={project.id}
+              open={index === 0}
+              summary={
+                <>
+                  <h3>{project.name}</h3>
+                  <span>{project.result}</span>
+                </>
+              }
+            >
+              <div>
+                <p>
+                  <strong>
+                    {project.company}, {project.dates}
+                  </strong>
+                </p>
+                <p className={styles.story}>{project.story}</p>
+                <p>{project.stack}</p>
+                <Screens project={project} />
+                {(project.demo || project.url) && (
+                  <p className={styles.rowLinks}>
+                    {project.demo && (
+                      <Link href={project.demo.href}>{project.demo.text}</Link>
+                    )}
+                    {project.url && (
+                      <a href={project.url}>Visit {project.name}</a>
+                    )}
                   </p>
-                  <p>{project.stack}</p>
-                  {project.url && (
-                    <a href={project.url}>Visit {project.name}</a>
-                  )}
-                </div>
+                )}
               </div>
-            </details>
+              <LiveChapter id={project.id} />
+            </WorkRow>
           ))}
         </div>
       </section>
 
+      <LoadingStory />
+      <SdkStory />
+
       <section className={`${shell.wrap} ${styles.section} ${styles.split}`}>
         <h2>{backend.title}</h2>
         <p className={styles.large}>{backend.text}</p>
+      </section>
+
+      <section className={`${shell.wrap} ${styles.section} ${styles.split}`}>
+        <h2>Experience and education</h2>
+        <dl className={styles.past}>
+          <div>
+            <dt>{background.years} of frontend work</dt>
+            <dd>
+              Juspay since September 2025, and Reliance Jio from 2022 until then.
+            </dd>
+          </div>
+          <div>
+            <dt>{background.degree}</dt>
+            <dd>
+              {background.school}, {background.studied}.
+            </dd>
+          </div>
+        </dl>
       </section>
 
       <section
@@ -98,6 +174,13 @@ export default function ProfileView() {
         <ul className={styles.side}>
           {sideProjects.map((project) => (
             <li key={project.name}>
+              <a href={project.url} className={styles.window} tabIndex={-1}>
+                <Image
+                  src={SHOTS[project.name]}
+                  alt={`${project.name} in use`}
+                  sizes="(max-width: 760px) 90vw, 360px"
+                />
+              </a>
               <h3>{project.name}</h3>
               <p>{project.text}</p>
               <p className={styles.sideLinks}>
@@ -113,15 +196,19 @@ export default function ProfileView() {
         <h2>What I work with</h2>
         <dl className={styles.skills}>
           {skills.map((skill) => (
-            <div key={skill.group}>
+            <Seen key={skill.group}>
               <dt>{skill.group}</dt>
-              <dd>{skill.items}</dd>
-            </div>
+              {skill.items.split(", ").map((item, i) => (
+                <dd key={item} style={{ "--i": i } as CSSProperties}>
+                  {item}
+                </dd>
+              ))}
+            </Seen>
           ))}
         </dl>
       </section>
 
-      <AskTerminal />
+      <AskTerminal files={demoFiles()} />
     </ViewShell>
   );
 }
