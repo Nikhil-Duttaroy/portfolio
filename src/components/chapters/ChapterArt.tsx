@@ -1,7 +1,8 @@
 "use client";
 
 import { type CSSProperties, useState } from "react";
-import styles from "./player.module.css";
+import type { ProjectId } from "@/content/profile";
+import styles from "./chapters.module.css";
 
 // Each drawing is a function of the time, in seconds, since its chapter began.
 // That is what lets the timeline scrub it backwards and forwards like a video.
@@ -12,11 +13,11 @@ interface ArtProps {
 const ramp = (at: number, from: number, to: number) =>
   Math.min(Math.max((at - from) / (to - from), 0), 1);
 
-const easeOut = (x: number) => 1 - (1 - x) ** 3;
+const easeOut = (x: number) => 1 - (1 - x) ** 4;
 
 const enter = (at: number, from: number) =>
   ({
-    "--in": easeOut(ramp(at, from, from + 0.5)),
+    "--in": easeOut(ramp(at, from, from + 0.7)),
     visibility: at > from ? "visible" : "hidden",
   }) as CSSProperties;
 
@@ -26,7 +27,7 @@ const requests = [
   { name: "Flight for a site visit", from: 6, done: 7.4, approved: true },
 ];
 
-export function ExpenseArt({ at }: ArtProps) {
+function ExpenseArt({ at }: ArtProps) {
   return (
     <div className={styles.cards} aria-hidden="true">
       <div className={styles.card}>
@@ -37,9 +38,12 @@ export function ExpenseArt({ at }: ArtProps) {
         <p key={name} className={styles.enter} style={enter(at, from)}>
           <span>{name}</span>
           {at < done ? (
-            <b>Checking</b>
+            <b key="checking">Checking</b>
           ) : (
-            <b className={approved ? styles.approved : styles.review}>
+            <b
+              key="done"
+              className={`${styles.verdict} ${approved ? styles.approved : styles.review}`}
+            >
               {approved ? "Approved" : "Needs review"}
             </b>
           )}
@@ -49,7 +53,7 @@ export function ExpenseArt({ at }: ArtProps) {
   );
 }
 
-export function StreamArt({ at }: ArtProps) {
+function StreamArt({ at }: ArtProps) {
   const [added, setAdded] = useState(false);
   const bundle = 100 - 90 * easeOut(ramp(at, 5.5, 7.5));
   // The connection drops for a moment and the picture adapts, then recovers.
@@ -76,19 +80,19 @@ export function StreamArt({ at }: ArtProps) {
           {slow ? "480p" : "4K"}
         </p>
         <svg
-          className={slow ? styles.soft : undefined}
+          className={`${styles.picture} ${slow ? styles.soft : ""}`}
           viewBox="0 20 300 330"
           preserveAspectRatio="xMidYMin slice"
           aria-hidden="true"
         >
-          <path d="M0 44h300" stroke="#7a2408" strokeWidth="7" />
+          <path d="M0 44h300" stroke="var(--art-line)" strokeWidth="7" />
           <g
             className={styles.sway}
             style={{ "--turn": `${Math.sin(at * 1.6) * 5}deg` } as CSSProperties}
           >
             <g
               fill="none"
-              stroke="#7a2408"
+              stroke="var(--art-line)"
               strokeWidth="5"
               strokeLinecap="round"
             >
@@ -101,10 +105,10 @@ export function StreamArt({ at }: ArtProps) {
             />
             <path
               d="M112 88c8 20 68 20 76 0l-14-6c-8 12-40 12-48 0z"
-              fill="#f3c2a4"
+              fill="var(--art-soft)"
             />
-            <path d="M150 104v206" stroke="#f3c2a4" strokeWidth="3" />
-            <g fill="#c2380c">
+            <path d="M150 104v206" stroke="var(--art-soft)" strokeWidth="3" />
+            <g fill="var(--art-line)">
               <circle cx="150" cy="140" r="4" />
               <circle cx="150" cy="180" r="4" />
               <circle cx="150" cy="220" r="4" />
@@ -141,7 +145,17 @@ const loads = [
   { label: "Before", seconds: 15 },
 ];
 
-export function WatchArt({ at }: ArtProps) {
+// Subtitles for the wait: what brought the time down.
+const captions = [
+  { from: 0, text: "Both timers run in real time." },
+  { from: 3, text: "First, I restructured the page." },
+  { from: 6.5, text: "Then I lazy-loaded what's off screen." },
+  { from: 10, text: "The rest loads in the background." },
+  { from: 13, text: "The old version is still loading." },
+  { from: 15, text: "That was the wait before." },
+];
+
+function WatchArt({ at }: ArtProps) {
   return (
     <div className={styles.race} aria-hidden="true">
       {loads.map(({ label, seconds }) => {
@@ -149,35 +163,35 @@ export function WatchArt({ at }: ArtProps) {
         return (
           <div key={label}>
             <svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMax slice">
-              <rect width="320" height="180" fill="#06222b" />
+              <rect width="320" height="180" fill="var(--pl-ink)" />
               {loaded ? (
-                <>
-                  <rect width="320" height="180" fill="#0f5d73" />
-                  <circle cx="262" cy="66" r="17" fill="#ffd166" />
+                <g className={styles.enter} style={enter(at, seconds - 0.01)}>
+                  <rect width="320" height="180" fill="var(--art-sky)" />
+                  <circle cx="262" cy="66" r="17" fill="var(--pl-pop)" />
                   <path
                     d="M0 146 60 94l46 36 64-76 56 65 40-32 54 43v50H0z"
-                    fill="#0a3f4f"
+                    fill="var(--art-hill)"
                   />
-                  <path d="M0 158h320v22H0z" fill="#06222b" />
+                  <path d="M0 158h320v22H0z" fill="var(--pl-ink)" />
                   <circle
                     className={styles.runner}
                     cx="70"
                     cy="147"
                     r="11"
-                    fill="#f58a5b"
+                    fill="var(--ch-stream)"
                     style={
                       {
                         "--jump": `${-44 * Math.abs(Math.sin(at * 2.4))}px`,
                       } as CSSProperties
                     }
                   />
-                </>
+                </g>
               ) : (
                 <path
                   className={styles.spinner}
                   d="M160 66a24 24 0 1 1-24 24"
                   fill="none"
-                  stroke="#7cc6d6"
+                  stroke="var(--ch-watch)"
                   strokeWidth="6"
                   strokeLinecap="round"
                   style={{ "--turn": `${at * 300}deg` } as CSSProperties}
@@ -192,7 +206,17 @@ export function WatchArt({ at }: ArtProps) {
           </div>
         );
       })}
-      <p className={styles.real}>Both timers run in real time.</p>
+      <p className={styles.caption}>
+        {captions.findLast(({ from }) => at >= from)?.text}
+      </p>
     </div>
   );
 }
+
+/** Newest first, so everything opens on the current job. `length` is in
+ *  seconds; `still` is the moment to show when nothing is playing. */
+export const SCENES = [
+  { id: "expense", length: 10, still: 8.5, Art: ExpenseArt },
+  { id: "stream", length: 10, still: 8, Art: StreamArt },
+  { id: "watch", length: 17, still: 5, Art: WatchArt },
+] satisfies { id: ProjectId; length: number; still: number; Art: unknown }[];

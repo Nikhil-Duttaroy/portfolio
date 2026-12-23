@@ -3,24 +3,15 @@
 import Link from "next/link";
 import {
   type CSSProperties,
-  Fragment,
   type KeyboardEvent,
+  memo,
   useEffect,
   useRef,
   useState,
 } from "react";
-import { links, type ProjectId, projects, teamSize } from "@/content/profile";
-import { ExpenseArt, StreamArt, WatchArt } from "./ChapterArt";
+import { SCENES } from "@/components/chapters/ChapterArt";
+import { links, projects, teamSize } from "@/content/profile";
 import styles from "./player.module.css";
-
-// Newest first, so the player opens on the current job. `length` is in seconds;
-// `still` is the moment to land on when the player is paused, once the drawing
-// has something to show.
-const SCENES = [
-  { id: "expense", length: 10, still: 8.5, Art: ExpenseArt },
-  { id: "stream", length: 10, still: 8, Art: StreamArt },
-  { id: "watch", length: 17, still: 5, Art: WatchArt },
-] satisfies { id: ProjectId; length: number; still: number; Art: unknown }[];
 
 const chapters = SCENES.map((scene, i) => ({
   ...projects.find((project) => project.id === scene.id)!,
@@ -29,6 +20,19 @@ const chapters = SCENES.map((scene, i) => ({
 }));
 
 const END = SCENES.reduce((sum, { length }) => sum + length, 0);
+
+type SceneId = (typeof chapters)[number]["id"] | "poster" | "end";
+const ORDER: SceneId[] = ["poster", ...chapters.map(({ id }) => id), "end"];
+
+interface Layer {
+  key: number;
+  scene: SceneId;
+  /** Which side it comes in from: later chapters from the right. */
+  from: "right" | "left";
+}
+
+const TITLE = "I build video players, so here is my career in one.";
+const SLIDE = 1000; // a little longer than the slide in the styles
 
 const clock = (seconds: number) =>
   `0:${String(Math.floor(seconds)).padStart(2, "0")}`;
@@ -50,6 +54,26 @@ export function CareerPlayer() {
   const poster = time === 0 && !playing;
   const index = chapters.findLastIndex(({ start }) => time >= start);
   const chapter = poster || ended ? null : chapters[index];
+  const scene: SceneId = poster ? "poster" : (chapter?.id ?? "end");
+
+  // The picture is a stack: a new scene slides in over the last one, which
+  // stays in place underneath until it is covered.
+  const [stack, setStack] = useState<Layer[]>([
+    { key: 0, scene: "poster", from: "right" },
+  ]);
+  const top = stack[stack.length - 1];
+  if (top.scene !== scene) {
+    const later = ORDER.indexOf(scene) > ORDER.indexOf(top.scene);
+    setStack([
+      ...stack.slice(-2),
+      { key: top.key + 1, scene, from: later ? "right" : "left" },
+    ]);
+  }
+
+  useEffect(() => {
+    const timer = setTimeout(() => setStack((all) => all.slice(-1)), SLIDE);
+    return () => clearTimeout(timer);
+  }, [top.key]);
 
   useEffect(() => {
     if (!running) return;
@@ -114,73 +138,31 @@ export function CareerPlayer() {
       <div
         ref={player}
         className={styles.player}
-        data-chapter={chapter?.id ?? (ended ? "end" : "poster")}
+        data-chapter={scene}
       >
         <div className={styles.frame}>
-          <div className={poster ? styles.poster : styles.hidden}>
-            <h1>I build video players, so here is my career in one.</h1>
-            <p>
-              I&apos;m Nikhil Duttaroy, a frontend engineer leading a team of{" "}
-              {teamSize} at Juspay. Before that I spent three years on shoppable video
-              and live streaming at Reliance Jio.
-            </p>
-          </div>
-
-          {poster && (
-            <button
-              type="button"
-              className={styles.bigPlay}
-              onClick={playFromFrame}
-              aria-label="Play my career"
-            >
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M8.5 5.5v13L19 12z" fill="currentColor" />
-              </svg>
-            </button>
-          )}
-
-          {chapter && (
-            <Fragment key={chapter.id}>
-              <div className={styles.text}>
-                <div>
-                  <p className={styles.where}>
-                    {chapter.company}, {chapter.dates}
-                  </p>
-                  <h2>{chapter.name}</h2>
-                </div>
-                <div>
-                  <p className={styles.line}>{chapter.short}</p>
-                  <Link
-                    href={`/profile#${chapter.id}`}
-                    className={styles.action}
-                  >
-                    Read more about it
-                  </Link>
-                </div>
+          {!poster && <h1 className={styles.hidden}>{TITLE}</h1>}
+          {stack.map((layer) => {
+            const covered = layer !== top;
+            return (
+              <div
+                key={layer.key}
+                className={styles.layer}
+                data-chapter={layer.scene}
+                data-from={layer.key ? layer.from : undefined}
+                data-covered={covered ? top.from : undefined}
+                inert={covered}
+                aria-hidden={covered || undefined}
+              >
+                <Scene
+                  scene={layer.scene}
+                  at={time - (chapter?.start ?? 0)}
+                  covered={covered}
+                  onPlay={playFromFrame}
+                />
               </div>
-              <div className={styles.art}>
-                <chapter.Art at={time - chapter.start} />
-              </div>
-            </Fragment>
-          )}
-
-          {ended && (
-            <div className={styles.end}>
-              <h2>Want to be in the next chapter?</h2>
-              <div>
-                <a href={links.call} className={styles.action}>
-                  Book a 30-minute call
-                </a>
-                <button
-                  type="button"
-                  className={styles.again}
-                  onClick={playFromFrame}
-                >
-                  Watch again
-                </button>
-              </div>
-            </div>
-          )}
+            );
+          })}
         </div>
 
         <div className={styles.controls}>
@@ -241,8 +223,93 @@ export function CareerPlayer() {
         </div>
       </div>
       <p className={styles.note}>
-        The pictures in the player are drawings, not screenshots.
+        The pictures in the player are drawings. Real screens from Jio are{" "}
+        <Link href="/profile#stream">in the profile</Link>.
       </p>
     </section>
   );
 }
+
+interface SceneProps {
+  scene: SceneId;
+  at: number;
+  covered: boolean;
+  onPlay: () => void;
+}
+
+/** One scene of the player. A covered scene keeps the frame it was left on. */
+const Scene = memo(
+  function Scene({ scene, at, onPlay }: SceneProps) {
+    if (scene === "poster") {
+      return (
+        <>
+          <div className={styles.poster}>
+            <h1>{TITLE}</h1>
+            <p>
+              I&apos;m Nikhil Duttaroy, a frontend engineer leading a team of{" "}
+              {teamSize} at Juspay. Before that I spent three years on shoppable
+              video and live streaming at Reliance Jio.
+            </p>
+          </div>
+          <button
+            type="button"
+            className={styles.bigPlay}
+            onClick={onPlay}
+            aria-label="Play my career"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M8.5 5.5v13L19 12z" fill="currentColor" />
+            </svg>
+          </button>
+        </>
+      );
+    }
+
+    if (scene === "end") {
+      return (
+        <div className={styles.end}>
+          <h2>Want to be in the next chapter?</h2>
+          <div>
+            <a href={links.call} className={styles.action}>
+              Book a 30-minute call
+            </a>
+            <button type="button" className={styles.again} onClick={onPlay}>
+              Watch again
+            </button>
+          </div>
+        </div>
+      );
+    }
+
+    const chapter = chapters.find(({ id }) => id === scene)!;
+    return (
+      <>
+        <div className={styles.text}>
+          <div>
+            <p className={styles.where}>
+              {chapter.company}, {chapter.dates}
+            </p>
+            <h2>{chapter.name}</h2>
+          </div>
+          <div>
+            <p className={styles.line}>{chapter.short}</p>
+            <p className={styles.more}>
+              <Link href={`/profile#${chapter.id}`} className={styles.action}>
+                Read more about it
+              </Link>
+              {chapter.url && (
+                <a href={chapter.url} className={styles.visit}>
+                  Visit the site
+                </a>
+              )}
+            </p>
+          </div>
+        </div>
+        <div className={styles.art}>
+          <chapter.Art at={at} />
+        </div>
+      </>
+    );
+  },
+  (_, next) => next.covered
+);

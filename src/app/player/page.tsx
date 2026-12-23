@@ -1,68 +1,69 @@
-import type { Metadata } from "next";
+import Link from "next/link";
+import { Code } from "@/components/code/Code";
 import { ViewShell } from "@/components/view/ViewShell";
-import { backend, sideProjects } from "@/content/profile";
-import { archivo } from "../fonts";
-import { CareerPlayer } from "./CareerPlayer";
 import shell from "@/components/view/view.module.css";
+import { share } from "@/content/share";
+import { demoSource } from "@/demos/source";
+import { archivo, sometype } from "../fonts";
+import { AdaptiveDemo } from "./AdaptiveDemo";
+import { CareerPlayer } from "./CareerPlayer";
 import styles from "./player.module.css";
 
-export const metadata: Metadata = {
-  title: "Career player",
-  description:
-    "Play through three projects: Juspay's expense app, JioStream and JioGames Watch.",
-};
+export const metadata = share(
+  "Career player",
+  "Play through three projects, then try to break a small adaptive video player.",
+  "/player"
+);
 
 export default function PlayerView() {
   return (
     <ViewShell
       view="/player"
-      className={`${archivo.className} ${styles.view}`}
+      className={`${archivo.className} ${sometype.variable} ${styles.view}`}
       ask="Want to talk about a role or a project?"
     >
       <CareerPlayer />
 
-      <section id="work" className={`${shell.wrap} ${styles.split}`}>
-        <h2>What changed after I&nbsp;joined Juspay</h2>
-        <div className={styles.changes}>
+      <section id="adapt" className={`${shell.wrap} ${styles.adapt}`}>
+        <div className={styles.lead}>
+          <h2>Now try to break one</h2>
+          <p>
+            The JioStream player follows the viewer&apos;s connection. I directed
+            Claude to build this small version for the page, so it isn&apos;t
+            Jio&apos;s code. Put the viewer in a lift and watch the picture soften
+            instead of stop. Then turn adapting off.
+          </p>
+        </div>
+        <AdaptiveDemo />
+        <div className={styles.rule}>
           <div>
-            <h3>Features now take 3 days, down from 2 weeks</h3>
+            <h3>The rule behind it</h3>
             <p>
-              I wrote AI rules and skills from our design system, so tools reuse
-              the components we already have and the interface stays consistent.
+              Pick the best picture the connection can carry with some room to
+              spare, and be more careful when little video is left. This is the
+              file the demo above is running.
+            </p>
+            <p>
+              The connection speeds and the download are simulated.
             </p>
           </div>
-          <div>
-            <h3>An expense app went live in 1.5 months</h3>
-            <p>
-              Claims, travel requests and virtual cards, on web and mobile,
-              starting from nothing.
-            </p>
-          </div>
-          <div>
-            <h3>The interface can change without touching the logic</h3>
-            <p>
-              I designed each module as its own SDK on top of a plain JavaScript
-              core.
-            </p>
-          </div>
+          <Code name="pickQuality.ts" source={demoSource("pickQuality.ts")} />
         </div>
       </section>
 
-      <section className={`${shell.wrap} ${styles.split}`}>
-        <h2>{backend.title}</h2>
-        <p className={styles.backend}>{backend.text}</p>
-      </section>
-
-      <section id="projects" className={`${shell.wrap} ${styles.projects}`}>
-        <h2>Built on my own time</h2>
-        <div className={styles.tiles}>
-          {sideProjects.map((project) => (
-            <a key={project.name} href={project.url}>
-              <h3>{project.name}</h3>
-              <p>{project.text}</p>
-            </a>
-          ))}
-        </div>
+      <section className={`${shell.wrap} ${styles.next}`}>
+        <h2>There&apos;s more behind each chapter</h2>
+        <ul>
+          <li>
+            <Link href="/profile#loading">How 15 seconds became 1</Link>
+          </li>
+          <li>
+            <Link href="/profile#sdk">Why every feature is an SDK</Link>
+          </li>
+          <li>
+            <Link href="/receipts">The numbers, one receipt each</Link>
+          </li>
+        </ul>
       </section>
     </ViewShell>
   );
