@@ -153,11 +153,19 @@
   text-underline-offset: 4px;
 }
 
+.place {
+  margin-top: 24px;
+}
+
+.place a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
 .social {
   display: flex;
   flex-wrap: wrap;
   gap: 4px 24px;
-  margin-top: 16px;
 }
 
 .social a {
@@ -198,5 +206,41 @@
 
   .change {
     padding-inline: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .shell :is(a, button) {
+    transition:
+      background-color 0.25s,
+      scale 0.45s var(--spring);
+  }
+
+  .shell :is(.primary, .secondary, .change, button):active {
+    scale: 0.96;
+  }
+
+  /* Sections glide up with the scroll itself, so the motion is exactly as fast
+     as the reader. Browsers without scroll timelines show them in place. The
+     work section stays still, since links point at its rows. (Written as an
+     attribute because CSS modules rename ids.) */
+  @supports (animation-timeline: view()) {
+    .main > section:not(:first-child, [id="work"]) > *,
+    .contactInner > * {
+      animation: glide linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+
+    .main > section:not(:first-child, [id="work"]) > :nth-child(2),
+    .contactInner > :nth-child(2) {
+      --from: 56px;
+    }
+  }
+}
+
+@keyframes glide {
+  from {
+    transform: translateY(var(--from, 32px));
   }
 }
