@@ -105,11 +105,6 @@
   max-width: 14.5em;
 }
 
-.door > .skill {
-  margin-top: 6px;
-  font-weight: 650;
-}
-
 .art {
   position: relative;
   flex: 1;

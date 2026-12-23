@@ -41,7 +41,6 @@ export default function Entry() {
         <Link href="/player" className={`${styles.door} ${styles.player}`}>
           <h2>Play it like a video</h2>
           <p>Watch my three biggest projects.</p>
-          <p className={styles.skill}>Made with Frontend Design</p>
           <span className={styles.art} aria-hidden="true">
             <span className={styles.screen}>
               <svg viewBox="0 0 60 60" width="64" height="64">
@@ -57,7 +56,6 @@ export default function Entry() {
         <Link href="/receipts" className={`${styles.door} ${styles.receipts}`}>
           <h2>Check the receipts</h2>
           <p>Pick a claim and see the numbers behind it.</p>
-          <p className={styles.skill}>Made with Taste Skill</p>
           <span className={styles.art} aria-hidden="true">
             <span className={styles.slot} />
             <span className={styles.paper}>
@@ -80,7 +78,6 @@ export default function Entry() {
         <Link href="/profile" className={`${styles.door} ${styles.profile}`}>
           <h2>Just read about me</h2>
           <p>Work, skills and a terminal, on one page.</p>
-          <p className={styles.skill}>Made with Impeccable</p>
           <span className={styles.art}>
             <Image
               src={portrait}
