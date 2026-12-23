@@ -9,7 +9,7 @@ import styles from "./player.module.css";
 export const metadata: Metadata = {
   title: "Career player",
   description:
-    "Drag through three projects: JioStream, JioGames Watch and Juspay's expense app.",
+    "Play through three projects: Juspay's expense app, JioStream and JioGames Watch.",
 };
 
 export default function PlayerView() {

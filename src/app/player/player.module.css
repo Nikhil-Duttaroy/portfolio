@@ -51,7 +51,8 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   /* The player fills the first screen: header, controls and note take 300px. */
-  min-height: clamp(452px, 100dvh - 300px, 700px);
+  --height: clamp(452px, 100dvh - 300px, 700px);
+  min-height: var(--height);
   background: var(--chapter);
   color: #0b2a33;
 }
@@ -195,14 +196,42 @@
   padding: 30px clamp(20px, 3vw, 40px) 30px 0;
 }
 
-.phone {
-  position: relative;
+/* The drawings set --in (0 to 1) as the playhead moves. */
+.enter {
+  opacity: var(--in);
+}
+
+.stream {
   width: 300px;
   max-width: 100%;
   margin-inline: auto;
+}
+
+.phone {
+  position: relative;
   overflow: hidden;
   border-radius: 26px;
   background: #ffe3d3;
+}
+
+.quality {
+  position: absolute;
+  z-index: 1;
+  top: 14px;
+  left: 14px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: #0b2a33;
+  color: #f3f8f8;
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.soft {
+  filter: blur(2.5px);
 }
 
 .product {
@@ -233,26 +262,62 @@
   background: #0d6b45;
 }
 
-.monitor {
-  padding: 14px;
-  border-radius: 16px;
-  background: #06222b;
-  color: #f3f8f8;
+.bundle {
+  margin-top: 14px;
 }
 
-.monitor p {
+.bundle p {
   display: flex;
-  gap: 10px;
+  justify-content: space-between;
+  font-size: 17px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.bundle i {
+  display: block;
+  height: 14px;
+  margin-top: 6px;
+  border-radius: 4px;
+  background: #0b2a33;
+}
+
+.race {
+  display: grid;
+  gap: 16px;
+}
+
+.race > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+  gap: 20px;
   align-items: center;
-  margin-top: 12px;
-  font-size: 15px;
+}
+
+.race svg {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: calc((var(--height) - 124px) / 2);
+  border-radius: 14px;
+}
+
+.race div p {
+  display: grid;
+  font-size: 17px;
   font-weight: 600;
 }
 
-.monitor b {
-  padding: 3px 9px;
-  border-radius: 6px;
-  background: #c2380c;
+.race b {
+  font-size: clamp(30px, 3.4vw, 46px);
+  font-weight: 750;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.real {
+  font-size: 16px;
 }
 
 .cards {
@@ -326,11 +391,16 @@
 }
 
 .bar input {
+  /* Two gaps where chapters meet, over the played and unplayed parts. */
   --track: linear-gradient(
-    90deg,
-    var(--chapter) var(--played),
-    #466a74 var(--played)
-  );
+      90deg,
+      transparent calc(var(--cut1) - 2px),
+      #0b2a33 0 calc(var(--cut1) + 2px),
+      transparent 0 calc(var(--cut2) - 2px),
+      #0b2a33 0 calc(var(--cut2) + 2px),
+      transparent 0
+    ),
+    linear-gradient(90deg, var(--chapter) var(--played), #466a74 var(--played));
   flex: 1;
   min-width: 0;
   height: 44px;
@@ -374,13 +444,19 @@
   background: #f3f8f8;
 }
 
-/* Lines each chapter button up with its third of the timeline. */
+.clock {
+  flex: none;
+  min-width: 6.2em;
+  text-align: right;
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+}
+
 .chapters {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 10px;
   margin-top: 10px;
-  padding-left: 68px;
 }
 
 .chapters button {
@@ -490,6 +566,35 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .enter {
+    transform: translateY(calc((1 - var(--in)) * 18px));
+  }
+
+  .sway {
+    transform: rotate(var(--turn));
+    transform-origin: 150px 44px;
+  }
+
+  .spinner {
+    transform: rotate(var(--turn));
+    transform-origin: 160px 90px;
+  }
+
+  .runner {
+    transform: translateY(var(--jump));
+  }
+
+  .text,
+  .art {
+    animation: arrive 0.35s ease-out;
+  }
+
+  @keyframes arrive {
+    from {
+      opacity: 0;
+    }
+  }
+
   .frame,
   .play,
   .chapters button {
@@ -508,14 +613,53 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
-  /* Tall enough for the longest chapter, so switching doesn't move the page. */
+  /* The picture and the controls (156px) share a phone screen, even with the
+     browser's toolbars showing. Every chapter has the same height. */
+  .frame {
+    --height: clamp(488px, 100svh - 156px, 604px);
+    grid-template-rows: auto 1fr;
+  }
+
+  .controls {
+    padding: 14px 16px 16px;
+  }
+
   .text {
-    min-height: 350px;
-    padding: 28px 20px 12px;
+    gap: 8px;
+    min-height: 208px;
+    padding: 18px 20px 0;
+  }
+
+  .where {
+    font-size: 16px;
+  }
+
+  .text h2 {
+    margin-top: 2px;
+    font-size: clamp(25px, 7.4vw, 34px);
+  }
+
+  .line {
+    font-size: 17px;
+  }
+
+  /* A text link here, to leave the room to the picture. */
+  .text .action {
+    margin-top: 2px;
+    padding: 10px 0;
+    background: none;
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 4px;
   }
 
   .poster {
-    padding: 28px 20px;
+    gap: 18px;
+    padding: 24px 20px 0;
+  }
+
+  .poster p {
+    font-size: 18px;
   }
 
   .poster h1,
@@ -526,17 +670,56 @@
   .bigPlay {
     grid-column: 1;
     grid-row: 2;
-    margin: 0 20px 24px;
+    margin: 0 20px 20px;
   }
 
   .art {
-    min-height: 452px;
-    padding: 20px;
+    padding: 6px 20px 16px;
+  }
+
+  .stream {
+    width: 100%;
+  }
+
+  .phone > svg {
+    display: block;
+    width: 100%;
+    height: 200px;
+  }
+
+  .bundle {
+    margin-top: 10px;
+  }
+
+  .card {
+    height: 92px;
+    padding: 14px 18px;
+  }
+
+  .card i {
+    width: 34px;
+    height: 24px;
+  }
+
+  .cards {
+    gap: 8px;
+  }
+
+  .cards p {
+    padding-block: 10px;
+  }
+
+  .race {
+    gap: 10px;
+  }
+
+  .race svg {
+    max-height: 106px;
   }
 
   .chapters {
+    grid-template-columns: repeat(3, auto);
     gap: 6px;
-    padding-left: 0;
   }
 
   .chapters button {
@@ -547,12 +730,36 @@
   }
 
   .chapters span {
-    margin-top: 2px;
-    font-size: 14px;
+    display: none;
   }
 
   .tiles a {
     min-height: 180px;
     padding: 26px;
+  }
+}
+
+@media (max-width: 360px) {
+  .chapters {
+    gap: 4px;
+  }
+
+  .chapters button {
+    padding: 10px 6px;
+    font-size: 14px;
+  }
+
+  .clock {
+    min-width: 0;
+    font-size: 14px;
+  }
+
+  .cards p {
+    padding-inline: 12px;
+    font-size: 14px;
+  }
+
+  .cards p span {
+    white-space: nowrap;
   }
 }

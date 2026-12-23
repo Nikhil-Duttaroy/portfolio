@@ -3,6 +3,7 @@
 import Link from "next/link";
 import {
   type CSSProperties,
+  Fragment,
   type KeyboardEvent,
   useEffect,
   useRef,
@@ -12,55 +13,84 @@ import { links, type ProjectId, projects, teamSize } from "@/content/profile";
 import { ExpenseArt, StreamArt, WatchArt } from "./ChapterArt";
 import styles from "./player.module.css";
 
-const ORDER: ProjectId[] = ["stream", "watch", "expense"];
-const ART = { stream: StreamArt, watch: WatchArt, expense: ExpenseArt };
-const chapters = ORDER.map((id) => projects.find((p) => p.id === id)!);
+// Newest first, so the player opens on the current job. `length` is in seconds;
+// `still` is the moment to land on when the player is paused, once the drawing
+// has something to show.
+const SCENES = [
+  { id: "expense", length: 10, still: 8.5, Art: ExpenseArt },
+  { id: "stream", length: 10, still: 8, Art: StreamArt },
+  { id: "watch", length: 17, still: 5, Art: WatchArt },
+] satisfies { id: ProjectId; length: number; still: number; Art: unknown }[];
 
-const LENGTH = 100; // timeline units per chapter
-const END = LENGTH * chapters.length;
-const TICK = 80; // ms per unit, so a chapter plays for 8 seconds
-const OPENING = 20; // where a chapter button lands, just inside the chapter
+const chapters = SCENES.map((scene, i) => ({
+  ...projects.find((project) => project.id === scene.id)!,
+  ...scene,
+  start: SCENES.slice(0, i).reduce((sum, { length }) => sum + length, 0),
+}));
+
+const END = SCENES.reduce((sum, { length }) => sum + length, 0);
+
+const clock = (seconds: number) =>
+  `0:${String(Math.floor(seconds)).padStart(2, "0")}`;
+
+// A range thumb travels between 12px from each end, so marks on the track do too.
+const onTrack = (seconds: number) =>
+  `calc(12px + (100% - 24px) * ${(seconds / END).toFixed(4)})`;
 
 export function CareerPlayer() {
   const [time, setTime] = useState(0);
   const [wantsPlay, setWantsPlay] = useState(false);
+  const [scrubbing, setScrubbing] = useState(false);
+  const player = useRef<HTMLDivElement>(null);
   const playButton = useRef<HTMLButtonElement>(null);
 
   const playing = wantsPlay && time < END;
+  const running = playing && !scrubbing;
   const ended = time >= END;
   const poster = time === 0 && !playing;
-  const index = Math.min(Math.floor(time / LENGTH), chapters.length - 1);
+  const index = chapters.findLastIndex(({ start }) => time >= start);
   const chapter = poster || ended ? null : chapters[index];
-  const Art = chapter && ART[chapter.id];
 
   useEffect(() => {
-    if (!playing) return;
-    const timer = setInterval(
-      () => setTime((t) => Math.min(t + 1, END)),
-      TICK
-    );
-    return () => clearInterval(timer);
-  }, [playing]);
-
-  const seek = (to: number) => {
-    setWantsPlay(false);
-    setTime(to);
-  };
+    if (!running) return;
+    let last = performance.now();
+    let frame = requestAnimationFrame(function step(now) {
+      // The cap stops a jump when the visitor comes back from another tab.
+      const passed = Math.min(Math.max(now - last, 0) / 1000, 0.25);
+      last = now;
+      setTime((t) => Math.min(t + passed, END));
+      frame = requestAnimationFrame(step);
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [running]);
 
   const togglePlay = () => {
     if (ended) setTime(0);
     setWantsPlay(!playing);
   };
 
-  // The big buttons leave the page once pressed, so keyboard focus moves to
-  // the one that stays.
-  const playFromFrame = () => {
-    togglePlay();
-    playButton.current?.focus();
+  const playChapter = (start: number, still: number) => {
+    const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    setTime(calm ? start + still : start);
+    setWantsPlay(!calm);
   };
 
-  // One arrow press moves a whole chapter instead of 1/300th of the timeline.
+  // The big buttons leave the page once pressed, so keyboard focus moves to
+  // the one that stays. The scroll is separate: focusing alone would centre
+  // the small button on a phone and push the picture off the screen.
+  const playFromFrame = () => {
+    togglePlay();
+    playButton.current?.focus({ preventScroll: true });
+    player.current?.scrollIntoView({ block: "nearest" });
+  };
+
+  // On the timeline, an arrow moves a whole chapter and space plays or pauses.
   const onKeyDown = (event: KeyboardEvent) => {
+    if (event.key === " ") {
+      event.preventDefault();
+      togglePlay();
+      return;
+    }
     const step = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[
       event.key
     ];
@@ -68,9 +98,9 @@ export function CareerPlayer() {
     event.preventDefault();
     const from = poster ? -1 : ended ? chapters.length : index;
     const next = from + step;
-    if (next < 0) seek(0);
-    else if (next >= chapters.length) seek(END);
-    else seek(next * LENGTH + OPENING);
+    if (next < 0) setTime(0);
+    else if (next >= chapters.length) setTime(END);
+    else setTime(chapters[next].start + (playing ? 0 : chapters[next].still));
   };
 
   const position = chapter
@@ -82,6 +112,7 @@ export function CareerPlayer() {
   return (
     <section aria-label="Career player" className={styles.playerWrap}>
       <div
+        ref={player}
         className={styles.player}
         data-chapter={chapter?.id ?? (ended ? "end" : "poster")}
       >
@@ -108,8 +139,8 @@ export function CareerPlayer() {
             </button>
           )}
 
-          {chapter && Art && (
-            <>
+          {chapter && (
+            <Fragment key={chapter.id}>
               <div className={styles.text}>
                 <div>
                   <p className={styles.where}>
@@ -128,9 +159,9 @@ export function CareerPlayer() {
                 </div>
               </div>
               <div className={styles.art}>
-                <Art />
+                <chapter.Art at={time - chapter.start} />
               </div>
-            </>
+            </Fragment>
           )}
 
           {ended && (
@@ -172,22 +203,35 @@ export function CareerPlayer() {
               type="range"
               min={0}
               max={END}
+              step={0.01}
               value={time}
-              onChange={(event) => seek(Number(event.target.value))}
+              onChange={(event) => setTime(Number(event.target.value))}
+              onPointerDown={() => setScrubbing(true)}
+              onPointerUp={() => setScrubbing(false)}
+              onPointerCancel={() => setScrubbing(false)}
               onKeyDown={onKeyDown}
               aria-label="Career timeline"
               aria-valuetext={position}
-              style={{ "--played": `${(time / END) * 100}%` } as CSSProperties}
+              style={
+                {
+                  "--played": onTrack(time),
+                  "--cut1": onTrack(chapters[1].start),
+                  "--cut2": onTrack(chapters[2].start),
+                } as CSSProperties
+              }
             />
+            <span className={styles.clock}>
+              {clock(time)} / {clock(END)}
+            </span>
           </div>
           <div className={styles.chapters}>
-            {chapters.map((c, i) => (
+            {chapters.map((c) => (
               <button
                 key={c.id}
                 type="button"
                 data-chapter={c.id}
                 aria-pressed={c === chapter}
-                onClick={() => seek(i * LENGTH + OPENING)}
+                onClick={() => playChapter(c.start, c.still)}
               >
                 <strong>{c.name}</strong>
                 <span>{c.result}</span>
