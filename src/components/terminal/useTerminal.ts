@@ -25,7 +25,7 @@ const sideByName = (name: string) => {
 };
 
 const ANSWERS: Record<string, string> = {
-  help: "Ask about: work, projects, skills, experience, education, team, ai, sdk, backend, speed, size, users, mobile, sales, proof, code, resume, hire, contact\nOr by name: expense, jiostream, jiogames, mediamorph, textcollabo\nGo to: player, receipts, profile, original, home\nRead code: ls, then cat and a file name\nTab completes, up brings back the last one, clear clears",
+  help: "Ask about: work, projects, skills, experience, education, team, leading, qa, ai, sdk, backend, speed, size, users, mobile, sales, proof, numbers, code, resume, hire, contact\nOr by name: expense, jiostream, jiogames, mediamorph, textcollabo\nGo to: player, receipts, profile, original, home\nRead code: ls, then cat and a file name\nTab completes, up brings back the last one, clear clears",
   hello: "Hi! Ask me what I've built, what I work with, or how to reach me.",
   about: `I'm Nikhil, a frontend engineer in ${place}. I lead a team of ${team} at Juspay and pick up backend tasks too. Before that I spent three years on video at Reliance Jio.`,
   work: projects.map((p) => `${p.name} (${p.company}): ${p.result}`).join("\n"),
@@ -38,10 +38,12 @@ const ANSWERS: Record<string, string> = {
   backend: backend.text,
   skills: skills.map((s) => `${s.group}: ${s.items}`).join("\n"),
   speed:
-    "JioGames Watch took 15 seconds to show its main content. One API call returned the layout and every video at once, so the page froze until all of it arrived. I drew the layout first, split the API so it answered in chunks, asked only for what was on screen and fetched the rest in the background. It came down to 1 second.\nThe long version: type profile",
+    "JioGames Watch took 15 seconds to show its main content. One API call returned the layout and every video at once, so the page froze until all of it arrived. Pagination and caching the API came first, and barely changed the wait. So I drew the layout first, split the API so it answered in chunks, asked only for what was on screen and fetched the rest in the background. It came down to 1 second, measured in Chrome DevTools and Lighthouse.\nThe long version: type profile",
   sales: byId("stream"),
   proof:
-    "Load time, 15 seconds to 1: Largest Contentful Paint, the moment the main content shows.\nFeatures, 2 weeks to 3 days: working days, so 10 before and 3 after.\nThe 400%: reported by our sales team, from a low starting point. I don't have their exact before and after. My part was the player.\nEach one has a receipt: type receipts",
+    "Load time, 15 seconds to 1: Largest Contentful Paint, the moment the main content shows, measured in Chrome DevTools and Lighthouse.\nFeatures, 2 weeks to 3 days: working days, so 10 before and 3 after.\nThe 400%: reported by our sales team, from a low starting point. I don't have their exact before and after. My part was the player.\nEach one has a receipt: type receipts\nFor the other numbers on my resume, type numbers",
+  numbers:
+    "The two 50% figures on my resume come from our product team, and the 99.9% uptime from infra analytics. The 3x faster UI is an estimate from Lighthouse and our internal tooling.",
   sdk: "Every feature is its own SDK, with over-the-air updates, so any app can plug in only the ones it needs. Two layers sit underneath: Core is plain business logic, UI is our components and design system. A module stitches them together. Type cat claim.ts to see what a core looks like.",
   ai: "At Juspay I built workflows that help our developers use AI effectively, with rules and skills based on our design system. Features went from 2 weeks to 3 days.",
   mobile: "I build mobile apps with React Native and Expo. The expense app at Juspay runs on web and mobile.",
@@ -52,7 +54,14 @@ const ANSWERS: Record<string, string> = {
   title: `Software Development Engineer at Juspay, where I lead the frontend team of ${team}. It was the same title at Reliance Jio.`,
   experience: `${background.years}. Reliance Jio from 2022 to 2025, and Juspay since September 2025.`,
   education: `${background.degree}, ${background.school}, ${background.studied}.`,
-  team: `I lead a frontend team of ${team} at Juspay. I designed the SDKs everything is built from, built the workflows that help the team use AI effectively and mentor people on them, and helped set up how we work with QA in Git and Jenkins.`,
+  team: `I lead a frontend team of ${team} at Juspay. I designed the SDKs everything is built from, built the workflows that help the team use AI effectively and mentor people on them, and got us to test work before it's merged. Type qa for that story.`,
+  leading:
+    "I work as one of the team first, so I run into the same problems. I ask what would help and try it on my own work, with my ideas added. If it helps, one or two teammates try it too. Once the team agrees, it becomes our standard.\nFor an example, type qa",
+  qa: "We used to merge work once it was reviewed, and QA tested it afterwards. When one feature had to go out, the work merged before it was usually still untested, so we cherry-picked its commits. I suggested we test first and merge only what passes, and updated Jenkins so several branches run in one deployment, at one address. QA tests them side by side, and demos run there too.\nTo see it drawn, type profile",
+  rejected:
+    "A look for the expense app based on iOS Liquid Glass, with a lot of animation. The app has to work on Android too, and an expense app can't be slow.\nFor what I sent back on this site, type mistakes",
+  mistakes:
+    "On this site, Claude's first front page was plain, its animations were stiff and the player flickered between chapters. I sent all three back. For the pictures, type receipts",
   where: `I'm based in ${place}. For remote work or moving, ask me directly: ${links.address}`,
   start: `I'd rather tell you that directly. Write to ${links.address}`,
   money: `That's one for a conversation. Write to ${links.address}`,
@@ -68,6 +77,10 @@ const ANSWERS: Record<string, string> = {
 // Questions that name a tool but aren't about knowing it, such as "did you
 // write this or did Claude?". They are looked at before the tools are.
 const FIRST: [RegExp, string][] = [
+  [/\b(reject(ed)?|turn(ed)? down|sa(y|id) no|sen[dt] back|push(ed)? back|disagreed?)\b/, "rejected"],
+  [/\bclaude\b.*\b(wrong|mistakes?|bad(ly)?)\b/, "mistakes"],
+  [/\bgit ?flow\b|\bcherry-?pick|\bbranching\b|\bhow\b.*\b(git|jenkins)\b/, "qa"],
+  [/\bhow (do|did|would) you (lead|manage|run)\b|\b(leadership|management|leading)\b/, "leading"],
   [/\b(claude|ai)\b.*\b(this|site|portfolio|page)\b|\b(this|site|portfolio|page)\b.*\b(claude|ai)\b|\bclaude do\b/, "site"],
   [/\b(did (you|claude|ai)|who|was|is)\b.*\b(writ|wrote|cod|buil|design|ma[dk]e)\w*.*\b(this|site|portfolio|page|claude|ai)\b/, "site"],
   [/\b(source|repo(sitory)?|(your|the|see|read) code)\b/, "code"],
@@ -84,10 +97,12 @@ const ALSO: [RegExp, string][] = [
   [/\b(remote(ly)?|relocat(e|ing|ion)|on-?site|hybrid)\b/, "where"],
   [/\b(case stud(y|ies))\b/, "speed"],
   [/\b(app size|mb|smaller|lighter)\b/, "size"],
+  [/\b(3x|uptime|numbers|figures)\b|\b50 ?%|\b99\.9/, "numbers"],
   [/\b(measured?|prove|proof|how (did|do) you know)\b/, "proof"],
+  [/\b(qa|testers?|git ?flow|cherry-?pick(s|ed|ing)?|merg(e|es|ed|ing)|branch(es)?|ci|cd|pipelines?|deploy(s|ed|ing|ments?)?|releases?)\b/, "qa"],
   [/\b(sdks?|architecture|monorepo|plug|modules?|core|design systems?|components?)\b/, "sdk"],
   [/\b(expenses?|claims|travel|virtual cards?)\b/, "expense"],
-  [/\b(jio ?stream|shoppable)\b/, "jiostream"],
+  [/\b(jio ?stream|shoppable|hls(\.js)?|adaptive|bitrate|video player)\b/, "jiostream"],
   [/\b(jio ?games|watch)\b/, "jiogames"],
   [/\b(media ?morph|converter)\b/, "mediamorph"],
   [/\b(text ?collabo?)\b/, "textcollabo"],
