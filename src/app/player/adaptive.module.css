@@ -1,6 +1,8 @@
 .demo {
   display: grid;
-  grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr);
+  grid-template:
+    "picture desk" 1fr
+    "result desk" auto / minmax(0, 2.1fr) minmax(0, 1fr);
   overflow: hidden;
   border-radius: 20px;
   background: var(--pl-ink);
@@ -12,6 +14,7 @@
 }
 
 .picture {
+  grid-area: picture;
   position: relative;
   display: grid;
 }
@@ -59,9 +62,10 @@
 }
 
 .desk {
+  grid-area: desk;
   display: grid;
   align-content: center;
-  gap: 10px;
+  gap: 18px;
   padding: clamp(18px, 2vw, 26px);
 }
 
@@ -73,6 +77,7 @@
 .desk fieldset {
   display: grid;
   gap: 8px;
+  min-width: 0;
 }
 
 .desk fieldset label {
@@ -102,6 +107,16 @@
 .desk fieldset label:has(:focus-visible) {
   outline: 3px solid var(--pl-paper);
   outline-offset: 2px;
+}
+
+.desk .levels {
+  grid-template-columns: repeat(4, 1fr);
+  align-content: start;
+}
+
+.desk .levels label {
+  justify-content: center;
+  padding-inline: 4px;
 }
 
 .switch {
@@ -143,15 +158,30 @@
   background: var(--pl-ink);
 }
 
+.result {
+  grid-area: result;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 32px;
+  padding: 10px clamp(18px, 2vw, 26px);
+}
+
 .numbers {
-  display: grid;
-  gap: 8px;
+  display: flex;
+  flex: 1;
+  gap: 8px 32px;
 }
 
 .numbers > div {
-  display: grid;
-  grid-template-columns: 1fr auto;
+  display: flex;
+  align-items: center;
   gap: 6px 12px;
+  white-space: nowrap;
+}
+
+.numbers > div:first-child {
+  flex: 1;
 }
 
 .numbers dd {
@@ -160,7 +190,8 @@
 }
 
 .numbers .tank {
-  grid-column: 1 / -1;
+  flex: 1;
+  max-width: 180px;
   height: 8px;
   overflow: hidden;
   border-radius: 4px;
@@ -178,7 +209,6 @@
 }
 
 .pause {
-  justify-self: start;
   min-height: 44px;
   text-decoration: underline;
   text-underline-offset: 4px;
@@ -208,8 +238,96 @@
   }
 }
 
-@media (max-width: 860px) {
+.rule {
+  --code-font: var(--font-sometype);
+  --code-bg: var(--pl-paper);
+  --code-ink: var(--pl-ink);
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 24px 56px;
+  align-items: start;
+  margin-top: 40px;
+}
+
+.rule h3 {
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.rule p {
+  max-width: 56ch;
+  margin-top: 10px;
+}
+
+.rule code:not(pre code) {
+  font-family: var(--code-font), ui-monospace, Menlo, monospace;
+  font-weight: 600;
+}
+
+.rule mark {
+  margin-inline: -5px;
+  padding: 2px 5px;
+  border-radius: 5px;
+  background: var(--pl-pop);
+  color: inherit;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rule mark {
+    animation: land 0.7s var(--spring);
+  }
+}
+
+@keyframes land {
+  from {
+    background: var(--ch-stream);
+    transform: translateX(10px);
+  }
+}
+
+@media (max-width: 960px) {
   .demo {
+    grid-template:
+      "picture"
+      "result"
+      "desk" / minmax(0, 1fr);
+  }
+
+  .desk {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 32px;
+  }
+
+  .places {
+    grid-row: span 2;
+  }
+
+  .rule {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .desk {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .places {
+    grid-row: auto;
+  }
+
+  .result {
+    flex-wrap: wrap;
+    padding-block: 18px 0;
+  }
+
+  .numbers {
+    flex: 1 0 100%;
+    flex-direction: column;
+  }
+
+  .numbers > div {
+    justify-content: space-between;
   }
 }

@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
-const FILES = ["claim.ts", "pickQuality.ts"] as const;
+const FILES = ["claim.ts", "hlsConfig.ts"] as const;
 export type DemoFile = (typeof FILES)[number];
 
 /** A demo's own source, read while the site builds. What a page shows is

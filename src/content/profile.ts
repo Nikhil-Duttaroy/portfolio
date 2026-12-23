@@ -79,8 +79,8 @@ export const projects: Project[] = [
     short:
       "A 4K player people can buy from. Sales reported conversions up 400%, and the bundle shrank 90%.",
     story:
-      "Video you can shop from. I built a 4K player that adapts to the viewer's bandwidth, and widgets of about 100 KB each. Our sales team reported purchase conversions up 400%. The bundle is 90% smaller than the older version, partly from moving it from Next.js to Solid JS.",
-    stack: "Solid JS, Next.js, Node.js, MongoDB",
+      "Video you can shop from. I built a 4K player on hls.js that adapts to the viewer's bandwidth, and widgets of about 100 KB each. Our sales team reported purchase conversions up 400%. The bundle is 90% smaller than the older version, partly from moving it from Next.js to Solid JS.",
+    stack: "Solid JS, Next.js, hls.js, Node.js, MongoDB",
     url: "https://stream.jio/",
     demo: { href: "/player#adapt", text: "Try a small version of the player" },
   },
@@ -207,7 +207,7 @@ export const claims: Claim[] = [
       ["My part", "The video player"],
     ],
     total: ["Conversions", "+400%"],
-    how: "The player streams up to 4K, adapts to the viewer's connection, and lets people buy without leaving the video.",
+    how: "The player runs on hls.js, streams up to 4K, adapts to the viewer's connection, and lets people buy without leaving the video.",
     more: { href: "/player#adapt", text: "Try a small version of it" },
   },
   {

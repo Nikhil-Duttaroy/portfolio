@@ -370,28 +370,6 @@
   margin-bottom: 32px;
 }
 
-.rule {
-  --code-font: var(--font-sometype);
-  --code-bg: var(--pl-paper);
-  --code-ink: var(--pl-ink);
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr);
-  gap: 24px 56px;
-  align-items: start;
-  margin-top: 40px;
-}
-
-.rule h3 {
-  font-size: 26px;
-  font-weight: 700;
-  line-height: 1.2;
-}
-
-.rule p {
-  max-width: 46ch;
-  margin-top: 10px;
-}
-
 .next ul {
   display: grid;
   margin-top: 20px;
@@ -537,8 +515,7 @@
   }
 
   .layer,
-  .lead,
-  .rule {
+  .lead {
     grid-template-columns: minmax(0, 1fr);
   }
 
