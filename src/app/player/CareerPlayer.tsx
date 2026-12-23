@@ -10,6 +10,7 @@ import {
   useState,
 } from "react";
 import { SCENES } from "@/components/chapters/ChapterArt";
+import { useFrames } from "@/components/motion/useFrames";
 import { links, projects, teamSize } from "@/content/profile";
 import styles from "./player.module.css";
 
@@ -75,18 +76,7 @@ export function CareerPlayer() {
     return () => clearTimeout(timer);
   }, [top.key]);
 
-  useEffect(() => {
-    if (!running) return;
-    let last = performance.now();
-    let frame = requestAnimationFrame(function step(now) {
-      // The cap stops a jump when the visitor comes back from another tab.
-      const passed = Math.min(Math.max(now - last, 0) / 1000, 0.25);
-      last = now;
-      setTime((t) => Math.min(t + passed, END));
-      frame = requestAnimationFrame(step);
-    });
-    return () => cancelAnimationFrame(frame);
-  }, [running]);
+  useFrames(running, (seconds) => setTime((t) => Math.min(t + seconds, END)));
 
   const togglePlay = () => {
     if (ended) setTime(0);

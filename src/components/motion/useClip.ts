@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useFrames } from "./useFrames";
 
 interface Clip {
   /** How long it runs, in its own seconds. */
@@ -45,19 +46,9 @@ export function useClip<T extends HTMLElement>({
   }, [from]);
 
   const running = playing && at < length;
-
-  useEffect(() => {
-    if (!running) return;
-    let last = performance.now();
-    let frame = requestAnimationFrame(function step(now) {
-      // The cap stops a jump when the visitor comes back from another tab.
-      const passed = Math.min(Math.max(now - last, 0) / 1000, 0.25);
-      last = now;
-      setAt((t) => Math.min(t + passed * speed, length));
-      frame = requestAnimationFrame(step);
-    });
-    return () => cancelAnimationFrame(frame);
-  }, [running, length, speed]);
+  useFrames(running, (seconds) =>
+    setAt((t) => Math.min(t + seconds * speed, length))
+  );
 
   const toggle = () => {
     held.current = running;
