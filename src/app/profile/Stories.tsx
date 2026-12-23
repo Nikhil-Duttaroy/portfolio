@@ -22,6 +22,13 @@ export function LoadingStory() {
           </p>
         </div>
         <div>
+          <h3>What I tried first</h3>
+          <p>
+            I added pagination and cached the API. Responses came back faster, but
+            it barely changed how long people waited for the screen.
+          </p>
+        </div>
+        <div>
           <h3>What I changed</h3>
           <p>
             I drew the layout first, in chunks. Then I changed the API on the
@@ -33,9 +40,9 @@ export function LoadingStory() {
         <div>
           <h3>What came of it</h3>
           <p>
-            The main content showed in 1 second instead of 15. By the time
-            people scrolled, the next videos were already there. It took changes
-            on both sides, the page and the backend.
+            The main content showed in 1 second instead of 15, measured in Chrome
+            DevTools and Lighthouse. By the time people scrolled, the next videos
+            were already there.
           </p>
         </div>
       </div>

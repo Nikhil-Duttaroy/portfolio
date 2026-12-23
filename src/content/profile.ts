@@ -75,7 +75,7 @@ export const projects: Project[] = [
     name: "JioStream",
     company: "Reliance Jio",
     dates: "2022 to 2025",
-    result: "Purchase conversions up 400%",
+    result: "Conversions up 400%, reported by sales",
     short:
       "A 4K player people can buy from. Sales reported conversions up 400%, and the bundle shrank 90%.",
     story:
@@ -196,7 +196,7 @@ export const claims: Claim[] = [
   },
   {
     id: "sales",
-    claim: "Purchase conversions up 400%",
+    claim: "Purchase conversions up 400%, reported by sales",
     where: "JioStream",
     shop: "JioStream",
     date: "Reliance Jio, 2022 to 2025",
@@ -235,10 +235,11 @@ export const claims: Claim[] = [
       ["Before", "One call for it all"],
       ["After", "What's on screen first"],
       ["Measured as", "Main content shown"],
+      ["Checked in", "Lighthouse, DevTools"],
       ["My part", "The page and the API"],
     ],
     total: ["15 seconds to", "1 second"],
-    how: "The page used to freeze until every layout and video had arrived, even the ones nobody had scrolled to.",
+    how: "The page used to freeze until every layout and video had arrived, even the ones nobody had scrolled to. Pagination and caching came first, and barely helped.",
     more: { href: "/profile#loading", text: "Read how I fixed it" },
   },
   {
@@ -250,6 +251,7 @@ export const claims: Claim[] = [
     lines: [
       ["Takes in", "CSV files"],
       ["Manual effort", "50% less"],
+      ["Reported by", "Our product team"],
       ["At Juspay now", "Backend tasks too"],
       ["My part", "Built the API"],
     ],
