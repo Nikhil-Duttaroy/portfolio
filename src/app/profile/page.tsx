@@ -27,6 +27,7 @@ import portrait from "../../../public/assets/NikhilCutout.png";
 import textCollabo from "../../../public/assets/TextCollaboInUse.png";
 import { fira, onest } from "../fonts";
 import { AskTerminal } from "./AskTerminal";
+import { Leading, SaidNo } from "./Leading";
 import { LoadingStory, SdkStory } from "./Stories";
 import { OpenFromHash } from "./OpenFromHash";
 import { WorkRow } from "./WorkRow";
@@ -145,6 +146,9 @@ export default function ProfileView() {
           ))}
         </div>
       </section>
+
+      <Leading />
+      <SaidNo />
 
       <LoadingStory />
       <SdkStory />
