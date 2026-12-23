@@ -44,7 +44,7 @@ export function LoadingDemo() {
       <div className={styles.sides}>
         {SIDES.map(({ name, shown, layout, requests }) => (
           <div key={name} className={styles.side}>
-            <p className={styles.clock}>
+            <p className={styles.clock} data-running={at < shown || undefined}>
               <span>{name}</span>
               <b>{Math.min(at, shown).toFixed(1)} s</b>
             </p>
