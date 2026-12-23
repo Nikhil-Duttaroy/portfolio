@@ -1,6 +1,7 @@
 "use client";
 
 import { type ReactNode, useEffect, useRef, useState } from "react";
+import { watchView } from "./watchView";
 
 /** Whether an element has scrolled into view yet. It stays "unset" without
  *  JavaScript or with reduced motion, and styles must treat that as the
@@ -14,15 +15,15 @@ export function useSeen<T extends Element>(amount = 0.4) {
     if (!element || matchMedia("(prefers-reduced-motion: reduce)").matches) {
       return;
     }
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        setSeen(entry.isIntersecting ? "yes" : "no");
-        if (entry.isIntersecting) observer.disconnect();
+    const stop = watchView(
+      element,
+      (visible) => {
+        setSeen(visible ? "yes" : "no");
+        if (visible) stop();
       },
-      { threshold: amount }
+      amount
     );
-    observer.observe(element);
-    return () => observer.disconnect();
+    return stop;
   }, [amount]);
 
   return [ref, seen] as const;

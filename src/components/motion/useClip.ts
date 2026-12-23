@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useFrames } from "./useFrames";
+import { watchView } from "./watchView";
 
 interface Clip {
   /** How long it runs, in its own seconds. */
@@ -35,14 +36,13 @@ export function useClip<T extends HTMLElement>({
       return;
     }
     setAt(from);
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!held.current) setPlaying(entry.isIntersecting);
+    return watchView(
+      element,
+      (visible) => {
+        if (!held.current) setPlaying(visible);
       },
-      { threshold: 0.5 }
+      0.5
     );
-    observer.observe(element);
-    return () => observer.disconnect();
   }, [from]);
 
   const running = playing && at < length;

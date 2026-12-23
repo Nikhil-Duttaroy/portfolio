@@ -2,6 +2,7 @@
 
 import { type CSSProperties, useEffect, useRef, useState } from "react";
 import { useSeen } from "@/components/motion/Seen";
+import { watchView } from "@/components/motion/watchView";
 import { FULL, inHand, startStream, step, type Stream } from "./adaptive";
 import { drawGame, readColours } from "./drawGame";
 import styles from "./adaptive.module.css";
@@ -28,13 +29,7 @@ export function AdaptiveDemo() {
   // motion. The pause button always wins, and it rests while out of sight.
   const running = near && (paused === null ? seen === "yes" : !paused);
 
-  useEffect(() => {
-    const observer = new IntersectionObserver(([entry]) =>
-      setNear(entry.isIntersecting)
-    );
-    observer.observe(box.current!);
-    return () => observer.disconnect();
-  }, [box]);
+  useEffect(() => watchView(box.current!, setNear), [box]);
 
   useEffect(() => {
     const picture = canvas.current!;
