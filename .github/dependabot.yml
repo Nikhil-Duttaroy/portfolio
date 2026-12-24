@@ -1,0 +1,26 @@
+# One pull request a month with the small updates. Big version jumps are left
+# out, because they need time and a plan. Security updates are separate: they
+# come at any time and for any version, once they're on in the repository's
+# settings.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    allow:
+      - dependency-name: "*"
+        update-types:
+          - version-update:semver-minor
+          - version-update:semver-patch
+    groups:
+      packages:
+        patterns: ["*"]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]
