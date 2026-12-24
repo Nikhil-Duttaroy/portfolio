@@ -47,14 +47,30 @@
 
 @media (max-width: 760px) {
   .menu {
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 12px;
     padding-block: 12px;
   }
 
+  .name {
+    justify-self: start;
+    white-space: nowrap;
+  }
+
   .pages {
+    grid-column: 1 / -1;
     order: 3;
-    width: 100%;
     justify-content: space-between;
+  }
+
+  /* As tall with larger text too, because the menu slides up by this much. */
+  .name,
+  .call {
+    display: flex;
+    align-items: center;
+    height: 46px;
+    padding-block: 0;
   }
 }
 
@@ -69,6 +85,11 @@
 
   .call {
     padding-inline: 12px;
+  }
+
+  .name,
+  .call {
+    height: 44px;
   }
 }
 

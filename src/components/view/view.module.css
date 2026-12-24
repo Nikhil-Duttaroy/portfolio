@@ -171,6 +171,36 @@
   }
 }
 
+@media (max-width: 600px) {
+  .shell {
+    font-size: 17px;
+    line-height: 1.5;
+  }
+
+  .contact {
+    margin-top: 64px;
+  }
+
+  .contactInner {
+    gap: 24px;
+    padding-block: 48px 32px;
+  }
+
+  .contactInner > div {
+    width: 100%;
+  }
+
+  /* One under the other, so both as wide as the text. */
+  .buttons {
+    display: grid;
+    text-align: center;
+  }
+
+  .footer {
+    padding-block: 0 24px;
+  }
+}
+
 @media (max-width: 360px) {
   .top {
     --menu-first: 57px;
@@ -203,18 +233,22 @@
      as the reader. Browsers without scroll timelines show them in place. What a
      link points at stays still, or the page would scroll to the wrong place:
      the rows of the work section, and anything with an id. (Written as an
-     attribute because CSS modules rename ids.) */
+     attribute because CSS modules rename ids.) On phones a heading stands above
+     its text and not beside it, so the gap between them would open and close. */
   @supports (animation-timeline: view()) {
-    .main > section:not(:first-child, [id="work"]) > :not([id]),
-    .contactInner > * {
-      animation: glide linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 70%;
-    }
+    @media (min-width: 761px) {
+      .main > section:not(:first-child, [id="work"]) > :not([id]),
+      .contactInner > * {
+        animation: glide linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 70%;
+      }
 
-    .main > section:not(:first-child, [id="work"]) > :nth-child(2),
-    .contactInner > :nth-child(2) {
-      --from: 56px;
+      /* Not counting a button that only phones show. */
+      .main > section:not(:first-child, [id="work"]) > :nth-child(2 of :not(button)),
+      .contactInner > :nth-child(2) {
+        --from: 56px;
+      }
     }
   }
 }
