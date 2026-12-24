@@ -73,7 +73,7 @@ export default function Entry() {
                 <Image
                   src={portrait}
                   alt="Nikhil Duttaroy"
-                  sizes="(max-width: 600px) 50vw, 640px"
+                  sizes="(max-width: 600px) 385px, (max-width: 860px) 546px, (max-width: 1500px) 640px, 820px"
                   priority
                   className={styles.portrait}
                 />
