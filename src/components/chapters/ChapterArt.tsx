@@ -4,10 +4,12 @@ import { type CSSProperties, useState } from "react";
 import type { ProjectId } from "@/content/profile";
 import styles from "./chapters.module.css";
 
-// Each drawing is a function of the time, in seconds, since its chapter began.
-// That is what lets the timeline scrub it backwards and forwards like a video.
+// Each drawing is a function of the time, in seconds, since it began. That is
+// what lets a timeline scrub it backwards and forwards like a video.
 interface ArtProps {
   at: number;
+  /** Nobody has pressed play yet. */
+  resting?: boolean;
 }
 
 const ramp = (at: number, from: number, to: number) =>
@@ -31,8 +33,15 @@ function ExpenseArt({ at }: ArtProps) {
   return (
     <div className={styles.cards} aria-hidden="true">
       <div className={styles.card}>
-        <span>Virtual card</span>
+        <div>
+          <span>Virtual card</span>
+          <span>Limit ₹20,000</span>
+        </div>
         <i />
+        <div>
+          <span>Nikhil Duttaroy</span>
+          <span>•••• 2046</span>
+        </div>
       </div>
       {requests.map(({ name, from, done, approved }) => (
         <p key={name} className={styles.enter} style={enter(at, from)}>
@@ -141,8 +150,8 @@ function StreamArt({ at }: ArtProps) {
 }
 
 const loads = [
-  { label: "After", seconds: 1 },
   { label: "Before", seconds: 15 },
+  { label: "After", seconds: 1 },
 ];
 
 // Subtitles for the wait: what brought the time down.
@@ -155,13 +164,12 @@ const captions = [
   { from: 15, text: "That was the wait before." },
 ];
 
-/** `small` puts the two next to each other and leaves out the subtitles. */
-export function WatchArt({ at, small }: ArtProps & { small?: boolean }) {
+function WatchArt({ at, resting = false }: ArtProps) {
+  // At rest it shows the two results, not a moment halfway.
+  const hidden = resting ? styles.unseen : undefined;
+
   return (
-    <div
-      className={`${styles.race} ${small ? styles.small : ""}`}
-      aria-hidden="true"
-    >
+    <div className={styles.race} aria-hidden="true">
       {loads.map(({ label, seconds }) => {
         const loaded = at >= seconds;
         return (
@@ -204,26 +212,23 @@ export function WatchArt({ at, small }: ArtProps & { small?: boolean }) {
             </svg>
             <p>
               <span>{label}</span>
-              <b>{Math.min(at, seconds).toFixed(1)} s</b>
-              {!small && <span>{loaded ? "Playing" : "Loading"}</span>}
+              <b>{(resting ? seconds : Math.min(at, seconds)).toFixed(1)} s</b>
+              <span className={hidden}>{loaded ? "Playing" : "Loading"}</span>
             </p>
           </div>
         );
       })}
-      {!small && (
-        <p className={styles.caption}>
-          {captions.findLast(({ from }) => at >= from)?.text}
-        </p>
-      )}
+      <p className={`${styles.caption} ${hidden ?? ""}`}>
+        {captions.findLast(({ from }) => at >= from)?.text}
+      </p>
     </div>
   );
 }
 
-/** Newest first, so everything opens on the current job. `length` is in
- *  seconds; `still` is the moment to show when nothing is playing. */
+/** `length` is in seconds. `still` is the moment to show when nothing is
+ *  playing, and `from` is where it starts by itself. */
 export const SCENES = [
-  // On the profile the expense drawing starts with two requests already there,
-  // so it never looks empty.
+  // This one starts with two requests already there, so it never looks empty.
   { id: "expense", length: 10, still: 8.5, from: 5, Art: ExpenseArt },
   { id: "stream", length: 10, still: 8, from: 0, Art: StreamArt },
   { id: "watch", length: 17, still: 5, from: 0, Art: WatchArt },

@@ -84,15 +84,17 @@
   background: var(--pl-ink);
 }
 
+/* Whatever shows this drawing can set how its two loads stand. */
 .race {
   display: grid;
-  gap: 16px;
+  grid-template-columns: var(--race, minmax(0, 1fr));
+  gap: 16px 24px;
 }
 
 .race > div {
   display: grid;
-  grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
-  gap: 20px;
+  grid-template-columns: var(--race-side, minmax(0, 1.75fr) minmax(0, 1fr));
+  gap: 12px 20px;
   align-items: center;
 }
 
@@ -100,7 +102,7 @@
   display: block;
   width: 100%;
   aspect-ratio: 16 / 9;
-  max-height: calc((var(--height, 452px) - 124px) / 2);
+  max-height: var(--race-tall, 148px);
   border-radius: 14px;
 }
 
@@ -118,43 +120,15 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Before on the left, After on the right, each as tall as there is room for. */
-.small {
-  display: flex;
-  flex-direction: row-reverse;
-  gap: clamp(12px, 1.4vw, 24px);
-  height: 100%;
-}
-
-.small > div {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 8px;
-}
-
-.small svg {
-  flex: 1;
-  min-height: 0;
-  max-height: none;
-  aspect-ratio: auto;
-}
-
-.small div p {
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-}
-
-.small b {
-  font-size: clamp(24px, 2.4vw, 38px);
-}
-
 .caption {
+  grid-column: 1 / -1;
   font-size: 18px;
   font-weight: 650;
+}
+
+/* Keeps its place, so nothing moves once it starts. */
+.unseen {
+  visibility: hidden;
 }
 
 .cards {
@@ -172,6 +146,13 @@
   background: var(--pl-ink);
   color: var(--pl-paper);
   font-weight: 650;
+}
+
+.card > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  white-space: nowrap;
 }
 
 .card i {
@@ -203,10 +184,6 @@
 
 .review {
   color: #b3300a;
-}
-
-.live {
-  --height: 420px;
 }
 
 .toggle {
@@ -281,8 +258,7 @@
   }
 
   .card i {
-    width: 34px;
-    height: 24px;
+    display: none;
   }
 
   .cards {
@@ -298,11 +274,12 @@
   }
 
   .race svg {
-    max-height: 106px;
+    max-height: var(--race-tall, 106px);
   }
 }
 
 @media (max-width: 360px) {
+  .card,
   .cards p {
     padding-inline: 12px;
     font-size: 14px;

@@ -66,7 +66,6 @@ export interface Project {
   company: string;
   dates: string;
   result: string;
-  short: string;
   story: string;
   stack: string;
   /** Where its numbers are. */
@@ -83,8 +82,6 @@ export const projects: Project[] = [
     company: "Juspay",
     dates: "Sept 2025 to now",
     result: "Live in 1.5 months",
-    short:
-      "I lead the frontend team. We went from nothing to live in 1.5 months, on web and mobile.",
     story: `Claims, travel requests and virtual cards, on web and mobile. ${expenseUsers} use it. Small claims are now easy enough that people get back money they used to give up on, and managers have a faster way to tell suspicious claims from genuine ones. I wrote the first screens by hand: login, the listing and the camera. I also split the app into SDKs, so another app can take only the parts it needs. Separately, I cut its size from 130\u00a0MB to 40\u00a0MB.`,
     stack: "React Native, Expo, React, TypeScript, ReScript, Haskell",
     receipt: "/receipts#launch",
@@ -96,8 +93,6 @@ export const projects: Project[] = [
     company: "Reliance Jio",
     dates: "2022 to 2025",
     result: "Conversions up 400%, reported by sales",
-    short:
-      "A 4K player people can buy from. Sales reported conversions up 400%, and the bundle shrank 90%.",
     story:
       "Video you can shop from. I built a 4K player on hls.js that adapts to the viewer's bandwidth, and widgets of about 100 KB each. Our sales team reported purchase conversions up 400%, from a low base. The bundle is 90% smaller than the older version, partly from moving it from Next.js to Solid.js.",
     stack: "Solid.js, Next.js, hls.js, Node.js, MongoDB",
@@ -111,8 +106,6 @@ export const projects: Project[] = [
     company: "Reliance Jio",
     dates: "2022 to 2025",
     result: "Load time from 15 seconds to 1",
-    short:
-      "Live game streaming for 500K+ people a month. I cut the main load time from 15 seconds to 1.",
     story:
       "Live game streaming for 500K+ people a month, with the tools that 1,000+ creators and admins used to run it. The main content took 15 seconds to show, and I got it down to 1 by changing both the page and the API behind it.",
     stack: "React, Next.js, Solid.js, React Native",

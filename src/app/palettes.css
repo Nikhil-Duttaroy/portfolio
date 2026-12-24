@@ -28,7 +28,6 @@
   --pl-raise: color-mix(in oklab, var(--pl-ink), #ffffff 16%);
   --pl-raise-more: color-mix(in oklab, var(--pl-ink), #ffffff 24%);
   --pl-track: color-mix(in oklab, var(--pl-ink), #ffffff 36%);
-  --pl-line: color-mix(in oklab, var(--pl-ink), #ffffff 62%);
   --art-line: color-mix(in oklab, var(--ch-stream), var(--pl-ink) 62%);
   --art-soft: color-mix(in oklab, var(--ch-stream), #ffffff 42%);
   --art-sky: color-mix(in oklab, var(--ch-watch), var(--pl-ink) 52%);

@@ -1,1 +1,1 @@
-A yellow video player titled: I build video players, so here is my career in one.
+Try to break my video player. A small game plays at 1080p, beside controls for the viewer's connection and the starting quality.

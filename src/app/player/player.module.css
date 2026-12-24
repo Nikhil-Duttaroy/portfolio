@@ -1,6 +1,7 @@
 .view {
   --ground: var(--pl-ground);
   --ink: var(--pl-ink);
+  --top: var(--pl-pop);
   --focus: var(--pl-ink);
   --band: var(--pl-ink);
   --band-ink: var(--pl-paper);
@@ -18,225 +19,114 @@
   text-wrap: balance;
 }
 
-.playerWrap {
-  max-width: 1264px;
-  margin: 4px auto 0;
-  padding-inline: clamp(0px, 2.4vw, 32px);
+/* The door's yellow carries on behind the top half of the demo. */
+.band {
+  --over: clamp(110px, 16vw, 220px);
+  margin-top: -1px; /* no hairline under the menu on in-between pixels */
+  padding: 13px 0 calc(var(--over) + clamp(24px, 2.6vw, 36px));
+  background: var(--top);
+}
+
+.lead {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px 56px;
+  align-items: end;
+}
+
+.lead a,
+.waitWords a {
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.lead h1 {
+  font-size: clamp(40px, 5.6vw, 76px);
+  font-stretch: 114%;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+}
+
+.demo {
+  position: relative;
+  margin-top: calc(clamp(110px, 16vw, 220px) * -1);
+}
+
+.demo noscript p {
+  margin-bottom: 14px;
+}
+
+/* The old wait: its words, and one small player under them. */
+.wait {
+  margin-top: clamp(72px, 9vw, 112px);
+}
+
+.waitWords {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px 56px;
+}
+
+.waitWords h2 {
+  font-size: clamp(32px, 3.6vw, 48px);
+  font-stretch: 112%;
+  line-height: 1.05;
 }
 
 .player {
   overflow: hidden;
+  margin-top: 28px;
   border-radius: 20px;
-  color: var(--pl-paper);
-}
-
-.playerWrap [data-chapter="poster"],
-.playerWrap [data-chapter="end"] {
-  --chapter: var(--pl-pop);
-}
-
-.playerWrap [data-chapter="stream"] {
-  --chapter: var(--ch-stream);
-}
-
-.playerWrap [data-chapter="watch"] {
-  --chapter: var(--ch-watch);
-}
-
-.playerWrap [data-chapter="expense"] {
-  --chapter: var(--ch-expense);
 }
 
 .frame {
-  display: grid;
-  /* The player fills the first screen: header, controls and note take 300px. */
-  --height: clamp(452px, 100dvh - 300px, 700px);
-  min-height: var(--height);
+  /* Both loads side by side, each with its clock under the picture. */
+  --race: repeat(2, minmax(0, 1fr));
+  --race-side: minmax(0, 1fr);
+  --race-tall: none;
   position: relative;
-  overflow: hidden;
-  background: var(--chapter);
-  color: var(--pl-ink);
+  --pad: clamp(20px, 3vw, 40px);
+  padding: var(--pad);
+  container-type: inline-size;
+  background: var(--ch-watch);
+  cursor: pointer;
 }
 
-/* Scenes share one cell, the newest on top. Isolating each one keeps that order
-   when the newest has stopped moving and the one under it is still shifted. */
-.layer {
-  isolation: isolate;
-  grid-area: 1 / 1;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  min-width: 0;
-  background: var(--chapter);
-}
-
-.hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-}
-
-.poster {
-  grid-column: 1 / -1;
-  grid-row: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 32px;
-  padding: clamp(24px, 4vw, 52px);
-}
-
-.poster h1 {
-  max-width: 10.5em;
-  font-size: clamp(40px, 6.7vw, 98px);
-  font-stretch: 116%;
-  line-height: 0.95;
-  letter-spacing: -0.035em;
-}
-
-.poster p {
-  max-width: 48ch;
-  font-size: 20px;
-  line-height: 1.45;
-}
-
+/* Between the two pictures, half way down them. */
 .bigPlay {
-  grid-column: 2;
-  grid-row: 1;
-  place-self: end;
+  position: absolute;
+  top: calc(var(--pad) + (100cqw - 24px) / 2 * 9 / 16 / 2);
+  left: 50%;
+  translate: -50% -50%;
   display: grid;
   place-items: center;
-  width: clamp(112px, 12.5vw, 180px);
-  position: relative;
+  width: clamp(88px, 10vw, 132px);
   aspect-ratio: 1;
-  margin: clamp(24px, 4vw, 52px);
   border-radius: 50%;
-  background: var(--pl-ink);
-  color: var(--pl-pop);
+  background: var(--pl-pop);
+  color: var(--pl-ink);
 }
 
 .bigPlay svg {
-  position: relative;
   width: 62%;
 }
 
-.bigPlay:hover svg {
+.frame:hover .bigPlay svg {
   scale: 1.15;
 }
 
-.bigPlay:hover {
-  background: var(--pl-raise);
-}
-
-.end {
-  grid-column: 1 / -1;
+.controls {
   display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 32px;
-  padding: clamp(24px, 4vw, 52px);
-}
-
-.end h2 {
-  max-width: 9em;
-  font-size: clamp(40px, 6.7vw, 98px);
-  font-stretch: 116%;
-  line-height: 0.95;
-  letter-spacing: -0.035em;
-}
-
-.end > div {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-
-.text {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 32px;
-  padding: clamp(24px, 4vw, 52px);
-}
-
-.where {
-  font-size: 17px;
-  font-weight: 600;
-}
-
-.text h2 {
-  margin-top: 8px;
-  font-size: clamp(34px, 4.4vw, 58px);
-  line-height: 1.02;
-}
-
-.line {
-  max-width: 34ch;
-  font-size: 21px;
-  line-height: 1.4;
-}
-
-.more {
-  display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 8px 22px;
-  margin-top: 20px;
-}
-
-.visit {
-  padding: 13px 0;
-  font-weight: 650;
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
-.action,
-.again {
-  display: inline-block;
-  padding: 13px 22px;
-  border-radius: 10px;
+  gap: 16px;
+  padding: 16px clamp(20px, 3vw, 40px);
   background: var(--pl-ink);
   color: var(--pl-paper);
-  font-weight: 650;
-}
-
-.frame .again {
-  background: none;
-  color: var(--pl-ink);
-  box-shadow: inset 0 0 0 2px var(--pl-ink);
-}
-
-.action:hover,
-.again:hover {
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
-.frame :focus-visible {
-  outline-color: var(--pl-ink);
-}
-
-.art {
-  display: grid;
-  align-items: center;
-  padding: 30px clamp(20px, 3vw, 40px) 30px 0;
-}
-
-.controls {
-  background: var(--pl-ink);
-  padding: 18px clamp(16px, 3vw, 36px) 26px;
 }
 
 .controls :focus-visible {
   outline-color: var(--pl-pop);
-}
-
-.bar {
-  display: flex;
-  align-items: center;
-  gap: 16px;
 }
 
 .play {
@@ -246,21 +136,18 @@
   width: 52px;
   height: 52px;
   border-radius: 50%;
-  background: var(--chapter);
+  background: var(--ch-watch);
   color: var(--pl-ink);
 }
 
-.bar input {
-  /* Two gaps where chapters meet, over the played and unplayed parts. */
+.controls input {
+  /* The thumb travels between 12px from each end, so the fill does too. */
+  --fill: calc(12px + (100% - 24px) * var(--played));
   --track: linear-gradient(
-      90deg,
-      transparent calc(var(--cut1) - 2px),
-      var(--pl-ink) 0 calc(var(--cut1) + 2px),
-      transparent 0 calc(var(--cut2) - 2px),
-      var(--pl-ink) 0 calc(var(--cut2) + 2px),
-      transparent 0
-    ),
-    linear-gradient(90deg, var(--chapter) var(--played), var(--pl-track) var(--played));
+    90deg,
+    var(--ch-watch) var(--fill),
+    var(--pl-track) var(--fill)
+  );
   flex: 1;
   min-width: 0;
   height: 44px;
@@ -271,23 +158,23 @@
   appearance: none;
 }
 
-.bar input:active {
+.controls input:active {
   cursor: grabbing;
 }
 
-.bar input::-webkit-slider-runnable-track {
+.controls input::-webkit-slider-runnable-track {
   height: 8px;
   border-radius: 4px;
   background: var(--track);
 }
 
-.bar input::-moz-range-track {
+.controls input::-moz-range-track {
   height: 8px;
   border-radius: 4px;
   background: var(--track);
 }
 
-.bar input::-webkit-slider-thumb {
+.controls input::-webkit-slider-thumb {
   width: 24px;
   height: 24px;
   margin-top: -8px;
@@ -296,7 +183,7 @@
   appearance: none;
 }
 
-.bar input::-moz-range-thumb {
+.controls input::-moz-range-thumb {
   width: 24px;
   height: 24px;
   border: 0;
@@ -312,327 +199,55 @@
   font-variant-numeric: tabular-nums;
 }
 
-.chapters {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
-  margin-top: 10px;
-}
-
-.chapters button {
-  min-height: 60px;
-  padding: 10px 14px;
-  border-radius: 10px;
-  background: var(--pl-raise);
-  text-align: left;
-  font-size: 16px;
-  line-height: 1.3;
-}
-
-.chapters button:hover {
-  background: var(--pl-raise-more);
-}
-
-.chapters button[aria-pressed="true"] {
-  background: var(--chapter);
-  color: var(--pl-ink);
-}
-
-.chapters strong,
-.chapters span {
-  display: block;
-}
-
-.note {
-  margin-top: 12px;
-  padding-inline: 20px;
-  font-size: 16px;
-}
-
-.adapt,
-.next {
-  scroll-margin-top: 0;
-  padding-top: clamp(72px, 9vw, 112px);
-}
-
-.adapt h2,
-.next h2 {
-  font-size: clamp(38px, 5vw, 64px);
-  font-stretch: 112%;
-  line-height: 1;
-}
-
-.lead {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
-  gap: 16px 56px;
-  align-items: end;
-  margin-bottom: 32px;
-}
-
-.next ul {
-  display: grid;
-  margin-top: 20px;
-}
-
-.next a {
-  display: block;
-  padding: 14px 0;
-  font-size: clamp(21px, 2.2vw, 28px);
-  font-weight: 600;
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 6px;
-}
-
 @media (prefers-reduced-motion: no-preference) {
-  .poster > *,
-  .bigPlay {
-    animation: rise 1.1s var(--glide) backwards;
-  }
-
-  .poster > p {
-    animation-delay: 0.08s;
-  }
-
-  .bigPlay {
-    animation-delay: 0.16s;
-  }
-
-  .bigPlay::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: 50%;
-    background: var(--pl-ink);
-    animation: ring 2s 0.9s var(--glide) 2 both;
-  }
-
-  /* A new scene slides over the last one, which drifts the other way under
-     it. Its words and picture arrive a beat behind their panel. */
-  .layer[data-from] {
-    animation: slide 0.95s var(--sweep);
-  }
-
-  .layer[data-from="right"] {
-    --off: 100%;
-    --drift: 1;
-  }
-
-  .layer[data-from="left"] {
-    --off: -100%;
-    --drift: -1;
-  }
-
-  .layer[data-covered] {
-    transition: translate 0.95s var(--sweep);
-    translate: -22% 0;
-  }
-
-  .layer[data-covered="left"] {
-    translate: 22% 0;
-  }
-
-  .layer[data-from] :is(.where, .text h2, .line, .more, .art, .end h2, .end > div) {
-    animation: follow 1.25s var(--glide) backwards;
-  }
-
-  .layer[data-from] .where {
-    --far: 90px;
-  }
-
-  .layer[data-from] .text h2 {
-    --far: 130px;
-  }
-
-  .layer[data-from] .line {
-    --far: 170px;
-  }
-
-  .layer[data-from] .more {
-    --far: 210px;
-  }
-
-  .layer[data-from] .art {
-    --far: 260px;
-  }
-
-  .play,
-  .chapters button {
-    transition:
-      background-color 0.6s var(--glide),
-      scale 0.45s var(--spring);
-  }
-
-  .bigPlay,
   .bigPlay svg {
-    transition:
-      background-color 0.3s,
-      scale 0.6s var(--spring);
+    transition: scale 0.6s var(--spring);
   }
+}
 
-  .bigPlay:hover {
-    scale: 1.05;
-  }
-
-  .bigPlay:active {
-    scale: 0.95;
-  }
-
-  @keyframes rise {
-    from {
-      transform: translateY(48px);
-    }
-  }
-
-  @keyframes slide {
-    from {
-      transform: translateX(var(--off));
-    }
-  }
-
-  @keyframes follow {
-    from {
-      transform: translateX(calc(var(--far, 110px) * var(--drift)));
-    }
-  }
-
-  @keyframes ring {
-    from {
-      opacity: 0.4;
-      transform: scale(1);
-    }
-    to {
-      opacity: 0;
-      transform: scale(1.5);
-    }
+@media (max-width: 1040px) {
+  .lead {
+    align-items: start;
   }
 }
 
 @media (max-width: 760px) {
+  /* From edge to edge, as a phone shows any video. */
+  .wait {
+    padding-inline: 0;
+  }
+
+  .waitWords {
+    padding-inline: 20px;
+  }
+
   .player {
     border-radius: 0;
   }
 
-  .layer,
-  .lead {
+  .lead,
+  .waitWords {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  /* The picture and the controls (156px) share a phone screen, even with the
-     browser's toolbars showing. Every chapter has the same height. */
+  /* One above the other, with the clocks beside them. */
   .frame {
-    --height: clamp(488px, 100svh - 156px, 604px);
-  }
-
-  .layer {
-    grid-template-rows: auto 1fr;
-  }
-
-  .controls {
-    padding: 14px 16px 16px;
-  }
-
-  .text {
-    gap: 8px;
-    min-height: 208px;
-    padding: 18px 20px 0;
-  }
-
-  .where {
-    font-size: 16px;
-  }
-
-  .text h2 {
-    margin-top: 2px;
-    font-size: clamp(25px, 7.4vw, 34px);
-  }
-
-  .line {
-    font-size: 17px;
-  }
-
-  /* A text link here, to leave the room to the picture. */
-  .more {
-    gap: 0 22px;
-    margin-top: 2px;
-  }
-
-  .visit {
-    padding: 10px 0;
-  }
-
-  .text .action {
-    padding: 10px 0;
-    background: none;
-    color: inherit;
-    text-decoration: underline;
-    text-underline-offset: 4px;
-  }
-
-  .poster {
-    gap: 18px;
-    padding: 24px 20px 0;
-  }
-
-  .poster p {
-    font-size: 18px;
-  }
-
-  .poster h1,
-  .end h2 {
-    font-size: clamp(34px, 10.8vw, 60px);
+    --race: minmax(0, 1fr);
+    --race-side: minmax(0, 1.75fr) minmax(0, 1fr);
   }
 
   .bigPlay {
-    grid-column: 1;
-    grid-row: 2;
-    margin: 0 20px 20px;
+    top: 50%;
   }
 
-  .art {
-    padding: 6px 20px 16px;
+  .controls {
+    padding-block: 12px;
   }
-
-  .chapters {
-    grid-template-columns: repeat(3, auto);
-    gap: 6px;
-  }
-
-  .chapters button {
-    display: flex;
-    flex-direction: column;
-    padding: 10px;
-    font-size: 15px;
-  }
-
-  .chapters span {
-    display: none;
-  }
-
 }
 
 @media (max-width: 360px) {
-  .chapters {
-    gap: 4px;
-  }
-
-  .chapters button {
-    padding: 10px 6px;
-    font-size: 14px;
-  }
-
   .clock {
     min-width: 0;
     font-size: 14px;
-  }
-
-  .more {
-    column-gap: 16px;
-    font-size: 16px;
-  }
-
-  .line {
-    font-size: 16px;
   }
 }

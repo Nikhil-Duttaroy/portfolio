@@ -89,6 +89,11 @@ export function AdaptiveDemo({
     setView(next);
   };
 
+  const moveTo = (next: (typeof PLACES)[number]) => {
+    setPlace(next);
+    setPaused(false);
+  };
+
   /** Opens the video again, on another quality. */
   const startOn = (level: number) => {
     setStartLevel(level);
@@ -157,7 +162,7 @@ export function AdaptiveDemo({
                   type="radio"
                   name="connection"
                   checked={option === place}
-                  onChange={() => setPlace(option)}
+                  onChange={() => moveTo(option)}
                 />
                 <span>{option.name}</span>
                 <span>{option.mbps} Mbps</span>

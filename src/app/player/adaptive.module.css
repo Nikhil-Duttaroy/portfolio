@@ -70,6 +70,8 @@
 }
 
 .desk legend {
+  /* Safari lays a legend out as a grid cell, so give it the whole row. */
+  grid-column: 1 / -1;
   margin-bottom: 8px;
   font-weight: 700;
 }
@@ -249,7 +251,7 @@
   margin-top: 40px;
 }
 
-.rule h3 {
+.rule h2 {
   font-size: 26px;
   font-weight: 700;
   line-height: 1.2;
@@ -325,6 +327,56 @@
   .numbers {
     flex: 1 0 100%;
     flex-direction: column;
+  }
+
+  .numbers > div {
+    justify-content: space-between;
+  }
+}
+
+/* A phone on its side: the controls stand beside the picture, so both fit. */
+@media (min-width: 540px) and (max-height: 520px) {
+  .demo {
+    grid-template:
+      "picture desk" auto
+      "result desk" 1fr / minmax(0, 1.3fr) minmax(0, 1fr);
+  }
+
+  .desk {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: 10px;
+    padding: 14px 16px;
+    font-size: 16px;
+  }
+
+  .desk legend {
+    margin-bottom: 4px;
+  }
+
+  .desk fieldset {
+    gap: 6px;
+  }
+
+  .desk fieldset label {
+    padding: 6px 12px;
+  }
+
+  .places {
+    grid-row: auto;
+  }
+
+  .result {
+    flex-wrap: wrap;
+    align-content: start;
+    padding: 10px 16px;
+    font-size: 16px;
+  }
+
+  .numbers {
+    flex: 1 0 100%;
+    flex-direction: column;
+    gap: 2px;
   }
 
   .numbers > div {
