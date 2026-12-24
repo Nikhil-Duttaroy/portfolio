@@ -236,8 +236,12 @@
     --race-side: minmax(0, 1.75fr) minmax(0, 1fr);
   }
 
+  /* In the middle of the two pictures, which take 1.75 parts of 2.75. */
   .bigPlay {
-    top: 50%;
+    --shot: calc((100cqw - 20px) * 1.75 / 2.75);
+    top: calc(var(--pad) + var(--shot) * 9 / 16 + 5px);
+    left: calc(var(--pad) + var(--shot) / 2);
+    width: 76px;
   }
 
   .controls {

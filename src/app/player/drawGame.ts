@@ -79,7 +79,8 @@ export function drawGame(
   g.font = "700 9px system-ui, sans-serif";
   g.textAlign = "right";
   g.fillText(`SCORE ${String(Math.floor(at / beat) * 10).padStart(5, "0")}`, 308, 18);
-  g.font = "600 5px system-ui, sans-serif";
+  // On a phone the picture is about as wide as this stage, so 5 would be too small.
+  g.font = `600 ${canvas.clientWidth < 600 ? 8 : 5}px system-ui, sans-serif`;
   g.fillStyle = c.paper;
   g.fillText("If you can read this, it's 1080p or better.", 308, 171);
 }

@@ -321,16 +321,47 @@
 
   .result {
     flex-wrap: wrap;
-    padding-block: 18px 0;
+    padding-block: 12px 0;
+    font-size: 16px;
   }
 
+  /* Each number under its name, so both fit on one row. */
   .numbers {
     flex: 1 0 100%;
-    flex-direction: column;
+    gap: 16px;
   }
 
   .numbers > div {
-    justify-content: space-between;
+    flex: 1;
+    flex-wrap: wrap;
+    gap: 0 10px;
+  }
+
+  .numbers dt {
+    flex: 1 0 100%;
+  }
+
+  .desk {
+    gap: 10px;
+    padding-block: 6px 12px;
+    font-size: 16px;
+  }
+
+  .desk legend {
+    margin-bottom: 4px;
+  }
+
+  .desk .places {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .desk .places label {
+    flex-direction: column;
+    gap: 0;
+    padding: 8px 10px;
+    font-size: 15px;
+    line-height: 1.35;
+    text-wrap: balance;
   }
 }
 
