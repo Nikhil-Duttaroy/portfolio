@@ -8,31 +8,30 @@ import { ViewShell } from "@/components/view/ViewShell";
 import {
   backend,
   background,
-  links,
   place,
   type Project,
   type ProjectId,
   projects,
   sideProjects,
   skills,
+  team,
   teamSize,
 } from "@/content/profile";
-import { profileSchema } from "@/content/schema";
+import { workSchema } from "@/content/schema";
 import { share } from "@/content/share";
 import { demoFiles } from "@/demos/source";
 import jioStream from "../../../public/assets/JioStream.png";
 import jioWatch from "../../../public/assets/JioWatch.png";
 import mediaMorph from "../../../public/assets/MediaMorphInUse.png";
-import portrait from "../../../public/assets/NikhilCutout.png";
 import textCollabo from "../../../public/assets/TextCollaboInUse.png";
 import { fira, onest } from "../fonts";
 import { AskTerminal } from "./AskTerminal";
 import { Leading, SaidNo } from "./Leading";
-import { LoadingStory, SdkStory } from "./Stories";
+import { LoadingStory, MergingStory, SdkStory } from "./Stories";
 import { OpenFromHash } from "./OpenFromHash";
 import { WorkRow } from "./WorkRow";
 import shell from "@/components/view/view.module.css";
-import styles from "./profile.module.css";
+import styles from "./work.module.css";
 
 const SHOTS: Record<string, StaticImageData> = {
   MediaMorph: mediaMorph,
@@ -67,46 +66,39 @@ function Screens({ project }: { project: Project }) {
 
 export const metadata = share(
   "Frontend work at Juspay and Reliance Jio",
-  "A React Native expense app and its SDKs at Juspay, shoppable 4K video and live streaming at Reliance Jio, side projects and skills.",
-  "/profile"
+  `How I lead a frontend team of ${team} at Juspay, Mumbai. A React Native expense app live in 1.5 months, and a 15-second load cut to 1 second.`,
+  "/work"
 );
 
-export default function ProfileView() {
+export default function WorkView() {
   return (
     <ViewShell
-      view="/profile"
+      view="/work"
       className={`${onest.className} ${fira.variable} ${styles.view}`}
       ask="Hiring, or have something to build?"
       hero={
-        <section className={styles.hero}>
-          <div className={styles.heroText}>
-            <h1>I&apos;m Nikhil. I build the frontend and lead the team doing it.</h1>
-            <p>
-              Right now that&apos;s an expense app at Juspay with a team of{" "}
-              {teamSize}, in React Native, React and TypeScript. Before that, video
-              commerce and live streaming at Reliance Jio.
-            </p>
-            <p className={styles.facts}>
+        <section className={`${shell.wrap} ${styles.hero}`}>
+          <h1>I&apos;m Nikhil. I build the frontend and lead the team doing it.</h1>
+          <p>
+            Right now that&apos;s Juspay&apos;s expense app, with a team of{" "}
+            {teamSize}. Before that, I spent three years on video at Reliance Jio.{" "}
+            <b>
               {place}. {background.years} of experience.
-            </p>
-            <div className={styles.heroLinks}>
-              <a href="#work">See my work</a>
-              <a href={links.resume}>Open my resume</a>
-            </div>
-          </div>
-          <div className={styles.portrait}>
-            <Image
-              src={portrait}
-              alt="Nikhil Duttaroy, smiling, in a dark blazer"
-              sizes="(max-width: 900px) 100vw, 640px"
-              priority
-            />
-          </div>
+            </b>
+          </p>
+          <nav aria-label="On this page" className={styles.contents}>
+            <a href="#work">What I built</a>
+            <a href="#leading">How I lead</a>
+            <a href="#past">Experience</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Side projects</a>
+            <a href="#how">How it works</a>
+          </nav>
         </section>
       }
     >
       <section id="work" className={`${shell.wrap} ${styles.section}`}>
-        <h2>Work</h2>
+        <h2>What I built</h2>
         <OpenFromHash />
         <div className={styles.work}>
           {projects.map((project, index) => (
@@ -130,16 +122,13 @@ export default function ProfileView() {
                 <p className={styles.story}>{project.story}</p>
                 <p>{project.stack}</p>
                 <Screens project={project} />
-                {(project.demo || project.url) && (
-                  <p className={styles.rowLinks}>
-                    {project.demo && (
-                      <Link href={project.demo.href}>{project.demo.text}</Link>
-                    )}
-                    {project.url && (
-                      <a href={project.url}>Visit {project.name}</a>
-                    )}
-                  </p>
-                )}
+                <p className={styles.rowLinks}>
+                  <Link href={project.receipt}>Check the numbers</Link>
+                  <Link href={project.more.href}>{project.more.text}</Link>
+                  {project.url && (
+                    <a href={project.url}>Visit {project.name}</a>
+                  )}
+                </p>
               </div>
               <LiveChapter id={project.id} />
             </WorkRow>
@@ -150,15 +139,10 @@ export default function ProfileView() {
       <Leading />
       <SaidNo />
 
-      <LoadingStory />
-      <SdkStory />
-
-      <section className={`${shell.wrap} ${styles.section} ${styles.split}`}>
-        <h2>{backend.title}</h2>
-        <p className={styles.large}>{backend.text}</p>
-      </section>
-
-      <section className={`${shell.wrap} ${styles.section} ${styles.split}`}>
+      <section
+        id="past"
+        className={`${shell.wrap} ${styles.section} ${styles.split}`}
+      >
         <h2>Experience and education</h2>
         <dl className={styles.past}>
           <div>
@@ -177,10 +161,29 @@ export default function ProfileView() {
       </section>
 
       <section
+        id="skills"
+        className={`${shell.wrap} ${styles.section} ${styles.split}`}
+      >
+        <h2>Skills</h2>
+        <dl className={styles.skills}>
+          {skills.map((skill) => (
+            <Seen key={skill.group}>
+              <dt>{skill.group}</dt>
+              {skill.items.split(", ").map((item, i) => (
+                <dd key={item} style={{ "--i": i } as CSSProperties}>
+                  {item}
+                </dd>
+              ))}
+            </Seen>
+          ))}
+        </dl>
+      </section>
+
+      <section
         id="projects"
         className={`${shell.wrap} ${styles.section} ${styles.split}`}
       >
-        <h2>On my own time</h2>
+        <h2>Side projects, on my own time</h2>
         <ul className={styles.side}>
           {sideProjects.map((project) => (
             <li key={project.name}>
@@ -202,24 +205,27 @@ export default function ProfileView() {
         </ul>
       </section>
 
+      <section id="how" className={styles.part}>
+        <div className={`${shell.wrap} ${styles.split}`}>
+          <h2>How it works</h2>
+          <p className={styles.large}>
+            From here on it&apos;s for engineers, with things to try. If that
+            isn&apos;t you, <Link href="/receipts">my receipts</Link> are next.
+          </p>
+        </div>
+      </section>
+
+      <LoadingStory />
+      <SdkStory />
+      <MergingStory />
+
       <section className={`${shell.wrap} ${styles.section} ${styles.split}`}>
-        <h2>What I work with</h2>
-        <dl className={styles.skills}>
-          {skills.map((skill) => (
-            <Seen key={skill.group}>
-              <dt>{skill.group}</dt>
-              {skill.items.split(", ").map((item, i) => (
-                <dd key={item} style={{ "--i": i } as CSSProperties}>
-                  {item}
-                </dd>
-              ))}
-            </Seen>
-          ))}
-        </dl>
+        <h2>{backend.title}</h2>
+        <p className={styles.large}>{backend.text}</p>
       </section>
 
       <AskTerminal files={demoFiles()} />
-      <Schema data={profileSchema} />
+      <Schema data={workSchema} />
     </ViewShell>
   );
 }

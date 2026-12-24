@@ -2,7 +2,7 @@
 
 import type { CSSProperties } from "react";
 import { Choices } from "./Choices";
-import styles from "./receipts.module.css";
+import styles from "./demos.module.css";
 import { useTour } from "./useTour";
 
 const BRANCHES = ["main", "travel-form", "card-limits"] as const;
@@ -25,7 +25,7 @@ export function BranchDemo() {
   const page = PAGES[branch];
 
   return (
-    <div ref={ref} className={styles.demo}>
+    <div ref={ref}>
       <Choices
         label="Branch"
         options={BRANCHES}

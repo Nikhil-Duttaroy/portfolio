@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { checkClaim, LIMIT } from "@/demos/claim";
 import { Choices } from "./Choices";
-import styles from "./receipts.module.css";
+import styles from "./demos.module.css";
 import { useTour } from "./useTour";
 
 const SCREENS = ["Web", "Mobile", "Watch"] as const;
@@ -17,7 +17,7 @@ export function CoreDemo() {
   const verdict = checkClaim({ amount, receipt });
 
   return (
-    <div ref={ref} className={styles.demo}>
+    <div ref={ref}>
       <Choices
         label="Screen"
         options={SCREENS}
@@ -28,7 +28,7 @@ export function CoreDemo() {
         <div
           className={styles.device}
           data-screen={screen}
-          onPointerDown={stop}
+          onPointerEnter={stop}
           onKeyDown={stop}
         >
           <p>{screen === "Watch" ? "Claim" : "New claim"}</p>

@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { SITE } from "@/content/share";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return ["", "/profile", "/receipts", "/player", "/terminal"].map((path) => ({
+  return ["", "/work", "/receipts", "/player"].map((path) => ({
     url: SITE + path,
   }));
 }

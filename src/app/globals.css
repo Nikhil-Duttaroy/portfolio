@@ -52,12 +52,8 @@
   background: var(--rc-ground);
 }
 
-::view-transition-group(.morph-profile) {
+::view-transition-group(.morph-work) {
   background: var(--pf-top);
-}
-
-::view-transition-group(.morph-terminal) {
-  background: var(--pf-ink);
 }
 
 ::view-transition-group(.morph-original) {

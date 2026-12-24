@@ -66,7 +66,7 @@ export function SdkDemo() {
         </fieldset>
       </div>
 
-      <div className={styles.stackup} aria-hidden="true">
+      <div aria-hidden="true">
         <div className={styles.appShell} data-app={app.id}>
           <p>{app.name}</p>
           <div className={styles.slots}>

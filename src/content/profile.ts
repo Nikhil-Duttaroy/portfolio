@@ -1,4 +1,4 @@
-// The facts that the entry page, /player, /receipts and /profile share.
+// The facts that the entry page, /work, /receipts and /player share.
 // Headlines and section text live in each page.
 
 export const team = "9–10";
@@ -17,29 +17,44 @@ export const links = {
   instagram: "https://ig.me/m/nikhilduttaroy",
 };
 
-// Nikhil directed Claude to build each view from the facts in this file, using one design skill per view.
-export const views = [
+export type PageHref = "/work" | "/player" | "/receipts";
+
+/** What a page is called in styles and page transitions. */
+export const viewOf = (href: PageHref) =>
+  href.slice(1) as "work" | "player" | "receipts";
+
+interface Page {
+  href: PageHref;
+  /** The one name it has, in the menu and on its door. */
+  name: string;
+  /** Where it sends its reader at the end. The last page ends at the contact
+   *  buttons, which every page has. */
+  next?: { to: PageHref; hash?: string; title: string; text: string };
+}
+
+/** The pages in the menu, in its order. */
+export const pages: Page[] = [
+  {
+    href: "/work",
+    name: "Work",
+    next: {
+      to: "/receipts",
+      title: "Next, my receipts",
+      text: "What each result was before and after, and which part was mine.",
+    },
+  },
+  { href: "/receipts", name: "Receipts" },
   {
     href: "/player",
-    name: "the player",
-    skill: "Frontend Design",
-    source: "https://github.com/anthropics/skills",
+    name: "Player",
+    next: {
+      to: "/work",
+      hash: "#stream",
+      title: "Next, my work",
+      text: "Start with JioStream, the product I built the real player for.",
+    },
   },
-  {
-    href: "/receipts",
-    name: "the receipts",
-    skill: "Taste Skill",
-    source: "https://github.com/Leonxlnx/taste-skill",
-  },
-  {
-    href: "/profile",
-    name: "the profile",
-    skill: "Impeccable",
-    source: "https://github.com/pbakaus/impeccable",
-  },
-] as const;
-
-export type ViewHref = (typeof views)[number]["href"];
+];
 
 export type ProjectId = "expense" | "stream" | "watch";
 
@@ -52,9 +67,11 @@ export interface Project {
   short: string;
   story: string;
   stack: string;
+  /** Where its numbers are. */
+  receipt: `/receipts#${string}`;
   url?: string;
-  /** A small working version on this site. */
-  demo?: { href: string; text: string };
+  /** Its longer story or a small working version, on this site. */
+  more: { href: string; text: string };
 }
 
 export const projects: Project[] = [
@@ -69,6 +86,8 @@ export const projects: Project[] = [
     story:
       "Claims, travel requests and virtual cards, on web and mobile. I lead the frontend team, designed the SDKs it's built from, and built the workflows that help our developers use AI effectively. New features went from 2 weeks to 3 days. I also cut the app from 130 MB to 40 MB.",
     stack: "React Native, Expo, React, TypeScript, ReScript, Haskell",
+    receipt: "/receipts#launch",
+    more: { href: "/work#sdk", text: "See how the SDKs fit together" },
   },
   {
     id: "stream",
@@ -81,8 +100,9 @@ export const projects: Project[] = [
     story:
       "Video you can shop from. I built a 4K player on hls.js that adapts to the viewer's bandwidth, and widgets of about 100 KB each. Our sales team reported purchase conversions up 400%. The bundle is 90% smaller than the older version, partly from moving it from Next.js to Solid JS.",
     stack: "Solid JS, Next.js, hls.js, Node.js, MongoDB",
+    receipt: "/receipts#sales",
     url: "https://stream.jio/",
-    demo: { href: "/player#adapt", text: "Try a small version of the player" },
+    more: { href: "/player#adapt", text: "Try a small version of the player" },
   },
   {
     id: "watch",
@@ -95,6 +115,8 @@ export const projects: Project[] = [
     story:
       "Live game streaming for 500K+ people a month, with the tools that 1,000+ creators and admins used to run it. The main content took 15 seconds to show, and I got it down to 1 by changing both the page and the API behind it.",
     stack: "React, Next.js, Solid JS, React Native",
+    receipt: "/receipts#load",
+    more: { href: "/work#loading", text: "See how I fixed it" },
   },
 ];
 
@@ -178,7 +200,7 @@ export const claims: Claim[] = [
     ],
     total: ["Time to live", "1.5 months"],
     how: "It covers claims, travel requests and virtual cards. Each one is an SDK that other apps can use too.",
-    more: { href: "/profile#sdk", text: "See how the SDKs fit together" },
+    more: { href: "/work#sdk", text: "See how the SDKs fit together" },
   },
   {
     id: "size",
@@ -240,7 +262,7 @@ export const claims: Claim[] = [
     ],
     total: ["15 seconds to", "1 second"],
     how: "The page used to freeze until every layout and video had arrived, even the ones nobody had scrolled to. Pagination and caching came first, and barely helped.",
-    more: { href: "/profile#loading", text: "Read how I fixed it" },
+    more: { href: "/work#loading", text: "Read how I fixed it" },
   },
   {
     id: "backend",

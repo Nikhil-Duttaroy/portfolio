@@ -1,6 +1,6 @@
 import { type ReactNode, ViewTransition } from "react";
 
-type View = "player" | "receipts" | "profile" | "terminal" | "original";
+type View = "work" | "player" | "receipts" | "original";
 
 /** The front page's door and the page behind it share a name, so the browser
  *  grows one into the other. Between two views there is a short fade. Without

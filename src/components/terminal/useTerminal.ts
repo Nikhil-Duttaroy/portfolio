@@ -214,7 +214,7 @@ const answer = (question: string) => {
 const PLACES: Record<string, { path: string; name: string }> = {
   player: { path: "/player", name: "the player" },
   receipts: { path: "/receipts", name: "the receipts" },
-  profile: { path: "/profile", name: "the profile" },
+  profile: { path: "/work", name: "my work" },
   original: { path: "/original", name: "the original site" },
   home: { path: "/", name: "the front page" },
 };

@@ -16,13 +16,10 @@ interface TerminalPanelProps {
   run: (command: string) => void;
   /** Names of the files it can print, for Tab. */
   files: string[];
-  /** Fills the space it is given and scrolls inside. */
-  tall?: boolean;
 }
 
-export function TerminalPanel({ log, run, files, tall }: TerminalPanelProps) {
+export function TerminalPanel({ log, run, files }: TerminalPanelProps) {
   const [value, setValue] = useState("");
-  const panel = useRef<HTMLDivElement>(null);
   const field = useRef<HTMLInputElement>(null);
   const asked = useRef<string[]>([]);
   const back = useRef(0); // how far up the visitor has gone in what they asked
@@ -30,30 +27,14 @@ export function TerminalPanel({ log, run, files, tall }: TerminalPanelProps) {
 
   // Keeps the newest answer and the prompt under it in sight.
   useEffect(() => {
-    const box = panel.current!;
-    if (tall) {
-      box.scrollTo({ top: box.scrollHeight });
-    } else if (latest) {
-      const form = field.current!.form!;
-      const answer = form.previousElementSibling!.lastElementChild ?? form;
-      const height =
-        form.getBoundingClientRect().bottom - answer.getBoundingClientRect().top;
-      if (height > innerHeight * 0.8) answer.scrollIntoView({ block: "start" });
-      else form.scrollIntoView({ block: "nearest" });
-    }
-  }, [tall, latest]);
-
-  // When the terminal is the whole page, typing works from anywhere on it.
-  useEffect(() => {
-    if (!tall) return;
-    const type = (event: globalThis.KeyboardEvent) => {
-      const { key, ctrlKey, metaKey, altKey } = event;
-      if (key.length > 1 || key === " " || ctrlKey || metaKey || altKey) return;
-      field.current?.focus();
-    };
-    window.addEventListener("keydown", type);
-    return () => window.removeEventListener("keydown", type);
-  }, [tall]);
+    if (!latest) return;
+    const form = field.current!.form!;
+    const answer = form.previousElementSibling!.lastElementChild ?? form;
+    const height =
+      form.getBoundingClientRect().bottom - answer.getBoundingClientRect().top;
+    if (height > innerHeight * 0.8) answer.scrollIntoView({ block: "start" });
+    else form.scrollIntoView({ block: "nearest" });
+  }, [latest]);
 
   // A click anywhere in the window goes to the prompt, unless it was for
   // copying some text or following a link.
@@ -89,14 +70,7 @@ export function TerminalPanel({ log, run, files, tall }: TerminalPanelProps) {
   };
 
   return (
-    <div
-      ref={panel}
-      className={`${styles.panel} ${tall ? styles.tall : ""}`}
-      onClick={toPrompt}
-      tabIndex={tall ? 0 : undefined}
-      role={tall ? "region" : undefined}
-      aria-label={tall ? "Terminal" : undefined}
-    >
+    <div className={styles.panel} onClick={toPrompt}>
       <div aria-live="polite">
         {log.map((entry) => (
           <div key={entry.id} className={styles.entry}>
@@ -119,6 +93,12 @@ export function TerminalPanel({ log, run, files, tall }: TerminalPanelProps) {
           spellCheck={false}
         />
       </form>
+      <noscript>
+        <p>
+          Asking needs JavaScript. The answers are also on this page and on{" "}
+          <a href="/receipts">my receipts</a>.
+        </p>
+      </noscript>
     </div>
   );
 }

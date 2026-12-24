@@ -67,10 +67,10 @@ export default function PlayerView() {
         <h2>There&apos;s more behind each chapter</h2>
         <ul>
           <li>
-            <Link href="/profile#loading">How 15 seconds became 1</Link>
+            <Link href="/work#loading">How 15 seconds became 1</Link>
           </li>
           <li>
-            <Link href="/profile#sdk">Why every feature is an SDK</Link>
+            <Link href="/work#sdk">Why every feature is an SDK</Link>
           </li>
           <li>
             <Link href="/receipts">The numbers, one receipt each</Link>

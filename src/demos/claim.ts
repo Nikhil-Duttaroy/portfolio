@@ -1,4 +1,4 @@
-// Core: plain rules, with no framework and no screen.
+// Core: plain rules, no framework and no screen.
 // Nothing here changes when the interface does.
 export const LIMIT = 5000;
 

@@ -36,10 +36,10 @@ export const homeSchema = {
   "@graph": [website, person],
 };
 
-export const profileSchema = {
+export const workSchema = {
   "@context": "https://schema.org",
   "@type": "ProfilePage",
-  url: `${SITE}/profile`,
+  url: `${SITE}/work`,
   isPartOf: { "@id": website["@id"] },
   mainEntity: person,
 };

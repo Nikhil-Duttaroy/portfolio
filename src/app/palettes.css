@@ -1,7 +1,7 @@
 /* Every colour the site's views use. A palette is one block of twenty values;
    the shades in between are mixed from them.
 
-   pl player, ch its chapters, rc receipts, pf profile, tm terminal */
+   pl player, ch its chapters, rc receipts, pf work, tm terminal */
 :root {
   --pl-ink: #0d1440;
   --pl-ground: #e6ebfa;
@@ -81,7 +81,7 @@
   --rc-pop: #ff9a5c;
   --rc-soft: #ffdcc2;
   --rc-mark: #ffcf80;
-  --pf-top: #ffc24d;
+  --pf-top: #8ed6c0;
   --pf-ink: #07302f;
   --pf-ground: #f8faf6;
   --tint-1: #cdeae0;

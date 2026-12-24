@@ -1,0 +1,79 @@
+.menu {
+  display: flex;
+  align-items: center;
+  gap: 4px clamp(20px, 3vw, 40px);
+  padding-block: 20px;
+  font-size: 18px;
+}
+
+.name {
+  margin-right: auto;
+  padding: 10px 0;
+  font-size: 20px;
+  font-weight: 750;
+}
+
+.pages {
+  display: flex;
+  gap: 0 clamp(16px, 2.2vw, 28px);
+}
+
+.pages a {
+  padding: 10px 0 7px;
+  border-bottom: 3px solid transparent;
+}
+
+.pages a:hover {
+  border-color: color-mix(in srgb, currentColor 45%, transparent);
+}
+
+.pages [aria-current] {
+  border-color: currentColor;
+  font-weight: 700;
+}
+
+.call {
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: var(--ink);
+  color: var(--ground);
+  font-weight: 650;
+}
+
+.call:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 760px) {
+  .menu {
+    flex-wrap: wrap;
+    padding-block: 12px;
+  }
+
+  .pages {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+
+@media (max-width: 360px) {
+  .menu {
+    font-size: 16px;
+  }
+
+  .name {
+    font-size: inherit;
+  }
+
+  .call {
+    padding-inline: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pages a {
+    transition: border-color 0.25s;
+  }
+}

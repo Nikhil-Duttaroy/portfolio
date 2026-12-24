@@ -12,10 +12,16 @@ export default function NotFound() {
       <p>These ones exist:</p>
       <ul>
         <li>
-          <Link href="/">All the ways to see my work</Link>
+          <Link href="/">The front page</Link>
         </li>
         <li>
-          <Link href="/profile">My work and skills on one page</Link>
+          <Link href="/work">My work</Link>
+        </li>
+        <li>
+          <Link href="/receipts">My receipts</Link>
+        </li>
+        <li>
+          <Link href="/player">My video player</Link>
         </li>
         <li>
           <a href={links.resume}>My resume</a>

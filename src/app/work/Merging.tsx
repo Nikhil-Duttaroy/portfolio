@@ -1,6 +1,7 @@
-import Link from "next/link";
 import type { CSSProperties } from "react";
 import { Seen } from "@/components/motion/Seen";
+import { BranchDemo } from "./BranchDemo";
+import demos from "./demos.module.css";
 import styles from "./merging.module.css";
 
 const at = (step: number) => ({ "--step": step }) as CSSProperties;
@@ -53,11 +54,10 @@ const Lines = ({ step, d }: { step: number; d: string }) => (
   </svg>
 );
 
-/** A change that went through the four steps above it. */
+/** What we changed about merging, drawn, with the setup behind it to try. */
 export function Merging() {
   return (
-    <div id="merging" className={styles.example}>
-      <h3>One example: test first, then merge</h3>
+    <>
       <div className={styles.sides}>
         <div className={styles.before}>
           <Seen className={styles.flow} hidden>
@@ -66,7 +66,7 @@ export function Merging() {
               Main
             </span>
             <span className={styles.untested} style={at(1)}>
-              Not tested yet
+              Still in QA
             </span>
             <span className={styles.needed} style={at(3)}>
               Needed now
@@ -85,11 +85,11 @@ export function Merging() {
             <Work x={8} y={158} step={0} />
             <Work x={82} y={158} step={6} state="needed" />
           </Seen>
-          <h4>Before</h4>
+          <h3>Before</h3>
           <p>
             We merged work once it was reviewed, and QA tested it afterwards. When
-            one feature had to go out, the work merged before it was usually still
-            untested, so we cherry-picked that feature&apos;s commits.
+            one feature was urgent, the work merged before it was usually still
+            in QA, so we cherry-picked that feature&apos;s commits.
           </p>
         </div>
 
@@ -117,7 +117,7 @@ export function Merging() {
             <Work x={68} y={158} step={9} />
             <Work x={90} y={158} step={10} />
           </Seen>
-          <h4>Now</h4>
+          <h3>Now</h3>
           <p>
             I suggested we test first and merge only what passes. To make that
             work, I updated Jenkins so several branches run in one deployment, at
@@ -126,7 +126,16 @@ export function Merging() {
           </p>
         </div>
       </div>
-      <Link href="/receipts#qa">See how QA tests every branch from one link</Link>
-    </div>
+      <div className={demos.try} style={{ "--panel": "var(--tint-1)" } as CSSProperties}>
+        <div>
+          <h3>One link for every branch</h3>
+          <p>
+            A cookie or the browser&apos;s user agent decides which branch you see,
+            so the address never changes. Pick one.
+          </p>
+        </div>
+        <BranchDemo />
+      </div>
+    </>
   );
 }

@@ -223,7 +223,7 @@ export function CareerPlayer() {
       </div>
       <p className={styles.note}>
         The pictures in the player are drawings. Real screens from Jio are{" "}
-        <Link href="/profile#stream">in the profile</Link>.
+        <Link href="/work#stream">with my work</Link>.
       </p>
     </section>
   );
@@ -293,7 +293,7 @@ const Scene = memo(
           <div>
             <p className={styles.line}>{chapter.short}</p>
             <p className={styles.more}>
-              <Link href={`/profile#${chapter.id}`} className={styles.action}>
+              <Link href={`/work#${chapter.id}`} className={styles.action}>
                 Read more about it
               </Link>
               {chapter.url && (

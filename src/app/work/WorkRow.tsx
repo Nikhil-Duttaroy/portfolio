@@ -1,7 +1,7 @@
 "use client";
 
 import { type MouseEvent, type ReactNode, useRef } from "react";
-import styles from "./profile.module.css";
+import styles from "./work.module.css";
 
 interface WorkRowProps {
   id: string;

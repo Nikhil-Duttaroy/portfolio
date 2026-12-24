@@ -64,9 +64,9 @@ export default function Entry() {
             </PlayerDoor>
           </Morph>
 
-          <Morph view="profile">
+          <Morph view="work">
             <Link
-              href="/profile"
+              href="/work"
               className={`${styles.door} ${styles.profile}`}
               style={order(1)}
             >
@@ -129,9 +129,6 @@ export default function Entry() {
             <Link href="/receipts#site">See what I rejected</Link>
           </p>
           <nav aria-label="More">
-            <Morph view="terminal">
-              <Link href="/terminal">Terminal</Link>
-            </Morph>
             <Morph view="original">
               <Link href="/original">Original site</Link>
             </Morph>

@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 
-/** Opens the work row a link points at, such as /profile#stream. */
+/** Opens the work row a link points at, such as /work#stream. */
 export function OpenFromHash() {
   useEffect(() => {
     const open = () => {

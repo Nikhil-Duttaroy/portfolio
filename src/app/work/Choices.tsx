@@ -1,4 +1,4 @@
-import styles from "./receipts.module.css";
+import styles from "./demos.module.css";
 
 interface ChoicesProps<T extends string> {
   label: string;

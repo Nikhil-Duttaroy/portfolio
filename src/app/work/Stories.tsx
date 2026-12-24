@@ -1,11 +1,16 @@
-import Link from "next/link";
+import type { CSSProperties } from "react";
+import { Code } from "@/components/code/Code";
 import shell from "@/components/view/view.module.css";
+import { demoSource } from "@/demos/source";
+import { CoreDemo } from "./CoreDemo";
+import demos from "./demos.module.css";
 import { LoadingDemo } from "./LoadingDemo";
-import profile from "./profile.module.css";
+import { Merging } from "./Merging";
+import work from "./work.module.css";
 import { SdkDemo } from "./SdkDemo";
 import styles from "./stories.module.css";
 
-const story = `${shell.wrap} ${profile.section} ${styles.story}`;
+const story = `${shell.wrap} ${work.section} ${styles.story}`;
 
 export function LoadingStory() {
   return (
@@ -33,16 +38,16 @@ export function LoadingStory() {
           <p>
             I drew the layout first, in chunks. Then I changed the API on the
             backend so it could answer in chunks too, and the page asked only
-            for what was on screen. Once that had loaded, it fetched the rest in
-            the background.
+            for what was on screen. Once that was there, the rest was lazy-loaded
+            in the background.
           </p>
         </div>
         <div>
           <h3>What came of it</h3>
           <p>
-            The main content showed in 1 second instead of 15, measured in Chrome
-            DevTools and Lighthouse. By the time people scrolled, the next videos
-            were already there.
+            The main content showed in 1 second instead of 15. That&apos;s Largest
+            Contentful Paint (LCP), measured in Chrome DevTools and Lighthouse. By
+            the time people scrolled, the next videos were already there.
           </p>
         </div>
       </div>
@@ -83,9 +88,26 @@ export function SdkStory() {
         </div>
       </div>
       <SdkDemo />
-      <p className={styles.links}>
-        <Link href="/receipts#core">Run one core under three screens</Link>
-      </p>
+      <div className={demos.try} style={{ "--panel": "var(--tint-4)" } as CSSProperties}>
+        <div>
+          <h3>Change the screen, keep the rules</h3>
+          <p>
+            A tiny core, running. Move the amount or switch the screen, and the
+            answer still comes from this one file.
+          </p>
+          <Code name="claim.ts" source={demoSource("claim.ts")} />
+        </div>
+        <CoreDemo />
+      </div>
+    </section>
+  );
+}
+
+export function MergingStory() {
+  return (
+    <section id="merging" className={story}>
+      <h2>Test first, then merge</h2>
+      <Merging />
     </section>
   );
 }

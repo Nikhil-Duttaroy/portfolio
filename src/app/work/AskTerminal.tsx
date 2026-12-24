@@ -1,10 +1,9 @@
 "use client";
 
-import Link from "next/link";
 import { Hints, TerminalPanel } from "@/components/terminal/TerminalPanel";
 import { useTerminal } from "@/components/terminal/useTerminal";
 import shell from "@/components/view/view.module.css";
-import styles from "./profile.module.css";
+import styles from "./work.module.css";
 
 const HINTS = ["work", "skills", "resume", "hire", "help"];
 const KEEP = 3; // stops the panel from growing without end
@@ -22,9 +21,6 @@ export function AskTerminal({ files }: { files: Record<string, string> }) {
             and how to reach me.
           </p>
           <Hints hints={HINTS} run={run} />
-          <p className={styles.full}>
-            <Link href="/terminal">Open it full screen</Link>
-          </p>
         </div>
         <TerminalPanel log={log} run={run} files={Object.keys(files)} />
       </div>
