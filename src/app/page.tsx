@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { CSSProperties } from "react";
 import { Backdrop, Morph } from "@/components/motion/Morph";
 import { Schema } from "@/components/Schema";
+import { Also } from "@/components/view/Also";
 import {
   background,
   claims,
@@ -13,14 +14,14 @@ import {
 } from "@/content/profile";
 import { homeSchema } from "@/content/schema";
 import { share } from "@/content/share";
-import portrait from "../../public/assets/NikhilCutout.png";
+import portrait from "../../public/assets/nikhil-duttaroy.png";
 import { archivo, onest, sofiaCondensed, sometype } from "./fonts";
-import { PlayerDoor } from "./PlayerDoor";
+import { QualityArt } from "./QualityArt";
 import styles from "./entry.module.css";
 
 export const metadata = share(
   "Nikhil Duttaroy | Frontend and React Native engineer, Mumbai",
-  `Frontend engineer in Mumbai, leading a team of ${team} at Juspay in React Native and React. At Reliance Jio, cut a 15-second load to 1.`,
+  `Frontend engineer in Mumbai, the most senior on a team of ${team} at Juspay. React Native, React and TypeScript. At Reliance Jio, cut a 15-second load to 1.`,
   "/"
 );
 
@@ -35,14 +36,16 @@ export default function Entry() {
       >
         <header className={styles.intro}>
           <h1>
-            Nikhil Duttaroy leads a frontend team at Juspay, and at Jio cut a
-            15-second load to 1.
+            Nikhil Duttaroy leads a frontend team at Juspay, and at Jio{" "}
+            <Link href="/work#watch">cut a 15-second load to 1</Link>.
           </h1>
           <p>
             I&apos;m a frontend engineer in {place}, with {background.years} of
-            experience. My team of {teamSize} builds Juspay&apos;s expense app in
-            React Native, React and TypeScript, and I pick up backend work too.
-            Before that, I spent three years on video at Reliance Jio.
+            experience. I&apos;m the most senior developer on the frontend team of{" "}
+            {teamSize} that builds Juspay&apos;s expense app in React Native, React
+            and TypeScript. AI workflows I built took our features from
+            2&nbsp;weeks to 3&nbsp;days, and I pick up backend work too. Before
+            that, I spent three years on video at Reliance Jio.
           </p>
           <nav className={styles.contact} aria-label="Contact and resume">
             <a href={links.call}>Book a call</a>
@@ -53,34 +56,24 @@ export default function Entry() {
           </nav>
         </header>
 
-        <main className={styles.doors} aria-label="Ways to see my work">
-          <Morph view="player">
-            <PlayerDoor
-              className={`${styles.door} ${styles.player}`}
-              style={order(0)}
-            >
-              <h2>Play it like a video</h2>
-              <p>My three biggest projects in 37 seconds, then a player to break.</p>
-            </PlayerDoor>
-          </Morph>
-
+        <main className={styles.doors}>
           <Morph view="work">
             <Link
               href="/work"
-              className={`${styles.door} ${styles.profile}`}
-              style={order(1)}
+              className={`${styles.door} ${styles.work}`}
+              style={order(0)}
             >
-              <h2>Get the full story</h2>
-              <p>What I built, how I lead, and which part was mine.</p>
+              <h2>See my work</h2>
+              <p>What I built at Juspay and Jio, how I lead, and a design I turned down.</p>
               <p className={styles.result}>
                 <b>1.5 months</b> to take Juspay&apos;s expense app from nothing to
-                live
+                live. About 2,000 people use it now.
               </p>
               <span className={styles.art}>
                 <Image
                   src={portrait}
-                  alt=""
-                  sizes="(max-width: 600px) 50vw, 480px"
+                  alt="Nikhil Duttaroy"
+                  sizes="(max-width: 600px) 50vw, 640px"
                   priority
                   className={styles.portrait}
                 />
@@ -90,49 +83,54 @@ export default function Entry() {
 
           <Morph view="receipts">
             <Link
-              href="/receipts#load"
+              href="/receipts#sales"
               className={`${styles.door} ${styles.receipts}`}
-              style={order(2)}
+              style={order(1)}
             >
-              <h2>Check the receipts</h2>
-              <p>Pick one of {claims.length} claims and see what&apos;s behind it.</p>
+              <h2>Check my receipts</h2>
+              <p>Pick one of {claims.length} claims and see which part was mine.</p>
               <span className={styles.art} aria-hidden="true">
                 <span className={styles.slot} />
                 <span className={styles.paper}>
-                  <strong>JioGames Watch</strong>
+                  <strong>JioStream</strong>
                   <span>
-                    <span>Before</span>
-                    <b>15 seconds</b>
+                    <span>Reported by</span>
+                    <b>Our sales team</b>
                   </span>
-                  <span className={styles.detail}>
-                    <span>Checked in</span>
-                    <b>Lighthouse</b>
+                  <span>
+                    <span>Started from</span>
+                    <b>A low base</b>
                   </span>
                   <span className={styles.detail}>
                     <span>My part</span>
-                    <b>Page and API</b>
+                    <b>The video player</b>
                   </span>
                   <span className={styles.total}>
-                    <span>After</span>
-                    <b>1 second</b>
+                    <span>Conversions</span>
+                    <b>+400%</b>
                   </span>
                 </span>
               </span>
+            </Link>
+          </Morph>
+
+          <Morph view="player">
+            <Link
+              href="/player"
+              className={`${styles.door} ${styles.player}`}
+              style={order(2)}
+            >
+              <h2>Break my video player</h2>
+              <p>Put the viewer in a lift, and watch what it does about it.</p>
+              <QualityArt />
             </Link>
           </Morph>
         </main>
 
         <footer className={styles.strip}>
           <p>
-            AI workflows I built took my team&apos;s features from 2 weeks to 3
-            days. I directed Claude to build this site too.{" "}
-            <Link href="/receipts#site">See what I rejected</Link>
+            <Also />
           </p>
-          <nav aria-label="More">
-            <Morph view="original">
-              <Link href="/original">Original site</Link>
-            </Morph>
-          </nav>
         </footer>
       </div>
     </Backdrop>

@@ -14,7 +14,7 @@ const DRAFTS = [
   },
   {
     src: current,
-    alt: "Today's front page: a wide door showing two load times side by side, with two smaller doors next to it",
+    alt: "Today's front page: a wide door to my work with my portrait, next to a receipt and a picture in four qualities",
     stamp: "Kept",
     text: "The one I kept",
   },
