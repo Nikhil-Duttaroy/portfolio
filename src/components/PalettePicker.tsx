@@ -18,6 +18,7 @@ export function PalettePicker() {
 
   // The page already has the saved colours. This tells the buttons, and puts
   // the colours back after React clears them while developing.
+  // eslint-disable-next-line react-hooks/set-state-in-effect -- only the browser knows them
   useLayoutEffect(() => show(savedPalette()), []);
 
   // A click anywhere else closes it. So does Escape, and if focus was inside

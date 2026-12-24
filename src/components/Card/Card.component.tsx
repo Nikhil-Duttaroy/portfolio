@@ -1,6 +1,6 @@
 "use client";
 
-import React, { ReactNode, useEffect, useState } from "react";
+import React, { ReactNode, useState, useSyncExternalStore } from "react";
 import dynamic from "next/dynamic";
 
 interface cardProps {
@@ -22,18 +22,20 @@ const MotionDiv = dynamic(
   }
 );
 
+const PHONE = "(max-width: 767px)";
+
+const watchPhone = (tell: () => void) => {
+  const query = window.matchMedia(PHONE);
+  query.addEventListener("change", tell);
+  return () => query.removeEventListener("change", tell);
+};
+
 const Card = ({ className, type, children }: cardProps) => {
-  const [isMobile, setIsMobile] = useState(false);
-
-  const handleResize = () => {
-    setIsMobile(window.innerWidth <= 767);
-  };
-
-  useEffect(() => {
-    handleResize(); // Check on mount
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
-  }, []);
+  const isMobile = useSyncExternalStore(
+    watchPhone,
+    () => window.matchMedia(PHONE).matches,
+    () => false
+  );
 
   const variants = {
     tech: { initial: { x: "-100%", opacity: 0 }, animate: { x: 0, opacity: 1 } },

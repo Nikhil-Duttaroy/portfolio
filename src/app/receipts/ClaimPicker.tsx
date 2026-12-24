@@ -33,6 +33,7 @@ export function ClaimPicker({ children }: { children: ReactNode }) {
   useLayoutEffect(() => {
     const id = idInHash();
     if (!id) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- only the browser knows the hash
     setOpenId(id);
     if (!window.history.state?.opened) setLinked({ id });
   }, []);
