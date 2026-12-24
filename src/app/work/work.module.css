@@ -479,6 +479,10 @@
     scale: 1.04;
   }
 
+}
+
+/* A thumb scrolls past these before they are done, so phones show them finished. */
+@media (min-width: 761px) and (prefers-reduced-motion: no-preference) {
   /* The idea spreads from one dot to the next. */
   .team[data-seen="no"] i[data-idea] {
     transform: scale(0);
@@ -555,5 +559,162 @@
 
   .detail {
     padding: 0 20px 24px;
+  }
+}
+
+/* Text of one size, a picture early in each part, and less space between them. */
+@media (max-width: 600px) {
+  .hero {
+    gap: 18px;
+    padding-bottom: 28px;
+  }
+
+  .hero h1 {
+    font-size: clamp(32px, 9vw, 38px);
+    line-height: 1.05;
+  }
+
+  .hero > p,
+  .lead,
+  .large {
+    font-size: 18px;
+    font-weight: 450;
+    line-height: 1.5;
+    text-wrap: pretty;
+  }
+
+  .contents {
+    gap: 0 20px;
+    font-size: 16px;
+  }
+
+  .section {
+    scroll-margin-top: -40px;
+    padding-top: 56px;
+  }
+
+  .section h2,
+  .part h2,
+  .terminal h2 {
+    font-size: 30px;
+    line-height: 1.08;
+  }
+
+  .split {
+    gap: 16px;
+  }
+
+  .work {
+    margin-top: 20px;
+  }
+
+  /* The drawing first, and its words under it. */
+  .detail {
+    gap: 16px;
+  }
+
+  .detail > :nth-child(2) {
+    order: -1;
+  }
+
+  .story {
+    margin: 8px 0 14px;
+    font-size: 17px;
+  }
+
+  /* The dots beside each title and not above it. */
+  .steps {
+    gap: 10px;
+    margin-top: 24px;
+  }
+
+  .steps li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 92px;
+    gap: 6px 14px;
+    align-items: center;
+    padding: 18px 20px;
+  }
+
+  .steps h3 {
+    margin-top: 0;
+    font-size: 20px;
+  }
+
+  .steps p {
+    grid-column: 1 / -1;
+    margin-top: 0;
+  }
+
+  .team {
+    grid-area: 1 / 2;
+    gap: 3px;
+  }
+
+  .outcomes {
+    gap: 28px;
+    margin-top: 32px;
+  }
+
+  .past {
+    gap: 18px;
+  }
+
+  .past dt {
+    font-size: 19px;
+  }
+
+  .skills {
+    gap: 18px;
+  }
+
+  .skills dt {
+    font-size: 18px;
+  }
+
+  .skills dd {
+    padding: 4px 12px;
+    font-size: 16px;
+  }
+
+  .side li {
+    padding: 20px 20px 14px;
+  }
+
+  .window {
+    margin-bottom: 16px;
+  }
+
+  .side h3 {
+    font-size: 24px;
+  }
+
+  .part {
+    margin-block: 64px 14px;
+    padding-block: 40px;
+  }
+
+  .terminal {
+    margin-top: 64px;
+  }
+
+  /* The questions go under the prompt, so an answer doesn't push them away. */
+  .terminalInner {
+    gap: 0;
+    padding-block: 48px;
+  }
+
+  .terminalInner > div:first-child {
+    display: contents;
+  }
+
+  .terminalInner > div:nth-child(2) {
+    order: 1;
+    margin-top: 20px;
+  }
+
+  .terminalInner > div:first-child > div {
+    order: 2;
+    margin-top: 12px;
   }
 }

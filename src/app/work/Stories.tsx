@@ -1,21 +1,17 @@
 import type { CSSProperties } from "react";
 import { Code } from "@/components/code/Code";
-import shell from "@/components/view/view.module.css";
 import { demoSource } from "@/demos/source";
 import { CoreDemo } from "./CoreDemo";
 import demos from "./demos.module.css";
 import { LoadingDemo } from "./LoadingDemo";
 import { Merging } from "./Merging";
-import work from "./work.module.css";
 import { SdkDemo } from "./SdkDemo";
+import { Story } from "./Story";
 import styles from "./stories.module.css";
-
-const story = `${shell.wrap} ${work.section} ${styles.story}`;
 
 export function LoadingStory() {
   return (
-    <section id="loading" className={story}>
-      <h2>How 15 seconds became 1</h2>
+    <Story id="loading" title="How 15 seconds became 1">
       <div className={styles.words}>
         <div>
           <h3>What was slow</h3>
@@ -52,14 +48,13 @@ export function LoadingStory() {
         </div>
       </div>
       <LoadingDemo />
-    </section>
+    </Story>
   );
 }
 
 export function SdkStory() {
   return (
-    <section id="sdk" className={story}>
-      <h2>Why every feature is an SDK</h2>
+    <Story id="sdk" title="Why every feature is an SDK">
       <div className={styles.words}>
         <div>
           <h3>The idea</h3>
@@ -99,15 +94,14 @@ export function SdkStory() {
         </div>
         <CoreDemo />
       </div>
-    </section>
+    </Story>
   );
 }
 
 export function MergingStory() {
   return (
-    <section id="merging" className={story}>
-      <h2>Test first, then merge</h2>
+    <Story id="merging" title="Test first, then merge">
       <Merging />
-    </section>
+    </Story>
   );
 }

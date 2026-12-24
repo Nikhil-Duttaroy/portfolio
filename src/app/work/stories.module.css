@@ -342,3 +342,210 @@
     flex-direction: column;
   }
 }
+
+.toggle {
+  display: none;
+}
+
+/* On phones each story is a row, like the projects further up, and opens under
+   its heading. */
+@media (max-width: 600px) {
+  .story {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    padding-top: 14px;
+    scroll-margin-top: -14px;
+  }
+
+  .story[data-open] {
+    padding-bottom: 32px;
+  }
+
+  /* The whole row is the button, with the heading on top of it. */
+  .story > :is(h2, .toggle) {
+    grid-area: 1 / 1;
+  }
+
+  .story h2 {
+    z-index: 1;
+    max-width: none;
+    padding: 20px 56px 20px 20px;
+    font-size: 25px;
+    line-height: 1.1;
+    pointer-events: none;
+  }
+
+  .toggle {
+    display: grid;
+    align-items: center;
+    justify-items: end;
+    padding-right: 20px;
+    border-radius: 18px;
+    background: var(--tint-1);
+  }
+
+  /* It would shrink behind its heading. */
+  .story > button.toggle:active {
+    scale: none;
+  }
+
+  .story[id="loading"] .toggle {
+    background: var(--tint-3);
+  }
+
+  .story[id="merging"] .toggle {
+    background: var(--tint-2);
+  }
+
+  .toggle svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .story[data-open] .toggle svg {
+    rotate: 180deg;
+  }
+
+  .story:not([data-open]) > :not(h2, .toggle) {
+    display: none;
+  }
+
+  .words {
+    gap: 20px;
+    margin-top: 24px;
+  }
+
+  .words h3 {
+    font-size: 20px;
+  }
+
+  /* The race speaks for itself, so it comes before its words. */
+  .story[id="loading"] .words {
+    order: 1;
+  }
+
+  /* All of it on one screen, with the button above the clocks it restarts. */
+  .loading {
+    display: flex;
+    flex-direction: column;
+    margin-top: 14px;
+    padding: 10px 16px 16px;
+    border-radius: 18px;
+  }
+
+  .loading figcaption {
+    display: contents;
+    font-size: 15px;
+    line-height: 1.4;
+  }
+
+  .loading button {
+    order: -1;
+    align-self: start;
+  }
+
+  .clock b {
+    font-size: 30px;
+  }
+
+  .page {
+    gap: 5px;
+    padding: 10px;
+  }
+
+  .page i {
+    height: 20px;
+  }
+
+  .page > span:nth-child(2) {
+    margin-bottom: 26px;
+  }
+
+  .page > b {
+    inset: calc(10px + 2 * 20px + 5px + 5px) 10px auto;
+    font-size: 13px;
+  }
+
+  .requests {
+    gap: 6px;
+    margin: 12px 0;
+    font-size: 14px;
+    line-height: 1.3;
+  }
+
+  .requests span {
+    height: 7px;
+    margin-top: 3px;
+  }
+
+  .sdk {
+    gap: 16px;
+    margin-top: 28px;
+    padding: 16px;
+    border-radius: 18px;
+  }
+
+  .pickers {
+    gap: 14px;
+  }
+
+  .pickers fieldset {
+    gap: 6px;
+  }
+
+  .pickers legend {
+    margin-bottom: 2px;
+  }
+
+  .pickers label {
+    min-height: 44px;
+    padding-block: 4px;
+  }
+
+  .appShell {
+    padding: 12px 14px 14px;
+    border-radius: 20px 20px 0 0;
+  }
+
+  .slots {
+    gap: 6px;
+    margin-top: 6px;
+  }
+
+  .slots span {
+    height: 38px;
+  }
+
+  .layers p {
+    padding: 8px 14px;
+    font-size: 16px;
+  }
+
+  .tree {
+    padding: 14px 16px;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+}
+
+@media (max-width: 600px) and (prefers-reduced-motion: no-preference) {
+  .toggle svg {
+    transition: rotate 0.6s var(--spring);
+  }
+}
+
+/* A row that couldn't open. */
+@media (scripting: none) {
+  .story:not([data-open]) > :not(h2, .toggle) {
+    display: grid;
+  }
+
+  .toggle svg {
+    display: none;
+  }
+}

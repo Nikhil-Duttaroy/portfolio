@@ -34,3 +34,20 @@
   color: var(--code-dim, color-mix(in oklab, currentColor, transparent 28%));
   font-style: normal;
 }
+
+/* Long lines continue on the next one, so nothing is cut off. */
+@media (max-width: 600px) {
+  .code {
+    font-size: 13px;
+  }
+
+  .code figcaption {
+    padding-inline: 16px;
+  }
+
+  .code pre {
+    padding-inline: 16px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+}

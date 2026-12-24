@@ -104,3 +104,23 @@
     display: none;
   }
 }
+
+@media (max-width: 600px) {
+  .hints {
+    gap: 8px;
+  }
+
+  .hints button {
+    padding-inline: 12px;
+    font-size: 15px;
+  }
+
+  .panel {
+    min-height: 0;
+  }
+
+  /* Leaves room for the questions under it. */
+  .panel form {
+    scroll-margin-bottom: 140px;
+  }
+}
