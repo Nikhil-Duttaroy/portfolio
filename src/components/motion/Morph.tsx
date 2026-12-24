@@ -4,7 +4,10 @@ type View = "work" | "player" | "receipts" | "original";
 
 /** The front page's door and the page behind it share a name, so the browser
  *  grows one into the other. Between two views there is a short fade. Without
- *  support the page just changes. The styles are in globals.css. */
+ *  support the page just changes. The styles are in globals.css.
+ *
+ *  A link of the type "home" goes to the top of the front page. On a phone only
+ *  the first door shows there, so the others get a name of their own for it. */
 export function Morph({
   view,
   children,
@@ -12,10 +15,14 @@ export function Morph({
   view: View;
   children: ReactNode;
 }) {
+  const morph = `morph morph-${view}`;
   return (
     <ViewTransition
       name={`view-${view}`}
-      share={`morph morph-${view}`}
+      share={{
+        home: view === "work" ? morph : `${morph} homeward`,
+        default: morph,
+      }}
       enter="swap"
       exit="swap"
       default="none"

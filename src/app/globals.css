@@ -93,6 +93,21 @@
   animation: appear 0.4s ease-out both;
 }
 
+/* On phones the door this page would shrink into is further down than the screen,
+   so its colour would fill the screen and then vanish. The page fades instead. */
+@media (max-width: 860px) {
+  ::view-transition-group(.homeward) {
+    background: none;
+    animation-duration: 0.25s;
+    animation-timing-function: step-end;
+  }
+
+  ::view-transition-new(.homeward) {
+    animation: none;
+    opacity: 0;
+  }
+}
+
 @keyframes stay {
   from,
   to {
@@ -112,7 +127,9 @@
   }
 }
 
-@media (prefers-reduced-motion: no-preference) {
+/* Not on phones: Chrome would also scroll smoothly after the back button, from the
+   top all the way down to where the visitor was. */
+@media (min-width: 761px) and (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
   }

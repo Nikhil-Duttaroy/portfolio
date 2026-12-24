@@ -8,7 +8,7 @@ import styles from "./menu.module.css";
 export function Menu({ current }: { current?: PageHref }) {
   return (
     <div className={`${styles.menu} ${onest.className}`}>
-      <Link href="/" className={styles.name}>
+      <Link href="/" className={styles.name} transitionTypes={["home"]}>
         Nikhil Duttaroy
       </Link>
       <nav aria-label="Main" className={styles.pages}>

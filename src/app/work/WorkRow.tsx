@@ -1,7 +1,11 @@
 "use client";
 
-import { type MouseEvent, type ReactNode, useRef } from "react";
+import { type MouseEvent, type ReactNode, useRef, useState } from "react";
 import styles from "./work.module.css";
+
+// Which rows a visitor left open. The back button then finds the page as long as it
+// was, and returns to the right place.
+const left = new Map<string, boolean>();
 
 interface WorkRowProps {
   id: string;
@@ -13,6 +17,7 @@ interface WorkRowProps {
 /** A disclosure row that opens and closes smoothly. The browser still owns the
  *  open state, so it works without JavaScript and with find-in-page. */
 export function WorkRow({ id, open, summary, children }: WorkRowProps) {
+  const [first] = useState(() => left.get(id) ?? open);
   const row = useRef<HTMLDetailsElement>(null);
   const fold = useRef<HTMLDivElement>(null);
   const motion = useRef<Animation | null>(null);
@@ -42,7 +47,12 @@ export function WorkRow({ id, open, summary, children }: WorkRowProps) {
   };
 
   return (
-    <details ref={row} id={id} open={open}>
+    <details
+      ref={row}
+      id={id}
+      open={first}
+      onToggle={(event) => left.set(id, event.currentTarget.open)}
+    >
       <summary onClick={toggle}>
         {summary}
         <svg viewBox="0 0 20 20" aria-hidden="true">

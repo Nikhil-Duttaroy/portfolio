@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 declare module "react" {
   export function ViewTransition(props: {
     name?: string;
-    share?: string;
+    share?: string | Record<string, string>;
     enter?: string;
     exit?: string;
     default?: string;
