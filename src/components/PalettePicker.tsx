@@ -20,20 +20,24 @@ export function PalettePicker() {
   // the colours back after React clears them while developing.
   useLayoutEffect(() => show(savedPalette()), []);
 
-  // A click anywhere else closes it, and so does Escape.
+  // A click anywhere else closes it. So does Escape, and if focus was inside
+  // it goes back to the tab.
   useEffect(() => {
-    const close = (event: PointerEvent | KeyboardEvent) => {
-      const away =
-        "key" in event
-          ? event.key === "Escape"
-          : !box.current?.contains(event.target as Node);
-      if (away) box.current?.removeAttribute("open");
+    const onPointer = ({ target }: PointerEvent) => {
+      if (box.current?.contains(target as Node)) return;
+      box.current?.removeAttribute("open");
     };
-    addEventListener("pointerdown", close);
-    addEventListener("keydown", close);
+    const onKey = ({ key }: KeyboardEvent) => {
+      if (key !== "Escape" || !box.current?.open) return;
+      const inside = box.current.contains(document.activeElement);
+      box.current.open = false;
+      if (inside) box.current.querySelector("summary")!.focus();
+    };
+    addEventListener("pointerdown", onPointer);
+    addEventListener("keydown", onKey);
     return () => {
-      removeEventListener("pointerdown", close);
-      removeEventListener("keydown", close);
+      removeEventListener("pointerdown", onPointer);
+      removeEventListener("keydown", onKey);
     };
   }, []);
 
