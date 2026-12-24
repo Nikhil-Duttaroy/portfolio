@@ -42,10 +42,15 @@ export default function Entry() {
           <p>
             I&apos;m a frontend engineer in {place}, with {background.years} of
             experience. I&apos;m the most senior developer on the frontend team of{" "}
-            {teamSize} that builds Juspay&apos;s expense app in React Native, React
-            and TypeScript. AI workflows I built took our features from
-            2&nbsp;weeks to 3&nbsp;days, and I pick up backend work too. Before
-            that, I spent three years on video at Reliance Jio.
+            {teamSize} that builds Juspay&apos;s expense app
+            {/* Phones leave these out, so the first door shows. Work has it all. */}
+            <span className={styles.rest}> in React Native, React and TypeScript</span>.
+            <span className={styles.rest}>
+              {" "}
+              AI workflows I built took our features from 2&nbsp;weeks to
+              3&nbsp;days, and I pick up backend work too. Before that, I spent three
+              years on video at Reliance Jio.
+            </span>
           </p>
           <nav className={styles.contact} aria-label="Contact and resume">
             <a href={links.call}>Book a call</a>
@@ -73,7 +78,7 @@ export default function Entry() {
                 <Image
                   src={portrait}
                   alt="Nikhil Duttaroy"
-                  sizes="(max-width: 600px) 385px, (max-width: 860px) 546px, (max-width: 1500px) 640px, 820px"
+                  sizes="(max-width: 600px) 400px, (max-width: 860px) 546px, (max-width: 1500px) 640px, 820px"
                   priority
                   className={styles.portrait}
                 />
@@ -83,7 +88,7 @@ export default function Entry() {
 
           <Morph view="receipts">
             <Link
-              href="/receipts#sales"
+              href="/receipts"
               className={`${styles.door} ${styles.receipts}`}
               style={order(1)}
             >

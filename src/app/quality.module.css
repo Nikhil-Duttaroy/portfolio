@@ -82,3 +82,11 @@
     min-height: 180px;
   }
 }
+
+/* As tall as the picture needs to show its ground and its sun. */
+@media (max-width: 600px) {
+  .strips {
+    min-height: 60vw;
+    margin: 16px 0 24px;
+  }
+}
