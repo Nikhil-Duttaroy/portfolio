@@ -1,36 +1,43 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Nikhil Duttaroy's portfolio
 
-## Getting Started
+The code behind [nikhilduttaroy.netlify.app](https://nikhilduttaroy.netlify.app). It's a small Next.js site about my frontend work at Juspay and Reliance Jio, with a video player you can try to break.
 
-First, run the development server:
+| Page | What it's for |
+| --- | --- |
+| `/` | Who I am, and a door to each of the pages below |
+| `/work` | What I built, how I lead, a design I turned down, and a terminal that answers questions |
+| `/player` | A small adaptive player you can try to break, and the 15-second load I cut to 1 |
+| `/receipts` | One receipt for each result, with my part in it |
+| `/original` | The first version of this site, kept as it was |
+
+## Files to read first
+
+- [`src/app/player/adaptive.ts`](src/app/player/adaptive.ts) and [`pickLevel.ts`](src/app/player/pickLevel.ts): the adaptive player, by the same rules as hls.js. Picking the quality is a function of its own, with its own tests.
+- [`src/demos/source.ts`](src/demos/source.ts): reads a demo's own source while the site builds. The code a page shows is always the code it runs.
+- [`src/app/work/WorkRow.tsx`](src/app/work/WorkRow.tsx): a row that opens smoothly but leaves the open state to the browser, so it works without JavaScript and with find-in-page.
+- [`src/app/palettes.css`](src/app/palettes.css): five colour themes, about twenty values each. Every other shade is mixed from those.
+
+## Running it
+
+You need Node 24 and pnpm 9.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+pnpm install
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+`pnpm lint`, `pnpm test` and `pnpm build` are the checks that every pull request has to pass. The build checks the types too.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Where things are
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `src/content`: the facts that several pages share, each written once
+- `src/app`: a folder per page, with its own styles and demos
+- `src/components`: what the pages have in common, such as the menu, the terminal and the page transitions
+- `src/demos`: small pieces of real code that the pages both show and run
+- `src/Utils` and the `*.component.tsx` files: the original site
 
-## Learn More
+Animations are CSS, the Web Animations API and `requestAnimationFrame`. Only the original site uses a library for them, Motion. They stop for anyone who has asked their device for less motion.
 
-To learn more about Next.js, take a look at the following resources:
+## Licence
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+See [LICENSE](LICENSE).
