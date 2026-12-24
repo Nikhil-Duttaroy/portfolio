@@ -54,7 +54,7 @@ export function Terminal() {
         );
         break;
 
-      case normalizedCmd in AVAILABLE_COMMANDS:
+      case Object.hasOwn(AVAILABLE_COMMANDS, normalizedCmd):
         output =
           AVAILABLE_COMMANDS[normalizedCmd as keyof typeof AVAILABLE_COMMANDS];
         break;
