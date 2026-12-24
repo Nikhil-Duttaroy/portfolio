@@ -3,6 +3,8 @@
 
 export const team = "9–10";
 export const place = "Mumbai, India";
+export const expenseUsers =
+  "About 2,000 people at Juspay and its sister organisations";
 
 // The joiners stop "9–10" from breaking across two lines.
 export const teamSize = team.replace("–", "\u2060–\u2060");
@@ -83,8 +85,7 @@ export const projects: Project[] = [
     result: "Live in 1.5 months",
     short:
       "I lead the frontend team. We went from nothing to live in 1.5 months, on web and mobile.",
-    story:
-      "Claims, travel requests and virtual cards, on web and mobile. I lead the frontend team, designed the SDKs it's built from, and built the workflows that help our developers use AI effectively. New features went from 2 weeks to 3 days. I also cut the app from 130 MB to 40 MB.",
+    story: `Claims, travel requests and virtual cards, on web and mobile. ${expenseUsers} use it. Small claims are now easy enough that people get back money they used to give up on, and managers have a faster way to tell suspicious claims from genuine ones. I wrote the first screens by hand: login, the listing and the camera. I also split the app into SDKs, so another app can take only the parts it needs. Separately, I cut its size from 130\u00a0MB to 40\u00a0MB.`,
     stack: "React Native, Expo, React, TypeScript, ReScript, Haskell",
     receipt: "/receipts#launch",
     more: { href: "/work#sdk", text: "See how the SDKs fit together" },
@@ -98,11 +99,11 @@ export const projects: Project[] = [
     short:
       "A 4K player people can buy from. Sales reported conversions up 400%, and the bundle shrank 90%.",
     story:
-      "Video you can shop from. I built a 4K player on hls.js that adapts to the viewer's bandwidth, and widgets of about 100 KB each. Our sales team reported purchase conversions up 400%. The bundle is 90% smaller than the older version, partly from moving it from Next.js to Solid JS.",
-    stack: "Solid JS, Next.js, hls.js, Node.js, MongoDB",
+      "Video you can shop from. I built a 4K player on hls.js that adapts to the viewer's bandwidth, and widgets of about 100 KB each. Our sales team reported purchase conversions up 400%, from a low base. The bundle is 90% smaller than the older version, partly from moving it from Next.js to Solid.js.",
+    stack: "Solid.js, Next.js, hls.js, Node.js, MongoDB",
     receipt: "/receipts#sales",
     url: "https://stream.jio/",
-    more: { href: "/player#adapt", text: "Try a small version of the player" },
+    more: { href: "/player", text: "Try to break a small version of the player" },
   },
   {
     id: "watch",
@@ -114,7 +115,7 @@ export const projects: Project[] = [
       "Live game streaming for 500K+ people a month. I cut the main load time from 15 seconds to 1.",
     story:
       "Live game streaming for 500K+ people a month, with the tools that 1,000+ creators and admins used to run it. The main content took 15 seconds to show, and I got it down to 1 by changing both the page and the API behind it.",
-    stack: "React, Next.js, Solid JS, React Native",
+    stack: "React, Next.js, Solid.js, React Native",
     receipt: "/receipts#load",
     more: { href: "/work#loading", text: "See how I fixed it" },
   },
@@ -181,6 +182,8 @@ export const claims: Claim[] = [
     lines: [
       ["Before", "10 working days"],
       ["After", "3 working days"],
+      ["Gone live", "Several features"],
+      ["Bugs", "The same or fewer"],
       ["My part", "The AI workflows"],
     ],
     total: ["Saved", "7 days"],
@@ -194,12 +197,13 @@ export const claims: Claim[] = [
     date: "Sept 2025 to now",
     lines: [
       ["Started from", "Nothing"],
-      ["Frontend team", "9–10 people"],
-      ["Runs on", "Web and mobile"],
-      ["My part", "Lead, SDK design"],
+      ["Counted", "From start to live"],
+      ["Frontend team", `${team} people`],
+      ["Used by", "About 2,000 people"],
+      ["My part", "SDKs, first screens"],
     ],
     total: ["Time to live", "1.5 months"],
-    how: "It covers claims, travel requests and virtual cards. Each one is an SDK that other apps can use too.",
+    how: "It covers claims, travel requests and virtual cards, on web and mobile, for Juspay and its sister organisations. Each one is an SDK that other apps can use too. I wrote the first screens by hand: login, the listing and the camera.",
     more: { href: "/work#sdk", text: "See how the SDKs fit together" },
   },
   {
@@ -209,12 +213,14 @@ export const claims: Claim[] = [
     shop: "Juspay",
     date: "Sept 2025 to now",
     lines: [
-      ["Before", "130 MB"],
-      ["After", "40 MB"],
-      ["My part", "Made it smaller"],
+      ["Simulator builds", "Taken out"],
+      ["32-bit builds", "Taken out"],
+      ["Extra packages", "Replaced"],
+      ["Unused code", "Taken out"],
+      ["My part", "Found it, cut it"],
     ],
-    total: ["Lighter by", "90 MB"],
-    how: "Less than a third of the size, so it downloads faster and takes up less room on people's phones.",
+    total: ["130 MB to", "40 MB"],
+    how: "Several packages did what a couple of lines of native code can do, so those lines replaced them. The app is less than a third of the size now.",
   },
   {
     id: "sales",
@@ -230,7 +236,7 @@ export const claims: Claim[] = [
     ],
     total: ["Conversions", "+400%"],
     how: "The player runs on hls.js, streams up to 4K, adapts to the viewer's connection, and lets people buy without leaving the video.",
-    more: { href: "/player#adapt", text: "Try a small version of it" },
+    more: { href: "/player", text: "Try to break a small version of it" },
   },
   {
     id: "bundle",
@@ -241,11 +247,12 @@ export const claims: Claim[] = [
     lines: [
       ["Compared with", "Our older version"],
       ["Before", "Next.js"],
-      ["After", "Solid JS"],
+      ["After", "Solid.js"],
       ["Each widget", "About 100 KB"],
+      ["My part", "The move to Solid"],
     ],
     total: ["Bundle size", "90% less"],
-    how: "Moving from Next.js to Solid JS was part of it, not all of it.",
+    how: "Moving from Next.js to Solid.js was part of it, not all of it.",
   },
   {
     id: "load",
@@ -282,18 +289,18 @@ export const claims: Claim[] = [
   },
   {
     id: "site",
-    claim: "I directed Claude to build this site",
+    claim: "I directed AI to build this site",
     where: "This site",
     shop: "This site",
     date: "December 2026",
     lines: [
-      ["Built by", "Claude"],
+      ["Built by", "AI"],
       ["First front page", "Sent back"],
       ["Stiff animations", "Sent back"],
       ["Player flicker", "Sent back"],
     ],
     total: ["Final say", "Mine"],
-    how: "The first front page had four equal doors, and three of them named the tool that made them. It looked plain, and it talked about tools instead of work.",
+    how: "All of it, demos included. The idea, the facts and the final say are mine. I sent the first front page back because it looked plain and talked about tools instead of work.",
     more: {
       href: "https://github.com/Nikhil-Duttaroy/portfolio",
       text: "Read the code",

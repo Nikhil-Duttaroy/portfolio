@@ -70,7 +70,7 @@ export const professionalProjectDetails = [
     id: 1,
     name: "Expense Management",
     description:
-      "Took Juspay's expense app from zero to live in 1.5 months, leading the frontend team. Covers claims, travel and virtual cards on web and mobile.",
+      "Took Juspay's expense app from zero to live in 1.5 months, as the most senior developer on the frontend team. Covers claims, travel and virtual cards on web and mobile.",
     imgLink: ExpenseManagement,
     siteLink: "",
     githubLink: "",
