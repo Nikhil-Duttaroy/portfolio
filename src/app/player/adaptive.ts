@@ -1,5 +1,5 @@
-import { hlsConfig } from "@/demos/hlsConfig";
-import { pickLevel } from "./pickLevel";
+import { hlsConfig } from "../../demos/hlsConfig.ts";
+import { pickLevel } from "./pickLevel.ts";
 
 /** The qualities on offer. `width` is how many pixels wide each is drawn. */
 export const LEVELS = [
