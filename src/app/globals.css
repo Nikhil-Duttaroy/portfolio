@@ -11,6 +11,9 @@
   --primary-accent: #916CE7;
   --primary-border: #ffffff1b;
 
+  /* Some phones darken websites by themselves, which leaves white text on pale
+     colours. Every page has its own colours, so this asks them not to. */
+  color-scheme: only light;
 }
 
 /* Styles for the first version of the site, at /original. */

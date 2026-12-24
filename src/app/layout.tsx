@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { Visited } from "@/components/motion/Visited";
 import { PalettePicker } from "@/components/PalettePicker";
@@ -14,6 +14,9 @@ export const metadata: Metadata = {
   title: { default: NAME, template: `%s | ${NAME}` },
   twitter: { card: "summary_large_image" },
 };
+
+// The same as in globals.css, for browsers that decide before the styles load.
+export const viewport: Viewport = { colorScheme: "only light" };
 
 export default function RootLayout({
   children,
