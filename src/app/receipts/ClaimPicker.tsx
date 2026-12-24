@@ -14,34 +14,60 @@ import { Drafts } from "./Drafts";
 import { Receipt } from "./Receipt";
 import styles from "./receipts.module.css";
 
+// The one to start with: it says who reported it and how low it started.
+const FIRST = "sales";
+
+const idInHash = () =>
+  claims.find(({ id }) => `#${id}` === window.location.hash)?.id;
+
 export function ClaimPicker({ children }: { children: ReactNode }) {
-  const [openId, setOpenId] = useState(claims[0].id);
+  const [openId, setOpenId] = useState(FIRST);
   const [tornId, setTornId] = useState<string | null>(null);
 
   // Links such as /receipts#load open that claim, before the page is painted.
   // The hash is not the id of anything, or the browser would scroll there
-  // while the wrong receipt is still open.
-  const [linkedId, setLinkedId] = useState<string | null>(null);
+  // while the wrong receipt is still open. After a reload or the back button,
+  // the browser returns to where the visitor was, so only a new link moves the
+  // page.
+  const [linked, setLinked] = useState<{ id: string } | null>(null);
   useLayoutEffect(() => {
-    const open = () => {
-      const claim = claims.find(({ id }) => `#${id}` === window.location.hash);
-      if (!claim) return;
-      setOpenId(claim.id);
-      setLinkedId(claim.id);
-    };
-    open();
-    window.addEventListener("hashchange", open);
-    return () => window.removeEventListener("hashchange", open);
+    const id = idInHash();
+    if (!id) return;
+    setOpenId(id);
+    if (!window.history.state?.opened) setLinked({ id });
   }, []);
 
-  // On phones the claim can be far down. On wider screens its receipt is
-  // already at the top, in the second column.
+  // The same for a link on this page. If it names the open claim, it's that
+  // link pressed again and not the back button: every claim opened here puts
+  // itself in the address.
+  useEffect(() => {
+    const follow = () => {
+      const id = idInHash();
+      if (!id) {
+        // Back to this page without a claim in the address, not off to another.
+        if (window.location.pathname === "/receipts") setOpenId(FIRST);
+        return;
+      }
+      setOpenId(id);
+      if (id === openId || !window.history.state?.opened) setLinked({ id });
+    };
+    window.addEventListener("popstate", follow);
+    return () => window.removeEventListener("popstate", follow);
+  }, [openId]);
+
+  // On phones the claim can be far down. On wider screens its receipt is at
+  // the top, in the second column.
   useLayoutEffect(() => {
-    if (!linkedId || matchMedia("(min-width: 960px)").matches) return;
-    document
-      .querySelector(`[aria-controls="receipt-${linkedId}"]`)!
-      .scrollIntoView({ behavior: "instant" });
-  }, [linkedId]);
+    if (!linked) return;
+    if (matchMedia("(min-width: 960px)").matches) {
+      window.scrollTo({ top: 0, behavior: "instant" });
+    } else {
+      document
+        .querySelector(`[aria-controls="receipt-${linked.id}"]`)!
+        .scrollIntoView({ behavior: "instant" });
+    }
+    window.history.replaceState({ opened: true }, "");
+  }, [linked]);
 
   useEffect(() => {
     if (!tornId) return;
@@ -63,6 +89,16 @@ export function ClaimPicker({ children }: { children: ReactNode }) {
       top: button.getBoundingClientRect().top - before,
       behavior: "instant",
     });
+    // Beside the claims, one that is taller than the list can't stay in view.
+    const receipt = document.getElementById(`receipt-${id}`)!;
+    if (
+      matchMedia("(min-width: 960px)").matches &&
+      receipt.getBoundingClientRect().top < 0
+    ) {
+      receipt.scrollIntoView({ behavior: calm ? "instant" : "smooth" });
+    }
+    // So that a reload or a copied link opens this one.
+    window.history.replaceState({ opened: true }, "", `#${id}`);
   };
 
   return (
@@ -72,16 +108,17 @@ export function ClaimPicker({ children }: { children: ReactNode }) {
         const open = claim.id === openId;
         return (
           <Fragment key={claim.id}>
-            <button
-              type="button"
-              className={styles.claim}
-              aria-expanded={open}
-              aria-controls={`receipt-${claim.id}`}
-              onClick={(event) => pick(event, claim.id)}
-            >
-              <span>{claim.claim}</span>
-              <span>{claim.where}</span>
-            </button>
+            <h2>
+              <button
+                type="button"
+                className={styles.claim}
+                aria-expanded={open}
+                aria-controls={`receipt-${claim.id}`}
+                onClick={(event) => pick(event, claim.id)}
+              >
+                <span>{claim.claim}</span> <span>{claim.where}</span>
+              </button>
+            </h2>
             {/* Closed receipts stay in the page so search engines can read them.
                 The key prints a receipt afresh each time it opens. */}
             <div

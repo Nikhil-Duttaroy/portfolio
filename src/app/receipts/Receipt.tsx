@@ -8,7 +8,6 @@ import styles from "./receipts.module.css";
 
 interface ReceiptProps extends Pick<Claim, "shop" | "date" | "lines" | "total" | "more"> {
   how?: string;
-  wide?: boolean;
   /** Printed under the explanation. */
   children?: ReactNode;
 }
@@ -20,18 +19,17 @@ export function Receipt({
   total,
   how,
   more,
-  wide,
   children,
 }: ReceiptProps) {
-  const Heading = wide ? "h3" : "h2";
-  const [ref, seen] = useSeen<HTMLDivElement>(0.25);
+  // A sliver is enough: on a short screen, little more fits under its claim.
+  const [ref, seen] = useSeen<HTMLDivElement>(0.05);
 
   return (
     <div>
       <div className={styles.slot} />
       <div ref={ref} className={styles.mouth} data-seen={seen}>
-        <article className={`${styles.paper} ${wide ? styles.wide : ""}`}>
-          <Heading>{shop}</Heading>
+        <article className={styles.paper}>
+          <p className={styles.shop}>{shop}</p>
           <p className={styles.date}>{date}</p>
           <dl>
             {lines.map(([label, value]) => (

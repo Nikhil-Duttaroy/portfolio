@@ -27,8 +27,7 @@
   margin-bottom: 22px;
 }
 
-.view h1,
-.section h2 {
+.view h1 {
   font-family: var(--heading-font);
   font-weight: 850;
   text-wrap: balance;
@@ -45,10 +44,11 @@
   margin-top: 26px;
   font-size: 21px;
   line-height: 1.45;
+  text-wrap: pretty;
 }
 
 .claim {
-  scroll-margin-top: 16px;
+  width: 100%;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -117,8 +117,7 @@
   clip-path: inset(0 0 1px);
 }
 
-.paper h2,
-.paper h3 {
+.shop {
   font-size: 24px;
   font-weight: 700;
   line-height: 1.2;
@@ -177,7 +176,7 @@
 .total mark {
   padding: 0 6px;
   margin-right: -6px;
-  background: linear-gradient(var(--rc-mark), var(--rc-mark)) no-repeat 0 80% / 100% 70%;
+  background: linear-gradient(var(--rc-mark), var(--rc-mark)) no-repeat 0 93% / 100% 88%;
   color: inherit;
 }
 
@@ -234,246 +233,9 @@
   text-underline-offset: 4px;
 }
 
-.section {
-  padding-top: clamp(80px, 10vw, 136px);
-}
-
-.section h2 {
-  max-width: 11em;
-  font-size: clamp(50px, 6.2vw, 84px);
-  line-height: 0.9;
-}
-
-.proof {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 32px 72px;
-  align-items: center;
-}
-
-.proof > div:first-child > p {
-  max-width: 46ch;
-  margin-top: 20px;
-  text-wrap: pretty;
-}
-
-.proof > div:first-child a {
-  display: inline-block;
-  padding-block: 8px;
-  font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
-.proof figure {
-  --code-font: var(--font-sometype);
-  --code-bg: var(--rc-deep);
-  --code-ink: #ffffff;
-  margin-top: 28px;
-}
-
-.choices {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-.choices button {
-  min-height: 48px;
-  padding: 10px 20px;
-  border-radius: 10px;
-  background: var(--rc-mid);
-  font-weight: 700;
-}
-
-.choices button:hover {
-  background: var(--rc-deep);
-}
-
-.choices button[aria-pressed="true"] {
-  background: var(--rc-pop);
-  color: #1c1c1a;
-}
-
-/* A slab that never moves, with the screen above it changing. */
-.stack {
-  margin-top: 20px;
-}
-
-.device {
-  display: grid;
-  align-content: start;
-  gap: 14px;
-  width: 100%;
-  height: 268px;
-  margin-inline: auto;
-  padding: 24px 26px;
-  border-radius: 14px 14px 0 0;
-  background: #fdfdfb;
-  color: #1c1c1a;
-}
-
-.device[data-screen="Mobile"] {
-  width: min(290px, 100%);
-  border-radius: 30px 30px 0 0;
-}
-
-.device[data-screen="Watch"] {
-  width: 206px;
-  padding: 22px 24px;
-  border-radius: 52px 52px 0 0;
-  background: #1c1c1a;
-  color: #fdfdfb;
-}
-
-.device p,
-.build p {
-  font-size: 22px;
-  font-weight: 750;
-  line-height: 1.25;
-}
-
-.device[data-screen="Watch"] p {
-  text-align: center;
-}
-
-.amount {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 4px 12px;
-}
-
-.amount b {
-  font-weight: 750;
-  font-variant-numeric: tabular-nums;
-}
-
-.amount input {
-  grid-column: 1 / -1;
-  width: 100%;
-  height: 30px;
-  accent-color: var(--rc-ground);
-  cursor: pointer;
-}
-
-.tick {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 30px;
-  cursor: pointer;
-}
-
-.tick input {
-  width: 22px;
-  height: 22px;
-  accent-color: var(--rc-ground);
-}
-
-.device :focus-visible {
-  outline-color: currentColor;
-}
-
-.device[data-screen="Watch"] input {
-  accent-color: var(--rc-pop);
-}
-
-.yes,
-.no {
-  justify-self: start;
-  padding: 8px 14px;
-  border-radius: 8px;
-  color: #ffffff;
-}
-
-.yes {
-  background: #0d6b45;
-}
-
-.no {
-  background: #b3300a;
-}
-
-.build span {
-  padding: 11px 14px;
-  border-radius: 8px;
-  background: #ffffff;
-  font-size: 17px;
-}
-
-.core {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 2px 20px;
-  padding: 22px;
-  border-radius: 14px;
-  background: var(--rc-pop);
-  color: #1c1c1a;
-}
-
-/* As wide as the slab, so the two meet along a straight edge. */
-.device[data-screen="Web"] + .core {
-  border-radius: 0 0 14px 14px;
-}
-
-.browser {
-  margin-top: 20px;
-  overflow: hidden;
-  border-radius: 14px;
-  background: var(--rc-deep);
-  font-family: var(--font-sometype), monospace;
-  font-size: 16px;
-}
-
-.address,
-.cookie {
-  padding: 14px 20px;
-}
-
-.build {
-  overflow: hidden;
-  display: grid;
-  gap: 10px;
-  padding: 24px 20px;
-  background: var(--build);
-  color: #1c1c1a;
-  font-family: var(--font-sofia), sans-serif;
-}
-
-.browser[data-branch="main"] {
-  --build: var(--tint-1);
-}
-
-.browser[data-branch="travel-form"] {
-  --build: var(--tint-3);
-}
-
-.browser[data-branch="card-limits"] {
-  --build: var(--rc-soft);
-}
-
-.sample {
-  margin-top: 10px;
-  font-size: 16px;
-}
-
-.bill {
-  margin-top: 36px;
-}
-
-.wide {
-  padding-inline: clamp(24px, 6vw, 72px);
-  font-size: clamp(16px, 1.5vw, 19px);
-}
-
 @media (min-width: 960px) {
   .intro h1 {
     font-size: min(6.9vw, 98px);
-  }
-
-  .proof h2 {
-    font-size: min(4.6vw, 66px);
   }
 
   .receipt .paper {
@@ -488,16 +250,8 @@
   }
 
   .intro,
-  .claim {
+  .picker > h2 {
     grid-column: 1;
-  }
-
-  .proof {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .flipped > div:first-child {
-    order: 1;
   }
 
   .receipt {
@@ -505,6 +259,15 @@
     grid-column: 2;
     grid-row: 1 / -1;
     margin-top: 0;
+  }
+
+  /* Stays beside the claims, as far under the menu as a link would land. */
+  @media (min-height: 620px) {
+    .receipt {
+      position: sticky;
+      top: 104px;
+      align-self: start;
+    }
   }
 
   .torn {
@@ -536,14 +299,6 @@
     transform: translateY(-100%);
   }
 
-  .mouth[data-seen="no"] .wide {
-    transform: translateY(-55%);
-  }
-
-  .mouth[data-seen="yes"] .wide {
-    animation: print-rest 1.4s var(--glide);
-  }
-
   /* The last receipt is torn off and drops while the next one prints. */
   .torn .mouth {
     overflow: visible;
@@ -557,42 +312,11 @@
     transition: background-color 0.3s;
   }
 
-  .device {
-    transition:
-      width 0.8s var(--spring),
-      border-radius 0.8s var(--glide),
-      background-color 0.4s;
-  }
-
-  .build {
-    transition: background-color 0.5s;
-  }
-
-  .yes,
-  .no {
-    animation: stamp 0.5s var(--spring);
-  }
-
-  .build > * {
-    animation: load 0.7s calc(var(--i) * 0.06s) var(--glide) backwards;
-  }
-
-  .choices button {
-    transition:
-      background-color 0.3s,
-      scale 0.45s var(--spring);
-  }
 }
 
 @keyframes print {
   from {
     transform: translateY(-100%);
-  }
-}
-
-@keyframes print-rest {
-  from {
-    transform: translateY(-55%);
   }
 }
 
@@ -608,29 +332,18 @@
   }
 }
 
-@keyframes stamp {
-  from {
-    transform: scale(0.8);
+/* Without JavaScript a claim can't open, so each receipt is printed under its
+   own claim. */
+@media (scripting: none) {
+  .picker {
+    grid-template: none / minmax(0, 760px);
   }
-}
 
-@keyframes load {
-  from {
-    transform: translateX(36px);
+  .receipt {
+    grid-area: auto;
   }
-}
 
-@media (max-width: 600px) {
-  .wide dl > div:not(.total) {
+  .receipt[hidden] {
     display: block;
-  }
-
-  .wide dl > div:not(.total) dt {
-    font-weight: 700;
-  }
-
-  .wide dl > div:not(.total) dd {
-    text-align: left;
-    font-weight: 400;
   }
 }
