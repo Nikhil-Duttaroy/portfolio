@@ -90,13 +90,15 @@ export function ClaimPicker({ children }: { children: ReactNode }) {
       top: button.getBoundingClientRect().top - before,
       behavior: "instant",
     });
-    // Beside the claims, one that is taller than the list can't stay in view.
+    // Beside the claims, one that is taller than the list can't stay in view. Under
+    // its claim, one that ends below the screen needs the room above it.
     const receipt = document.getElementById(`receipt-${id}`)!;
-    if (
-      matchMedia("(min-width: 960px)").matches &&
-      receipt.getBoundingClientRect().top < 0
-    ) {
-      receipt.scrollIntoView({ behavior: calm ? "instant" : "smooth" });
+    const { top, bottom } = receipt.getBoundingClientRect();
+    const behavior = calm ? "instant" : "smooth";
+    if (matchMedia("(min-width: 960px)").matches) {
+      if (top < 0) receipt.scrollIntoView({ behavior });
+    } else if (bottom > window.innerHeight) {
+      button.scrollIntoView({ behavior });
     }
     // So that a reload or a copied link opens this one.
     window.history.replaceState({ opened: true }, "", `#${id}`);

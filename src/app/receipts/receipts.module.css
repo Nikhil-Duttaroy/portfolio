@@ -233,6 +233,56 @@
   text-underline-offset: 4px;
 }
 
+/* The figure at the end of a receipt fits on the screen with its claim. */
+@media (max-width: 600px) {
+  .view {
+    font-size: 18px;
+  }
+
+  .picker {
+    padding-top: 16px;
+  }
+
+  .intro {
+    margin-bottom: 14px;
+  }
+
+  .intro p {
+    margin-top: 18px;
+    font-size: 19px;
+  }
+
+  .claim span:first-child {
+    font-size: 20px;
+  }
+
+  .claim span:last-child {
+    font-size: 16px;
+  }
+
+  .receipt {
+    margin: 8px auto 18px;
+  }
+
+  .paper {
+    padding: 30px 22px 40px;
+  }
+
+  .paper dl {
+    gap: 8px;
+    margin-top: 18px;
+    padding-top: 14px;
+  }
+
+  .paper dl .total {
+    padding-top: 14px;
+  }
+
+  .how {
+    margin-top: 18px;
+  }
+}
+
 @media (min-width: 960px) {
   .intro h1 {
     font-size: min(6.9vw, 98px);
