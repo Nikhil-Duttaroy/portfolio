@@ -23,6 +23,7 @@ import { demoFiles } from "@/demos/source";
 import jioStream from "../../../public/assets/JioStream.png";
 import jioWatch from "../../../public/assets/JioWatch.png";
 import mediaMorph from "../../../public/assets/MediaMorphInUse.png";
+import octane from "../../../public/assets/OctaneInUse.png";
 import textCollabo from "../../../public/assets/TextCollaboInUse.png";
 import { fira, onest } from "../fonts";
 import { AskTerminal } from "./AskTerminal";
@@ -34,6 +35,7 @@ import shell from "@/components/view/view.module.css";
 import styles from "./work.module.css";
 
 const SHOTS: Record<string, StaticImageData> = {
+  Octane: octane,
   MediaMorph: mediaMorph,
   TextCollabo: textCollabo,
 };
@@ -187,19 +189,25 @@ export default function WorkView() {
         <ul className={styles.side}>
           {sideProjects.map((project) => (
             <li key={project.name}>
-              <a href={project.url} className={styles.window} tabIndex={-1}>
+              <a
+                href={project.url ?? project.code}
+                className={styles.window}
+                tabIndex={-1}
+              >
                 <Image
                   src={SHOTS[project.name]}
                   alt={`${project.name} in use`}
                   sizes="(max-width: 760px) 90vw, 360px"
                 />
               </a>
-              <h3>{project.name}</h3>
-              <p>{project.text}</p>
-              <p className={styles.sideLinks}>
-                <a href={project.url}>Try {project.name}</a>
-                <a href={project.code}>See its code</a>
-              </p>
+              <div>
+                <h3>{project.name}</h3>
+                <p>{project.text}</p>
+                <p className={styles.sideLinks}>
+                  {project.url && <a href={project.url}>Try {project.name}</a>}
+                  <a href={project.code}>See its code</a>
+                </p>
+              </div>
             </li>
           ))}
         </ul>

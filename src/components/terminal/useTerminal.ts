@@ -23,11 +23,11 @@ const byId = (id: ProjectId) => {
 
 const sideByName = (name: string) => {
   const { text, url, code } = sideProjects.find((p) => p.name === name)!;
-  return `${name}: ${text}\nTry it: ${url}\nCode: ${code}`;
+  return `${name}: ${text}${url ? `\nTry it: ${url}` : ""}\nCode: ${code}`;
 };
 
 const ANSWERS: Record<Topic, string> = {
-  help: "Ask about: work, projects, skills, experience, education, team, leading, qa, ai, sdk, backend, speed, size, users, mobile, sales, proof, numbers, code, resume, hire, contact\nOr by name: expense, jiostream, jiogames, mediamorph, textcollabo\nGo to: receipts, player, original, home\nRead code: ls, then cat and a file name\nTab completes, up brings back the last one, clear clears",
+  help: "Ask about: work, projects, skills, experience, education, team, leading, qa, ai, sdk, backend, speed, size, users, mobile, sales, proof, numbers, code, resume, hire, contact\nOr by name: expense, jiostream, jiogames, octane, mediamorph, textcollabo\nGo to: receipts, player, original, home\nRead code: ls, then cat and a file name\nTab completes, up brings back the last one, clear clears",
   hello: "Hi! Ask me what I've built, what I work with, or how to reach me.",
   about: `I'm Nikhil, a frontend engineer in ${place}. I'm the most senior developer on a frontend team of ${team} at Juspay, and I pick up backend tasks too. Before that I spent three years on video at Reliance Jio.`,
   work: projects.map((p) => `${p.name} (${p.company}): ${p.result}`).join("\n"),
@@ -37,6 +37,7 @@ const ANSWERS: Record<Topic, string> = {
     "Juspay is a payments company. I work on its expense app: claims, travel requests and virtual cards, on web and mobile. Type expense for my part in it.",
   jiostream: byId("stream"),
   jiogames: byId("watch"),
+  octane: sideByName("Octane"),
   mediamorph: sideByName("MediaMorph"),
   textcollabo: sideByName("TextCollabo"),
   backend: backend.text,
@@ -55,7 +56,7 @@ const ANSWERS: Record<Topic, string> = {
   size: "The app I work on at Juspay was 130 MB. I got it down to 40 MB. The builds for simulators and 32-bit phones went, and a couple of lines of native code replaced whole packages. We import only what we need now, and minify it.",
   site: "I directed AI to build this site, demos included. The idea, the facts and the final say are mine.\nRead the code: https://github.com/Nikhil-Duttaroy/portfolio",
   mine: "On this site, AI wrote the code and I directed it. For the expense app, I wrote the first screens by hand: login, the listing and the camera. For the rest of my work, every receipt has a line called My part: type receipts.",
-  code: "This site: https://github.com/Nikhil-Duttaroy/portfolio\nMediaMorph: https://github.com/Nikhil-Duttaroy/Converter\nTextCollabo: https://github.com/Nikhil-Duttaroy/Online-Text-Collab\nOr read the demo files right here: type ls",
+  code: "This site: https://github.com/Nikhil-Duttaroy/portfolio\nOctane: https://github.com/Nikhil-Duttaroy/Octane\nMediaMorph: https://github.com/Nikhil-Duttaroy/Converter\nTextCollabo: https://github.com/Nikhil-Duttaroy/Online-Text-Collab\nOr read the demo files right here: type ls",
   title: `Software Development Engineer at Juspay, where I'm the most senior developer on a frontend team of ${team}. It was the same title at Reliance Jio.`,
   experience: `${background.years}. Reliance Jio from 2022 to 2025, and Juspay since September 2025.`,
   education: `${background.degree}, ${background.school}, ${background.studied}.`,

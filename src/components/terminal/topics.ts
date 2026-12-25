@@ -11,6 +11,7 @@ export const TOPICS = [
   "juspay",
   "jiostream",
   "jiogames",
+  "octane",
   "mediamorph",
   "textcollabo",
   "backend",
@@ -66,6 +67,7 @@ export type About =
 // general ones. These are looked at before the tools are, because some name a
 // tool without asking about it, such as "did you write this or did Claude?".
 const FIRST: [RegExp, Topic][] = [
+  [/\b(octane|vehicles?)\b/, "octane"],
   [/\b(leav(e|ing)|left|see yourself)\b|\b(do|doing|what'?s|what is) next\b|\bnext (job|role|move|step)\b/, "start"],
   [/^(what('?s| is| does)|tell me about|about|who is) juspay\b/, "juspay"],
   [/\b(reject(ed)?|turn(ed)? down|sa(y|id) no|sen[dt] back|push(ed)? back|disagreed?|liquid glass)\b/, "rejected"],

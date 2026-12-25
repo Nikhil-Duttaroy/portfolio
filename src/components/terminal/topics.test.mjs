@@ -17,6 +17,12 @@ test("a topic by name", () => {
   gets("mistakes", "mistakes");
 });
 
+test("naming Octane gets Octane, whatever else is in the question", () => {
+  gets("octane", "octane", "what is octane?", "tell me about the vehicle tracker");
+  gets("octane", "who uses octane?", "does octane track expenses?", "what's next for octane?");
+  gets("octane", "did you use next.js for octane?", "did claude build octane?");
+});
+
 test("a tool gets a yes only when the question is about it", () => {
   assert.deepEqual(about("react native?"), { tools: ["React Native"] });
   assert.deepEqual(about("do you know next?"), { tools: ["Next.js"] });

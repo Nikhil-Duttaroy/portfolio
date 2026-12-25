@@ -126,7 +126,21 @@ export const backend = {
   text: "At Juspay I also pick up backend tasks. At Jio I built a bulk upload API that took in 50K+ products in one go, and split the JioGames Watch API so the page could load in pieces.",
 };
 
-export const sideProjects = [
+export interface SideProject {
+  name: string;
+  text: string;
+  /** Where anyone can try it. Octane has no such place: it's only for me. */
+  url?: string;
+  code: string;
+}
+
+/** The first one is the widest on /work. */
+export const sideProjects: SideProject[] = [
+  {
+    name: "Octane",
+    text: "Tracks fuel, services and running costs, and works out the mileage from one full tank to the next. Built for my own vehicles, with Next.js and Supabase.",
+    code: "https://github.com/Nikhil-Duttaroy/Octane",
+  },
   {
     name: "MediaMorph",
     text: "Converts video, audio and images in your browser, with no server involved. Built with Next.js and FFmpeg.",

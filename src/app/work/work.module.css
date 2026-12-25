@@ -334,10 +334,14 @@
 .side li {
   padding: 26px 28px 18px;
   border-radius: 18px;
-  background: var(--tint-4);
+  background: var(--tint-3);
 }
 
 .side li:nth-child(2) {
+  background: var(--tint-4);
+}
+
+.side li:nth-child(3) {
   background: var(--tint-5);
 }
 
@@ -366,6 +370,24 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0 24px;
+}
+
+/* The first has a row to itself. Its picture goes beside its words where there's
+   room for the other two to share a row, and above them where there isn't. */
+.side li:first-child {
+  display: flex;
+  flex-wrap: wrap;
+  grid-column: 1 / -1;
+  gap: 14px 28px;
+  align-items: center;
+}
+
+.side li:first-child > * {
+  flex: 1 1 245px;
+}
+
+.side li:first-child .window {
+  margin-bottom: 8px;
 }
 
 .skills {
@@ -679,6 +701,10 @@
 
   .side li {
     padding: 20px 20px 14px;
+  }
+
+  .side li:first-child {
+    row-gap: 8px;
   }
 
   .window {
