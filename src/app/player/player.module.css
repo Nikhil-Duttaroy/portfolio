@@ -77,7 +77,6 @@
 .player {
   overflow: hidden;
   margin-top: 28px;
-  border-radius: 20px;
 }
 
 .frame {
@@ -219,10 +218,6 @@
 
   .waitWords {
     padding-inline: 20px;
-  }
-
-  .player {
-    border-radius: 0;
   }
 
   .lead,

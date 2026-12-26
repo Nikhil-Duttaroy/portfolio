@@ -22,7 +22,6 @@
   position: relative;
   min-height: 330px;
   padding: 26px 28px;
-  border-radius: 16px;
   background: var(--tm-panel);
   font-family: var(--font-fira), monospace;
   font-size: 16px;

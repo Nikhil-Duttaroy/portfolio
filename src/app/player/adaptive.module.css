@@ -4,7 +4,6 @@
     "picture desk" 1fr
     "result desk" auto / minmax(0, 2.1fr) minmax(0, 1fr);
   overflow: hidden;
-  border-radius: 20px;
   background: var(--pl-ink);
   color: var(--pl-paper);
 }

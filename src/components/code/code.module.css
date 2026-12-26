@@ -1,7 +1,6 @@
 /* A view can set --code-bg, --code-ink and --code-dim. */
 .code {
   overflow: hidden;
-  border-radius: 14px;
   background: var(--code-bg, var(--pl-ink));
   color: var(--code-ink, var(--pl-paper));
   font-family: var(--code-font, ui-monospace), Menlo, Consolas, monospace;
@@ -27,7 +26,6 @@
 .code pre:focus-visible {
   outline: 3px solid currentColor;
   outline-offset: -5px;
-  border-radius: 14px;
 }
 
 .code i {

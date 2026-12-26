@@ -30,7 +30,6 @@
 .loading {
   margin-top: 40px;
   padding: clamp(20px, 3vw, 40px);
-  border-radius: 22px;
   background: var(--tint-3);
 }
 
@@ -172,7 +171,6 @@
   align-items: center;
   margin-top: 40px;
   padding: clamp(20px, 3vw, 40px);
-  border-radius: 22px;
   background: var(--tint-1);
 }
 
@@ -380,7 +378,6 @@
     align-items: center;
     justify-items: end;
     padding-right: 20px;
-    border-radius: 18px;
     background: var(--tint-1);
   }
 
@@ -435,7 +432,6 @@
     flex-direction: column;
     margin-top: 14px;
     padding: 10px 16px 16px;
-    border-radius: 18px;
   }
 
   .loading figcaption {
@@ -487,7 +483,6 @@
     gap: 16px;
     margin-top: 28px;
     padding: 16px;
-    border-radius: 18px;
   }
 
   .pickers {

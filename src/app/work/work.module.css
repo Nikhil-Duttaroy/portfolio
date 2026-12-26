@@ -96,7 +96,6 @@
 }
 
 .work details {
-  border-radius: 18px;
   background: var(--tint-1);
   scroll-margin-top: 4px;
 }
@@ -115,7 +114,6 @@
   align-items: center;
   gap: 4px 14px;
   padding: 22px 28px;
-  border-radius: 18px;
   cursor: pointer;
   list-style: none;
 }
@@ -215,7 +213,6 @@
 .steps li {
   counter-increment: step;
   padding: 24px 24px 26px;
-  border-radius: 18px;
   background: var(--tint-1);
 }
 
@@ -333,7 +330,6 @@
 
 .side li {
   padding: 26px 28px 18px;
-  border-radius: 18px;
   background: var(--tint-3);
 }
 
@@ -351,7 +347,6 @@
   overflow: hidden;
   aspect-ratio: 16 / 10;
   margin: 0 0 22px;
-  border-radius: 12px;
 }
 
 .window img {
@@ -409,7 +404,7 @@
 
 .skills dd {
   padding: 5px 14px;
-  border-radius: 9px;
+  border-radius: 3px;
   background: var(--tint-1);
   font-weight: 550;
 }
