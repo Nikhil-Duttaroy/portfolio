@@ -21,7 +21,7 @@ const IntroCard = () => {
           alt="Profile Picture"
           width={100}
           height={100}
-          className="object-cover w-[35%] aspect-square rounded-full"
+          className="object-cover w-[35%] aspect-square shrink-0 self-center rounded-full"
           priority
           placeholder="blur"
         />

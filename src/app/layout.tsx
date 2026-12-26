@@ -1,65 +1,22 @@
 import type { Metadata, Viewport } from "next";
-import { Fira_Code, Geist, Geist_Mono } from "next/font/google";
-import "./globals.css";
 import { GoogleAnalytics } from "@next/third-parties/google";
+import { Visited } from "@/components/motion/Visited";
+import { PalettePicker } from "@/components/PalettePicker";
+import { restorePalette } from "@/content/palettes";
+import { NAME, SITE } from "@/content/share";
+import "./globals.css";
+import "./palettes.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-const Fira = Fira_Code({
-  variable: "--font-fira",
-  subsets: ["latin"],
-});
-
+// Each page describes itself with share(). Only what fits every page is here,
+// because /original and missing pages inherit it.
 export const metadata: Metadata = {
-  title: "Nikhil Duttaroy",
-  description: "Nikhil Duttaroy's Portfolio website as a Software Developer",
-  keywords: [
-    "Nikhil Duttaroy",
-    "Nikhil",
-    "Duttaroy",
-    "Software Developer",
-    "Front End Developer",
-    "Portfolio",
-    "Website",
-    "Personal Website",
-    "React",
-    "Next.js",
-    "Tailwind CSS",
-    "TypeScript",
-    "JavaScript",
-  ],
-  openGraph: {
-    title: "Nikhil Duttaroy",
-    description: "Nikhil Duttaroy's Portfolio website",
-    type: "website",
-    url: "https://www.nikhilduttaroy.com",
-    siteName: "Nikhil Duttaroy",
-    //get a hosted image and add it here
-    // images: [
-    //   {
-    //     url: "dummy image",
-    //     width: 800,
-    //     height: 600,
-    //     alt: "Nikhil Duttaroy",
-    //   },
-    // ],
-    locale: "en_IN",
-  },
+  metadataBase: new URL(SITE),
+  title: { default: NAME, template: `%s | ${NAME}` },
+  twitter: { card: "summary_large_image" },
 };
 
-const Viewport: Viewport = {
-  width: "device-width",
-  initialScale: 1,
-  maximumScale: 1,
-  userScalable: false,
-};
+// The same as in globals.css, for browsers that decide before the styles load.
+export const viewport: Viewport = { colorScheme: "only light" };
 
 export default function RootLayout({
   children,
@@ -67,11 +24,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body
-        className={`${Fira.className} ${geistSans.className} ${geistMono.className} antialiased`}
-      >
+    // The script below changes the element before React sees it.
+    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: restorePalette }} />
+      </head>
+      <body className="antialiased">
         {children}
+        <Visited />
+        <PalettePicker />
         <GoogleAnalytics gaId={`${process.env.NEXT_PUBLIC_GA_ID}`} />
       </body>
     </html>

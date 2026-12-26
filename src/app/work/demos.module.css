@@ -1,0 +1,279 @@
+/* A demo beside the words that explain it. */
+.try {
+  --code-font: var(--font-fira);
+  --code-bg: var(--pf-ink);
+  --code-ink: #ffffff;
+  --demo-soft: color-mix(in oklab, var(--panel), #ffffff 55%);
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 28px clamp(28px, 4vw, 56px);
+  align-items: start;
+  margin-top: 14px;
+  padding: clamp(20px, 3vw, 40px);
+  background: var(--panel);
+}
+
+.try h3 {
+  font-size: clamp(22px, 1.7vw, 24px);
+  line-height: 1.15;
+}
+
+.try > div:first-child > p {
+  max-width: 46ch;
+  margin-top: 10px;
+  text-wrap: pretty;
+}
+
+.try figure {
+  margin-top: 24px;
+}
+
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.choices button {
+  min-height: 48px;
+  padding: 10px 20px;
+  border-radius: 10px;
+  background: #ffffff;
+  font-weight: 700;
+}
+
+.choices button:hover {
+  background: var(--demo-soft);
+}
+
+.choices button[aria-pressed="true"] {
+  background: var(--pf-ink);
+  color: #ffffff;
+}
+
+/* A slab that never moves, with the screen above it changing. */
+.stack {
+  margin-top: 20px;
+}
+
+.device {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+  width: 100%;
+  height: 268px;
+  margin-inline: auto;
+  padding: 24px 26px;
+  border-radius: 14px 14px 0 0;
+  background: #fdfdfb;
+  color: #1c1c1a;
+}
+
+.device[data-screen="Mobile"] {
+  width: min(290px, 100%);
+  border-radius: 30px 30px 0 0;
+}
+
+.device[data-screen="Watch"] {
+  width: 206px;
+  padding: 22px 24px;
+  border-radius: 52px 52px 0 0;
+  background: #1c1c1a;
+  color: #fdfdfb;
+}
+
+.device p,
+.build p {
+  font-size: 22px;
+  font-weight: 750;
+  line-height: 1.25;
+}
+
+.device[data-screen="Watch"] p {
+  text-align: center;
+}
+
+.amount {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 12px;
+}
+
+.amount b {
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+
+.amount input {
+  grid-column: 1 / -1;
+  width: 100%;
+  height: 30px;
+  accent-color: var(--rc-ground);
+  cursor: pointer;
+}
+
+.tick {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 30px;
+  cursor: pointer;
+}
+
+.tick input {
+  width: 22px;
+  height: 22px;
+  accent-color: var(--rc-ground);
+}
+
+.device :focus-visible {
+  outline-color: currentColor;
+}
+
+.device[data-screen="Watch"] input {
+  accent-color: var(--rc-pop);
+}
+
+.yes,
+.no {
+  justify-self: start;
+  padding: 8px 14px;
+  border-radius: 8px;
+  color: #ffffff;
+}
+
+.yes {
+  background: #0d6b45;
+}
+
+.no {
+  background: #b3300a;
+}
+
+.build span {
+  padding: 11px 14px;
+  border-radius: 8px;
+  background: #ffffff;
+  font-size: 17px;
+}
+
+.core {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 20px;
+  padding: 22px;
+  border-radius: 14px;
+  background: var(--rc-pop);
+  color: #1c1c1a;
+}
+
+/* As wide as the slab, so the two meet along a straight edge. */
+.device[data-screen="Web"] + .core {
+  border-radius: 0 0 14px 14px;
+}
+
+.browser {
+  margin-top: 20px;
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--pf-ink);
+}
+
+.address,
+.cookie {
+  padding: 14px 20px;
+  color: #ffffff;
+  font-family: var(--font-fira), monospace;
+  font-size: 15px;
+}
+
+.build {
+  overflow: hidden;
+  display: grid;
+  gap: 10px;
+  padding: 24px 20px;
+  background: var(--build);
+  color: #1c1c1a;
+}
+
+.browser[data-branch="main"] {
+  --build: var(--tint-1);
+}
+
+.browser[data-branch="travel-form"] {
+  --build: var(--tint-3);
+}
+
+.browser[data-branch="card-limits"] {
+  --build: var(--rc-soft);
+}
+
+.sample {
+  margin-top: 10px;
+  font-size: 16px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .device {
+    transition:
+      width 0.8s var(--spring),
+      border-radius 0.8s var(--glide),
+      background-color 0.4s;
+  }
+
+  .build {
+    transition: background-color 0.5s;
+  }
+
+  .yes,
+  .no {
+    animation: stamp 0.5s var(--spring);
+  }
+
+  .build > * {
+    animation: load 0.7s calc(var(--i) * 0.06s) var(--glide) backwards;
+  }
+
+  .choices button {
+    transition:
+      background-color 0.3s,
+      scale 0.45s var(--spring);
+  }
+}
+
+@keyframes stamp {
+  from {
+    transform: scale(0.8);
+  }
+}
+
+@keyframes load {
+  from {
+    transform: translateX(36px);
+  }
+}
+
+@media (max-width: 860px) {
+  .try {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Room for every branch's name on one line, so the demo keeps its height. */
+@media (max-width: 360px) {
+  .address,
+  .cookie,
+  .build {
+    padding-inline: 14px;
+  }
+
+  .address,
+  .cookie {
+    font-size: 13px;
+  }
+
+  .build p {
+    font-size: 19px;
+  }
+}

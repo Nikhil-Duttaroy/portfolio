@@ -1,0 +1,48 @@
+.next {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: clamp(72px, 9vw, 112px);
+  padding: clamp(24px, 3vw, 40px);
+}
+
+.player {
+  background: var(--pl-pop);
+  color: var(--pl-ink);
+}
+
+.work {
+  background: var(--pf-top);
+  color: var(--pf-ink);
+}
+
+.receipts {
+  background: var(--rc-ground);
+  color: #ffffff;
+}
+
+.next strong {
+  display: block;
+  margin-bottom: 8px;
+  font-family: var(--heading-font, inherit);
+  font-size: clamp(26px, 2.5vw, 36px);
+  font-weight: var(--heading-weight, 750);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+}
+
+.arrow {
+  font-size: clamp(30px, 3vw, 44px);
+  line-height: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .arrow {
+    transition: translate 0.45s var(--spring);
+  }
+
+  .next:is(:hover, :focus-visible) .arrow {
+    translate: 10px 0;
+  }
+}

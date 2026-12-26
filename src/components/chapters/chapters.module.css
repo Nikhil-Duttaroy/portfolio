@@ -1,0 +1,291 @@
+/* The drawings set --in (0 to 1) as the playhead moves. */
+.enter {
+  opacity: var(--in);
+}
+
+.stream {
+  width: 300px;
+  max-width: 100%;
+  margin-inline: auto;
+}
+
+.phone {
+  position: relative;
+  overflow: hidden;
+  border-radius: 26px;
+  background: color-mix(in oklab, var(--ch-stream), #ffffff 74%);
+}
+
+.quality {
+  position: absolute;
+  z-index: 1;
+  top: 14px;
+  left: 14px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: var(--pl-ink);
+  color: var(--pl-paper);
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.soft {
+  filter: blur(2.5px);
+}
+
+.product {
+  position: absolute;
+  inset: auto 14px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 10px 10px 18px;
+  border-radius: 14px;
+  background: #ffffff;
+  font-size: 16px;
+  font-weight: 650;
+}
+
+.product button {
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 9px;
+  background: var(--pl-ink);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.product button[aria-pressed="true"] {
+  background: #0d6b45;
+}
+
+.bundle {
+  margin-top: 14px;
+}
+
+.bundle p {
+  display: flex;
+  justify-content: space-between;
+  font-size: 17px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.bundle i {
+  display: block;
+  height: 14px;
+  margin-top: 6px;
+  border-radius: 4px;
+  background: var(--pl-ink);
+}
+
+/* Whatever shows this drawing can set how its two loads stand. */
+.race {
+  display: grid;
+  grid-template-columns: var(--race, minmax(0, 1fr));
+  gap: 16px 24px;
+}
+
+.race > div {
+  display: grid;
+  grid-template-columns: var(--race-side, minmax(0, 1.75fr) minmax(0, 1fr));
+  gap: 12px 20px;
+  align-items: center;
+}
+
+.race svg {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: var(--race-tall, 148px);
+  border-radius: 14px;
+}
+
+.race div p {
+  display: grid;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.race b {
+  font-size: clamp(26px, 2.6vw, 36px);
+  font-weight: 750;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.caption {
+  grid-column: 1 / -1;
+  font-size: 18px;
+  font-weight: 650;
+}
+
+/* Keeps its place, so nothing moves once it starts. */
+.unseen {
+  visibility: hidden;
+}
+
+.cards {
+  display: grid;
+  gap: 12px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 150px;
+  padding: 22px;
+  border-radius: 18px;
+  background: var(--pl-ink);
+  color: var(--pl-paper);
+  font-weight: 650;
+}
+
+.card > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  white-space: nowrap;
+}
+
+.card i {
+  width: 44px;
+  height: 32px;
+  border-radius: 6px;
+  background: var(--pl-pop);
+}
+
+.cards p {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 16px;
+  padding: 15px 18px;
+  border-radius: 14px;
+  background: #ffffff;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.verdict {
+  display: inline-block;
+}
+
+.approved {
+  color: #0d6b45;
+}
+
+.review {
+  color: #b3300a;
+}
+
+.toggle {
+  margin-top: 10px;
+  padding: 8px 0;
+  font-size: 16px;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .enter {
+    transform: translateY(calc((1 - var(--in)) * 28px));
+  }
+
+  .verdict {
+    animation: stamp 0.6s var(--spring);
+  }
+
+  .picture {
+    transition: filter 0.6s;
+  }
+
+  @keyframes stamp {
+    from {
+      transform: scale(0.7);
+    }
+  }
+
+  .sway {
+    transform: rotate(var(--turn));
+    transform-origin: 150px 44px;
+  }
+
+  .spinner {
+    transform: rotate(var(--turn));
+    transform-origin: 160px 90px;
+  }
+
+  .runner {
+    transform: translateY(var(--jump));
+  }
+}
+
+@media (max-width: 760px) {
+  .stream {
+    width: 100%;
+  }
+
+  .phone > svg {
+    display: block;
+    width: 100%;
+    height: 200px;
+  }
+
+  .bundle {
+    margin-top: 10px;
+  }
+
+  .card {
+    height: 92px;
+    padding: 14px 18px;
+  }
+
+  .card i {
+    display: none;
+  }
+
+  .cards {
+    gap: 8px;
+  }
+
+  .cards p {
+    padding-block: 10px;
+  }
+
+  .race {
+    gap: 10px;
+  }
+
+  .race svg {
+    max-height: var(--race-tall, 106px);
+  }
+}
+
+@media (max-width: 360px) {
+  .card,
+  .cards p {
+    padding-inline: 12px;
+    font-size: 14px;
+  }
+
+  .cards p span {
+    white-space: nowrap;
+  }
+}

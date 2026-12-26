@@ -11,29 +11,134 @@
   --primary-accent: #916CE7;
   --primary-border: #ffffff1b;
 
+  /* Some phones darken websites by themselves, which leaves white text on pale
+     colours. Every page has its own colours, so this asks them not to. */
+  color-scheme: only light;
 }
 
-body {
+/* Styles for the first version of the site, at /original. */
+.original {
   color: var(--primary-foreground);
   background: var(--dark-background);
-  /* font-family: Arial, Helvetica, sans-serif; -- Removed to allow Next.js fonts */
   cursor: default;
-  position: relative;
 }
 
-body::before {
+.original::before {
   content: "";
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
+  inset: 0;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
   pointer-events: none;
   z-index: 50;
   opacity: 0.4;
 }
 
-::-webkit-scrollbar {
+.original ::-webkit-scrollbar {
   display: none;
+}
+
+/* A door grows into its page, and shrinks back into place on the way home.
+   The door is a window: what is inside keeps its own size and is uncovered,
+   so no text ever stretches. */
+::view-transition-group(.morph) {
+  z-index: 1;
+  overflow: clip;
+  animation-duration: 0.7s;
+  animation-timing-function: var(--sweep);
+}
+
+::view-transition-group(.morph-player) {
+  background: var(--pl-pop);
+}
+
+::view-transition-group(.morph-receipts) {
+  background: var(--rc-ground);
+}
+
+::view-transition-group(.morph-work) {
+  background: var(--pf-top);
+}
+
+::view-transition-group(.morph-original) {
+  background: #050505;
+}
+
+::view-transition-old(.morph),
+::view-transition-new(.morph) {
+  width: auto;
+  height: auto;
+  max-width: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(.morph) {
+  animation: vanish 0.25s ease-out both;
+}
+
+::view-transition-new(.morph) {
+  animation: appear 0.4s 0.18s ease-out both;
+}
+
+::view-transition-old(.backdrop),
+::view-transition-new(.backdrop) {
+  animation: stay 0.7s both;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(.swap) {
+  animation: vanish 0.25s ease-out both;
+}
+
+::view-transition-new(.swap) {
+  animation: appear 0.4s ease-out both;
+}
+
+/* On phones the door this page would shrink into is further down than the screen,
+   so its colour would fill the screen and then vanish. The page fades instead. */
+@media (max-width: 860px) {
+  ::view-transition-group(.homeward) {
+    background: none;
+    animation-duration: 0.25s;
+    animation-timing-function: step-end;
+  }
+
+  ::view-transition-new(.homeward) {
+    animation: none;
+    opacity: 0;
+  }
+}
+
+@keyframes stay {
+  from,
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes vanish {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Not on phones: Chrome would also scroll smoothly after the back button, from the
+   top all the way down to where the visitor was. */
+@media (min-width: 761px) and (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
 }

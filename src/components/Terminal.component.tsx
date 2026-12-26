@@ -38,7 +38,7 @@ export function Terminal() {
     let output = "";
 
     const handleOpenLink = (url: string, message: string) => {
-      window.open(url, "_blank");
+      window.open(url, "_blank", "noopener");
       return message;
     };
 
@@ -54,7 +54,7 @@ export function Terminal() {
         );
         break;
 
-      case normalizedCmd in AVAILABLE_COMMANDS:
+      case Object.hasOwn(AVAILABLE_COMMANDS, normalizedCmd):
         output =
           AVAILABLE_COMMANDS[normalizedCmd as keyof typeof AVAILABLE_COMMANDS];
         break;
@@ -95,11 +95,13 @@ export function Terminal() {
             project.name.toLowerCase().replace(/\s+/g, "") === normalizedCmd
         )!;
         if (project?.githubLink) {
-          window.open(project?.githubLink, "_blank");
+          window.open(project?.githubLink, "_blank", "noopener");
           output = `Redirecting to ${project.name} GitHub page...`;
-        } else {
-          window.open(project?.siteLink, "_blank");
+        } else if (project?.siteLink) {
+          window.open(project?.siteLink, "_blank", "noopener");
           output = `Redirecting to ${project.name} `;
+        } else {
+          output = `${project.name}: ${project.description}`;
         }
         break;
 
@@ -129,6 +131,11 @@ export function Terminal() {
 
       {isOpen && (
         <motion.div
+          role="dialog"
+          aria-label="Terminal"
+          onKeyDown={(e) => {
+            if (e.key === "Escape") setIsOpen(false);
+          }}
           className="fixed bottom-16 right-4 bg-darkBackground w-2/5 rounded-lg shadow-2xl overflow-hidden"
           initial={{ opacity: 0, scale: 0.8 }}
           animate={{ opacity: 1, scale: 1 }}
@@ -160,6 +167,7 @@ export function Terminal() {
               <input
                 ref={inputRef}
                 type="text"
+                aria-label="Command"
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 onKeyDown={(e) => {
@@ -190,7 +198,11 @@ export function TerminalHeader({ onClose }: TerminalHeaderProps) {
         <div className="w-3 h-3 rounded-full bg-yellow-500" />
         <div className="w-3 h-3 rounded-full bg-green-500" />
       </div>
-      <button onClick={onClose} className="text-gray-400 hover:text-white">
+      <button
+        onClick={onClose}
+        aria-label="Close terminal"
+        className="text-gray-400 hover:text-white"
+      >
         <IoClose size={20} />
       </button>
     </div>

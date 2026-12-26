@@ -1,0 +1,139 @@
+/* Every colour the site's views use. A palette is one block of twenty values;
+   the shades in between are mixed from them.
+
+   pl player, ch its chapters, rc receipts, pf work, tm terminal */
+:root {
+  --pl-ink: #0d1440;
+  --pl-ground: #e6ebfa;
+  --pl-pop: #ffcf5c;
+  --ch-expense: #a9c1ff;
+  --ch-stream: #ff8b70;
+  --ch-watch: #86dcd0;
+  --rc-ground: #2138c9;
+  --rc-pop: #ff8b70;
+  --rc-soft: #ffd9cc;
+  --rc-mark: #ffd36b;
+  --pf-top: #a9c1ff;
+  --pf-ink: #0d1440;
+  --pf-ground: #f6f8ff;
+  --tint-1: #dbe5ff;
+  --tint-2: #ffe0d7;
+  --tint-3: #d3f1ec;
+  --tint-4: #ffeebf;
+  --tint-5: #e6e0ff;
+  --tm-accent: #9db5ff;
+  --sheet: #e9ecf6;
+
+  --pl-paper: #f3f8f8;
+  --pl-raise: color-mix(in oklab, var(--pl-ink), #ffffff 16%);
+  --pl-raise-more: color-mix(in oklab, var(--pl-ink), #ffffff 24%);
+  --pl-track: color-mix(in oklab, var(--pl-ink), #ffffff 36%);
+  --art-line: color-mix(in oklab, var(--ch-stream), var(--pl-ink) 62%);
+  --art-soft: color-mix(in oklab, var(--ch-stream), #ffffff 42%);
+  --art-sky: color-mix(in oklab, var(--ch-watch), var(--pl-ink) 52%);
+  --art-hill: color-mix(in oklab, var(--ch-watch), var(--pl-ink) 74%);
+  --rc-deep: color-mix(in oklab, var(--rc-ground), #000000 38%);
+  --rc-mid: color-mix(in oklab, var(--rc-ground), #000000 20%);
+  --tm-panel: color-mix(in oklab, var(--pf-ink), #000000 45%);
+  --tm-chip: color-mix(in oklab, var(--pf-ink), var(--tm-accent) 22%);
+  --tm-chip-more: color-mix(in oklab, var(--pf-ink), var(--tm-accent) 34%);
+  --tm-dim: color-mix(in oklab, var(--tm-accent), #ffffff 12%);
+
+  /* Motion. Glide for arriving, sweep for one thing covering another, spring
+     for things that respond to a hand. */
+  --glide: cubic-bezier(0.22, 1, 0.36, 1);
+  --sweep: cubic-bezier(0.7, 0, 0.2, 1);
+  --spring: linear(0, 0.0301, 0.1042, 0.2026, 0.3112, 0.4204, 0.5238, 0.6176, 0.7, 0.7703, 0.8288, 0.8764, 0.9142, 0.9435, 0.9657, 0.9821, 0.9937, 1.0016, 1.0066, 1.0095, 1.0108, 1.0111, 1.0106, 1.0097, 1.0086, 1.0074, 1.0062, 1.0051, 1.0041, 1.0032, 1.0024, 1.0018, 1.0013, 1.0009, 1.0006, 1.0003, 1);
+}
+
+:root[data-palette="market"] {
+  --pl-ink: #0b2a33;
+  --pl-ground: #dfe9ea;
+  --pl-pop: #ffd166;
+  --ch-expense: #9ed8b4;
+  --ch-stream: #f58a5b;
+  --ch-watch: #7cc6d6;
+  --rc-ground: #14523b;
+  --rc-pop: #f0a13a;
+  --rc-soft: #ffd9a8;
+  --rc-mark: #ffd08a;
+  --pf-top: #8e6de2;
+  --pf-ink: #150a33;
+  --pf-ground: #f7f5fc;
+  --tint-1: #cfe9d9;
+  --tint-2: #ffd8c2;
+  --tint-3: #c9e3f2;
+  --tint-4: #ffe9a8;
+  --tint-5: #e4dafa;
+  --tm-accent: #b79cff;
+  --sheet: #e4e6ea;
+}
+
+:root[data-palette="harbour"] {
+  --pl-ink: #07302f;
+  --pl-ground: #e2efeb;
+  --pl-pop: #ffc24d;
+  --ch-expense: #8ed6c0;
+  --ch-stream: #ff9a5c;
+  --ch-watch: #9cc9f0;
+  --rc-ground: #0b5f5c;
+  --rc-pop: #ff9a5c;
+  --rc-soft: #ffdcc2;
+  --rc-mark: #ffcf80;
+  --pf-top: #8ed6c0;
+  --pf-ink: #07302f;
+  --pf-ground: #f8faf6;
+  --tint-1: #cdeae0;
+  --tint-2: #ffe0cb;
+  --tint-3: #d6e8fa;
+  --tint-4: #ffedc2;
+  --tint-5: #e3e9dc;
+  --tm-accent: #7fd9c4;
+  --sheet: #e3ece9;
+}
+
+:root[data-palette="berry"] {
+  --pl-ink: #2b0b33;
+  --pl-ground: #f6e9ef;
+  --pl-pop: #ffbe4f;
+  --ch-expense: #c3b1ff;
+  --ch-stream: #ff86a6;
+  --ch-watch: #8fd3e0;
+  --rc-ground: #8a1450;
+  --rc-pop: #ffbe4f;
+  --rc-soft: #ffe2ac;
+  --rc-mark: #ffc9da;
+  --pf-top: #c3b1ff;
+  --pf-ink: #2b0b33;
+  --pf-ground: #fcf7fa;
+  --tint-1: #ffdbe5;
+  --tint-2: #e7deff;
+  --tint-3: #d5eff4;
+  --tint-4: #ffe9c2;
+  --tint-5: #f3dcf0;
+  --tm-accent: #ff9dbb;
+  --sheet: #f3e8ee;
+}
+
+:root[data-palette="studio"] {
+  --pl-ink: #22282f;
+  --pl-ground: #eef0ee;
+  --pl-pop: #f2d37c;
+  --ch-expense: #a9cdb6;
+  --ch-stream: #f2a88d;
+  --ch-watch: #a3c4e2;
+  --rc-ground: #2f4858;
+  --rc-pop: #f2d37c;
+  --rc-soft: #f7e6b8;
+  --rc-mark: #f6d98e;
+  --pf-top: #a9cdb6;
+  --pf-ink: #1f2a2e;
+  --pf-ground: #f8f8f6;
+  --tint-1: #d9e8de;
+  --tint-2: #f9ddd2;
+  --tint-3: #d8e5f2;
+  --tint-4: #f8ebc6;
+  --tint-5: #e5e1ee;
+  --tm-accent: #a9cdb6;
+  --sheet: #e9eae7;
+}

@@ -9,7 +9,7 @@ interface CalendlyEmbedProps {
 
 declare global {
   interface Window {
-    Calendly: {
+    Calendly?: {
       initPopupWidget: (options: { url: string }) => void;
     };
   }
@@ -37,12 +37,14 @@ const CalendlyEmbed = ({ url, text }: CalendlyEmbedProps) => {
   }, []);
 
   const handleClick = (e: React.MouseEvent) => {
+    // If Calendly's script is blocked or still loading, the link just opens.
+    if (!window.Calendly) return;
     e.preventDefault();
     window.Calendly.initPopupWidget({ url });
   };
 
   return (
-    <a href="#" onClick={handleClick}>
+    <a href={url} target="_blank" onClick={handleClick}>
       {text}
     </a>
   );

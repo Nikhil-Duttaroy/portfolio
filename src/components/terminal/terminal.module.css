@@ -1,0 +1,125 @@
+.hints {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.hints button {
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: 10px;
+  background: var(--tm-chip);
+  font-family: var(--font-fira), monospace;
+  font-size: 16px;
+}
+
+.hints button:hover {
+  background: var(--tm-chip-more);
+}
+
+.panel {
+  position: relative;
+  min-height: 330px;
+  padding: 26px 28px;
+  background: var(--tm-panel);
+  font-family: var(--font-fira), monospace;
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.entry {
+  margin-bottom: 14px;
+  scroll-margin-block: 4px 24px;
+  white-space: pre-wrap;
+}
+
+.entry a,
+.panel noscript a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.entry p:first-child,
+.panel label {
+  color: var(--tm-accent);
+}
+
+.panel form {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  scroll-margin-block: 4px 24px;
+}
+
+.panel label {
+  white-space: nowrap;
+}
+
+.panel input {
+  caret-color: var(--tm-accent);
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 6px;
+  background: transparent;
+  color: #ffffff;
+}
+
+/* A line under the prompt. A box would make it look like a form. */
+.panel input:focus-visible {
+  outline-color: transparent;
+  box-shadow: 0 2px var(--tm-accent);
+}
+
+.panel input::placeholder {
+  color: var(--tm-dim);
+  opacity: 1;
+}
+
+.rest {
+  visibility: hidden;
+}
+
+.only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+@media (max-width: 760px) {
+  .panel {
+    padding: 20px;
+  }
+}
+
+/* A prompt and buttons that couldn't answer. */
+@media (scripting: none) {
+  .hints,
+  .panel form {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .hints {
+    gap: 8px;
+  }
+
+  .hints button {
+    padding-inline: 12px;
+    font-size: 15px;
+  }
+
+  .panel {
+    min-height: 0;
+  }
+
+  /* Leaves room for the questions under it. */
+  .panel form {
+    scroll-margin-bottom: 140px;
+  }
+}

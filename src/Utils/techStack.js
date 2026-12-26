@@ -8,7 +8,13 @@ import {
 import { BiLogoTypescript } from "react-icons/bi";
 import { RiNextjsFill, RiTailwindCssFill } from "react-icons/ri";
 import { TbBrandSolidjs } from "react-icons/tb";
-import { SiRedux } from "react-icons/si";
+import {
+  SiClaude,
+  SiHaskell,
+  SiJenkins,
+  SiRedux,
+  SiRescript,
+} from "react-icons/si";
 import { FaDocker } from "react-icons/fa";
 
 export const techStack = [
@@ -27,6 +33,14 @@ export const techStack = [
   {
     icons: <BiLogoTypescript size={20} />,
     name: "TypeScript",
+  },
+  {
+    icons: <SiRescript size={20} aria-hidden="true" />,
+    name: "ReScript",
+  },
+  {
+    icons: <SiHaskell size={20} aria-hidden="true" />,
+    name: "Haskell",
   },
   {
     icons: <IoLogoReact size={20} />,
@@ -49,7 +63,7 @@ export const techStack = [
     name: "Tailwind CSS",
   },
   {
-    icons: <SiRedux size={20} />,
+    icons: <SiRedux size={20} aria-hidden="true" />,
     name: "Redux",
   },
   {
@@ -59,5 +73,13 @@ export const techStack = [
   {
     icons: <FaDocker size={20} />,
     name: "Docker",
+  },
+  {
+    icons: <SiJenkins size={20} aria-hidden="true" />,
+    name: "Jenkins",
+  },
+  {
+    icons: <SiClaude size={20} aria-hidden="true" />,
+    name: "Claude",
   },
 ];
