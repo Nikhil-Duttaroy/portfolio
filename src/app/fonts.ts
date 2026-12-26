@@ -8,8 +8,8 @@ import {
 } from "next/font/google";
 
 // Turbopack merges the pages' styles, so a font that preloads does so on every
-// page. The front page uses these four, and that also warms them up for the
-// view a visitor picks next.
+// page. The front page uses two of these four, and the others are then ready for
+// the view a visitor picks next.
 export const archivo = Archivo({
   subsets: ["latin"],
   axes: ["wdth"],

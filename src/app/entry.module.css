@@ -233,17 +233,6 @@
   color: #ffffff;
 }
 
-/* This typeface is narrow, so it's set larger to look as big as the other two, and
-   raised to stand on the same line. */
-.receipts h2 {
-  margin-top: -0.14em;
-  font-family: var(--font-sofia-condensed), sans-serif;
-  font-size: clamp(29px, 2.6vw, 48px);
-  font-weight: 850;
-  line-height: 0.92;
-  letter-spacing: 0;
-}
-
 .receipts .art {
   overflow: hidden;
 }
@@ -328,13 +317,6 @@
 .player {
   background: var(--pl-pop);
   color: var(--pl-ink);
-  font-family: var(--font-archivo), sans-serif;
-}
-
-/* Keeps clear of the colour tab on the window's edge. */
-.player h2 {
-  padding-right: 8px;
-  font-stretch: 112%;
 }
 
 .strip {
@@ -469,10 +451,6 @@
 
   .door h2 {
     font-size: 24px;
-  }
-
-  .receipts h2 {
-    font-size: 33px;
   }
 
   .result b {
@@ -622,11 +600,6 @@
   .receipts {
     --disc: #ffffff;
     --mark: var(--rc-ground);
-  }
-
-  .receipts h2 {
-    margin-top: 0;
-    font-size: clamp(29px, 7.95vw, 33px);
   }
 
   .receipts .art {

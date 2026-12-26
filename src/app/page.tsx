@@ -15,7 +15,7 @@ import {
 import { homeSchema } from "@/content/schema";
 import { share } from "@/content/share";
 import portrait from "../../public/assets/nikhil-duttaroy.png";
-import { archivo, onest, sofiaCondensed, sometype } from "./fonts";
+import { onest, sometype } from "./fonts";
 import { QualityArt } from "./QualityArt";
 import styles from "./entry.module.css";
 
@@ -32,7 +32,7 @@ export default function Entry() {
     <Backdrop>
       <Schema data={homeSchema} />
       <div
-        className={`${styles.page} ${onest.variable} ${archivo.variable} ${sofiaCondensed.variable} ${sometype.variable}`}
+        className={`${styles.page} ${onest.variable} ${sometype.variable}`}
       >
         <header className={styles.intro}>
           <h1>
