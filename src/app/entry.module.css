@@ -2,9 +2,6 @@
 .page {
   --edge: clamp(20px, 3.4vw, 48px);
   --inset: clamp(18px, 2vw, 30px);
-  /* The work gets the wide door, and the two beside it share the rest. The
-     words above them stand on the same columns. */
-  --columns: minmax(0, 1.75fr) minmax(0, 1fr) minmax(0, 1fr);
   min-height: 100dvh;
   overflow: clip;
   display: flex;
@@ -12,7 +9,7 @@
   background: #ffffff;
   color: #17171c;
   font-family: var(--font-onest), sans-serif;
-  font-size: clamp(18px, 10px + 0.55vw, 22px);
+  font-size: clamp(18px, 9px + 0.55vw, 21px);
   line-height: 1.5;
 }
 
@@ -21,23 +18,20 @@
   outline-offset: 3px;
 }
 
+/* What I do, a few lines about it, and how to reach me, one under the other. */
 .intro {
   display: grid;
-  grid-template-columns: var(--columns);
-  row-gap: clamp(16px, 3vh, 30px);
-  padding-block: clamp(28px, 4.6vh, 56px) clamp(26px, 4.4vh, 48px);
+  gap: 18px;
+  padding: clamp(28px, 6vh, 64px) var(--edge) clamp(26px, 4.6vh, 48px);
 }
 
-.intro > :is(h1, p) {
-  padding-inline: var(--edge);
-}
-
+/* The largest text on the page. On a wide screen it still takes two lines. */
 .intro h1 {
-  grid-column: 1 / -1;
-  font-size: clamp(34px, 4.05vw, 80px);
+  max-width: 23em;
+  font-size: clamp(34px, 2.95vw, 56px);
   font-weight: 750;
-  line-height: 1.05;
-  letter-spacing: -0.03em;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
   text-wrap: balance;
 }
 
@@ -52,21 +46,15 @@
 }
 
 .intro > p {
-  grid-column: span 2;
-  max-width: 50em;
+  max-width: 44em;
   text-wrap: pretty;
 }
 
-/* Narrow enough to put the ways to talk on one line and the rest under them. */
 .contact {
   display: flex;
   flex-wrap: wrap;
-  align-content: start;
-  gap: 0 clamp(16px, 1.7vw, 24px);
-  max-width: 330px;
-  margin-top: -8px;
-  padding-left: var(--inset);
-  font-weight: 600;
+  gap: 0 26px;
+  font-weight: 550;
 }
 
 .contact a {
@@ -97,11 +85,11 @@
 }
 
 .lost h1 {
-  max-width: 12em;
-  font-size: clamp(38px, 6vw, 84px);
+  max-width: 16em;
+  font-size: clamp(30px, 3.4vw, 56px);
   font-weight: 750;
-  line-height: 1.02;
-  letter-spacing: -0.035em;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
   text-wrap: balance;
 }
 
@@ -114,21 +102,22 @@
   text-decoration-thickness: 2px;
 }
 
+/* The work gets the wide door, and the two beside it share the rest. */
 .doors {
   flex: 1;
   display: grid;
-  grid-template-columns: var(--columns);
+  grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr) minmax(0, 1fr);
   overflow: hidden;
 }
 
 .door {
   position: relative;
-  min-height: 420px;
+  min-height: 380px;
   min-width: 0;
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  padding: 28px var(--inset) 0;
+  padding: 32px var(--inset) 0;
 }
 
 .page .door:focus-visible {
@@ -137,16 +126,16 @@
 }
 
 .door h2 {
-  font-size: clamp(28px, 2.75vw, 48px);
+  font-size: clamp(21px, 1.85vw, 34px);
   font-weight: 750;
-  line-height: 1.04;
-  letter-spacing: -0.025em;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
   text-wrap: balance;
 }
 
 .door > p {
   margin-top: 8px;
-  text-wrap: pretty;
+  text-wrap: balance;
 }
 
 .work {
@@ -169,7 +158,7 @@
 
 .result b {
   display: block;
-  font-size: clamp(36px, 4vw, 72px);
+  font-size: clamp(30px, 2.55vw, 46px);
   font-weight: 750;
   line-height: 1.1;
   letter-spacing: -0.02em;
@@ -197,7 +186,7 @@
   bottom: 0;
   width: auto;
   max-width: none;
-  height: min(130%, 820px);
+  height: min(118%, 820px);
   transform: translate(-46%, 27%);
   /* The middle of the picture's lower edge, once it has been moved over. */
   transform-origin: 0 100%;
@@ -208,10 +197,12 @@
   color: #ffffff;
 }
 
+/* This typeface is narrow, so it's set larger to look as big as the other two, and
+   raised to stand on the same line. */
 .receipts h2 {
-  max-width: 5.5em;
+  margin-top: -0.14em;
   font-family: var(--font-sofia-condensed), sans-serif;
-  font-size: clamp(38px, 3.8vw, 64px);
+  font-size: clamp(29px, 2.6vw, 48px);
   font-weight: 850;
   line-height: 0.92;
   letter-spacing: 0;
@@ -270,15 +261,17 @@
   font-weight: 700;
 }
 
-/* A short door prints a shorter receipt, so the number at its end still shows.
-   Under 285px wide, its lines wrap. Only here do the doors share
-   the window's height. Below, each has its own. */
+/* A short door prints a shorter receipt, so the number and the torn edge still
+   show. Under 320px wide one of its lines wraps, and under 285px two do. Only
+   here do the doors share the window's height. Below, each has its own. */
 @media (min-width: 861px) {
   .receipts .art {
     container-type: size;
   }
 
-  @container (max-height: 250px) or ((max-width: 285px) and (max-height: 330px)) {
+  @container (max-height: 262px) or
+    ((max-width: 320px) and (max-height: 278px)) or
+    ((max-width: 285px) and (max-height: 330px)) {
     .paper {
       gap: 4px;
       padding-top: calc(18px + var(--spare));
@@ -302,7 +295,9 @@
   font-family: var(--font-archivo), sans-serif;
 }
 
+/* Keeps clear of the colour tab on the window's edge. */
 .player h2 {
+  padding-right: 8px;
   font-stretch: 112%;
 }
 
@@ -400,25 +395,21 @@
   }
 
   .intro {
-    row-gap: 12px;
-    padding-block: 22px 18px;
+    gap: 12px;
+    padding-block: clamp(16px, 3vh, 24px) clamp(14px, 2.6vh, 20px);
   }
 
   .intro h1 {
-    font-size: clamp(34px, 3.8vw, 56px);
+    font-size: clamp(33px, 2.8vw, 44px);
+  }
+
+  .result b {
+    font-size: clamp(30px, 2.5vw, 38px);
   }
 
   .door {
     min-height: 0;
-    padding-top: 20px;
-  }
-
-  .door h2 {
-    font-size: clamp(28px, 2.6vw, 38px);
-  }
-
-  .receipts h2 {
-    font-size: clamp(36px, 3.4vw, 50px);
+    padding-top: 22px;
   }
 
   .art {
@@ -432,25 +423,24 @@
 }
 
 @media (max-width: 860px) {
-  .intro {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
   .intro h1 {
-    font-size: clamp(34px, 5.85vw, 50px);
-  }
-
-  .intro > p {
-    grid-column: 1;
-  }
-
-  .contact {
-    margin-top: -4px;
-    padding-left: var(--edge);
+    font-size: clamp(30px, 4.4vw, 34px);
   }
 
   .doors {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .door h2 {
+    font-size: 24px;
+  }
+
+  .receipts h2 {
+    font-size: 33px;
+  }
+
+  .result b {
+    font-size: 28px;
   }
 
   .work {
@@ -460,6 +450,11 @@
   /* On the left edge now, so its text lines up with everything above it. */
   .receipts {
     padding-left: var(--edge);
+  }
+
+  /* As tall as its receipt. */
+  .receipts .art {
+    min-height: 268px;
   }
 
   .strip {
@@ -473,14 +468,14 @@
   }
 
   .intro {
-    row-gap: 16px;
+    gap: 16px;
     padding-block: 28px 22px;
   }
 
   /* At this size the link fits on a line of its own, so it starts one. */
   .intro h1 {
-    font-size: min(34px, (100vw - 40px) / 11.8);
-    line-height: 1.1;
+    font-size: clamp(23px, 6.8vw, 28px);
+    line-height: 1.16;
   }
 
   .intro h1 a::before {
@@ -497,9 +492,6 @@
     display: grid;
     grid-template-columns: repeat(6, minmax(0, 1fr));
     gap: 4px 10px;
-    max-width: none;
-    margin-top: 0;
-    padding-inline: var(--edge);
     font-size: 16px;
     text-align: center;
   }
@@ -535,11 +527,7 @@
 
   .door h2 {
     padding-right: 44px;
-    font-size: clamp(24px, 6.7vw, 28px);
-  }
-
-  .door > p {
-    text-wrap: balance;
+    font-size: clamp(21px, 5.9vw, 25px);
   }
 
   .door::after {
@@ -591,7 +579,7 @@
   }
 
   .result b {
-    font-size: clamp(26px, 8.2vw, 32px);
+    font-size: clamp(22px, 6.7vw, 27px);
     white-space: nowrap;
   }
 
@@ -601,8 +589,8 @@
   }
 
   .receipts h2 {
-    max-width: none;
-    font-size: clamp(34px, 9.2vw, 38px);
+    margin-top: 0;
+    font-size: clamp(29px, 7.95vw, 33px);
   }
 
   .receipts .art {

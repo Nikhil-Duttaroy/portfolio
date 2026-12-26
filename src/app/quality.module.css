@@ -8,7 +8,7 @@
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--line);
   min-height: 190px;
-  margin: 22px 0 28px;
+  margin: 18px 0 28px;
   overflow: hidden;
   border-radius: 16px;
   background: var(--pl-ink);
@@ -74,6 +74,14 @@
 @keyframes sharpen {
   from {
     opacity: 0;
+  }
+}
+
+/* A short laptop screen gives the doors less height. */
+@media (min-width: 861px) and (max-height: 800px) {
+  .strips {
+    min-height: 130px;
+    margin-block: 14px 22px;
   }
 }
 
