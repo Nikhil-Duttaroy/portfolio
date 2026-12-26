@@ -81,11 +81,12 @@
   text-decoration-thickness: 2px;
 }
 
-/* The headline stands on the wide door, and the rest on the other two. */
+/* The headline stands on the wide door, and the rest on the other two. Both sides
+   start level and, where the headline is tall enough, end level. */
 @media (min-width: 1160px) {
   .intro {
     grid-template-columns: var(--columns);
-    align-items: baseline;
+    align-items: start;
     gap: 14px 0;
     padding: clamp(28px, 7.4vh, 88px) 0 clamp(26px, 6.4vh, 76px);
   }
@@ -94,6 +95,7 @@
     grid-row: span 2;
     max-width: calc(13em + var(--edge));
     padding-left: var(--edge);
+    text-indent: -0.035em; /* the space an N has on its left */
   }
 
   /* The link fits on a line of its own, so it starts one. */
@@ -109,6 +111,7 @@
 
   .contact {
     align-self: end;
+    margin-bottom: 3px;
   }
 }
 
