@@ -129,8 +129,9 @@ export const backend = {
 export interface SideProject {
   name: string;
   text: string;
-  /** Where anyone can try it. Octane has no such place: it's only for me. */
-  url?: string;
+  url: string;
+  /** It opens on a sign-in page, so its link doesn't say "Try". */
+  signIn?: boolean;
   code: string;
 }
 
@@ -139,6 +140,8 @@ export const sideProjects: SideProject[] = [
   {
     name: "Octane",
     text: "Tracks fuel, services and running costs, and works out the mileage from one full tank to the next. Built for my own vehicles, with Next.js and Supabase.",
+    url: "https://octane8.netlify.app/",
+    signIn: true,
     code: "https://github.com/Nikhil-Duttaroy/Octane",
   },
   {

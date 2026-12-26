@@ -22,8 +22,10 @@ const byId = (id: ProjectId) => {
 };
 
 const sideByName = (name: string) => {
-  const { text, url, code } = sideProjects.find((p) => p.name === name)!;
-  return `${name}: ${text}${url ? `\nTry it: ${url}` : ""}\nCode: ${code}`;
+  const { text, url, signIn, code } = sideProjects.find(
+    (p) => p.name === name,
+  )!;
+  return `${name}: ${text}\n${signIn ? "Live site" : "Try it"}: ${url}\nCode: ${code}`;
 };
 
 const ANSWERS: Record<Topic, string> = {

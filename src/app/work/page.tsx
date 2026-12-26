@@ -190,7 +190,7 @@ export default function WorkView() {
           {sideProjects.map((project) => (
             <li key={project.name}>
               <a
-                href={project.url ?? project.code}
+                href={project.url}
                 className={styles.window}
                 tabIndex={-1}
               >
@@ -204,7 +204,9 @@ export default function WorkView() {
                 <h3>{project.name}</h3>
                 <p>{project.text}</p>
                 <p className={styles.sideLinks}>
-                  {project.url && <a href={project.url}>Try {project.name}</a>}
+                  <a href={project.url}>
+                    {project.signIn ? "See live site" : `Try ${project.name}`}
+                  </a>
                   <a href={project.code}>See its code</a>
                 </p>
               </div>
