@@ -9,7 +9,7 @@
   --cta-ink: var(--pl-ink);
   --cta2: var(--pl-raise);
   --cta2-ink: var(--pl-paper);
-  --ask-size: clamp(36px, 5vw, 64px);
+  --ask-size: clamp(26px, 2.8vw, 40px);
 }
 
 .view h1,
@@ -31,7 +31,6 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 16px 56px;
-  align-items: end;
 }
 
 .lead a,
@@ -42,9 +41,9 @@
 }
 
 .lead h1 {
-  font-size: clamp(40px, 5.6vw, 76px);
+  font-size: clamp(33px, 3.75vw, 54px);
   font-stretch: 114%;
-  line-height: 0.98;
+  line-height: 1.04;
   letter-spacing: -0.035em;
 }
 
@@ -69,9 +68,9 @@
 }
 
 .waitWords h2 {
-  font-size: clamp(32px, 3.6vw, 48px);
+  font-size: clamp(26px, 2.4vw, 34px);
   font-stretch: 112%;
-  line-height: 1.05;
+  line-height: 1.1;
 }
 
 .player {
@@ -201,12 +200,6 @@
 @media (prefers-reduced-motion: no-preference) {
   .bigPlay svg {
     transition: scale 0.6s var(--spring);
-  }
-}
-
-@media (max-width: 1040px) {
-  .lead {
-    align-items: start;
   }
 }
 

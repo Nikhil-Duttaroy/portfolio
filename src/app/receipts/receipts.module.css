@@ -8,7 +8,7 @@
   --cta-ink: #ffffff;
   --cta2: #fdfdfb;
   --cta2-ink: #1c1c1a;
-  --ask-size: clamp(56px, 8vw, 104px);
+  --ask-size: clamp(36px, 4.2vw, 58px);
   --heading-font: var(--font-sofia-condensed), sans-serif;
   --heading-weight: 850;
   font-size: 19px;
@@ -34,8 +34,9 @@
 }
 
 .intro h1 {
-  font-size: clamp(44px, 14vw, 98px);
-  line-height: 0.88;
+  max-width: 7em;
+  font-size: clamp(38px, 11.3vw, 70px);
+  line-height: 0.92;
   letter-spacing: -0.01em;
 }
 
@@ -284,7 +285,7 @@
 
 @media (min-width: 960px) {
   .intro h1 {
-    font-size: min(6.9vw, 98px);
+    font-size: min(4.9vw, 70px);
   }
 
   .receipt .paper {

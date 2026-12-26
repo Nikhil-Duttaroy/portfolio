@@ -113,7 +113,7 @@
 }
 
 .race b {
-  font-size: clamp(30px, 3.4vw, 46px);
+  font-size: clamp(26px, 2.6vw, 36px);
   font-weight: 750;
   line-height: 1.1;
   letter-spacing: -0.03em;

@@ -96,7 +96,7 @@
   font-family: var(--heading-font, inherit);
   font-size: var(--ask-size);
   font-weight: var(--heading-weight, 750);
-  line-height: 1;
+  line-height: 1.06;
   letter-spacing: -0.02em;
   text-wrap: balance;
 }
