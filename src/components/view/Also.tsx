@@ -4,7 +4,7 @@ import type { PageHref } from "@/content/profile";
 
 /** The ways in that aren't in the menu. */
 export function Also({ here }: { here?: PageHref }) {
-  const original = <Link href="/original">my original site</Link>;
+  const original = <Link href="/original">my previous portfolio</Link>;
 
   return (
     <>

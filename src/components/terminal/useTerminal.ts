@@ -91,7 +91,7 @@ const PLACES: Record<string, { path: string; name: string }> = {
   player: { path: "/player", name: "my video player" },
   receipts: { path: "/receipts", name: "my receipts" },
   work: { path: "/work", name: "my work" },
-  original: { path: "/original", name: "the original site" },
+  original: { path: "/original", name: "my previous portfolio" },
   home: { path: "/", name: "the front page" },
 };
 

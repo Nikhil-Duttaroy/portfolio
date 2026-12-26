@@ -15,7 +15,7 @@ import { fira } from "../fonts";
 // The first version of this site. Visitors reach it from the front page, but
 // search engines should list the new one.
 export const metadata: Metadata = {
-  title: "The original site",
+  title: "My previous portfolio",
   robots: { index: false },
 };
 
