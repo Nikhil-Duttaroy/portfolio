@@ -47,8 +47,8 @@ export default function Entry() {
             <span className={styles.rest}> in React Native, React and TypeScript</span>.
             <span className={styles.rest}>
               {" "}
-              AI workflows I built took our features from 2&nbsp;weeks to
-              3&nbsp;days, and I pick up backend work too. Before that, I spent three
+              With AI workflows I built, our features ship in 3&nbsp;days instead of
+              2&nbsp;weeks, and I pick up backend work too. Before that, I spent three
               years on video at Reliance Jio.
             </span>
           </p>
