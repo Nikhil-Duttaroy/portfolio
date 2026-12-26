@@ -2,6 +2,9 @@
 .page {
   --edge: clamp(20px, 3.4vw, 48px);
   --inset: clamp(18px, 2vw, 30px);
+  /* The work gets the wide door, and the two beside it share the rest. On a wide
+     screen the words above them stand on the same columns. */
+  --columns: minmax(0, 1.75fr) minmax(0, 1fr) minmax(0, 1fr);
   min-height: 100dvh;
   overflow: clip;
   display: flex;
@@ -25,7 +28,7 @@
   padding: clamp(28px, 6vh, 64px) var(--edge) clamp(26px, 4.6vh, 48px);
 }
 
-/* The largest text on the page. On a wide screen it still takes two lines. */
+/* The largest text on the page. */
 .intro h1 {
   max-width: 23em;
   font-size: clamp(34px, 2.95vw, 56px);
@@ -78,6 +81,37 @@
   text-decoration-thickness: 2px;
 }
 
+/* The headline stands on the wide door, and the rest on the other two. */
+@media (min-width: 1160px) {
+  .intro {
+    grid-template-columns: var(--columns);
+    align-items: baseline;
+    gap: 14px 0;
+    padding: clamp(28px, 7.4vh, 88px) 0 clamp(26px, 6.4vh, 76px);
+  }
+
+  .intro h1 {
+    grid-row: span 2;
+    max-width: calc(13em + var(--edge));
+    padding-left: var(--edge);
+  }
+
+  /* The link fits on a line of its own, so it starts one. */
+  .intro h1 a::before {
+    content: "\A";
+    white-space: pre;
+  }
+
+  .intro > :is(p, nav) {
+    grid-column: 2 / -1;
+    padding-inline: var(--inset);
+  }
+
+  .contact {
+    align-self: end;
+  }
+}
+
 .lost {
   justify-content: center;
   gap: 20px;
@@ -102,11 +136,10 @@
   text-decoration-thickness: 2px;
 }
 
-/* The work gets the wide door, and the two beside it share the rest. */
 .doors {
   flex: 1;
   display: grid;
-  grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-columns: var(--columns);
   overflow: hidden;
 }
 
@@ -395,7 +428,7 @@
   }
 
   .intro {
-    gap: 12px;
+    row-gap: 12px;
     padding-block: clamp(16px, 3vh, 24px) clamp(14px, 2.6vh, 20px);
   }
 
