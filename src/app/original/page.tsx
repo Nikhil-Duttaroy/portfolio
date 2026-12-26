@@ -32,7 +32,7 @@ export default function Home() {
       Back to the new site
     </Link>
     </nav>
-    <main className=" w-full min-h-dvh lg:h-dvh p-12 2xl:p-24 flex flex-col landscapes:flex landscapes:flex-col lg:grid lg:grid-cols-12 lg:grid-rows-9 gap-4 bg-darkBackground">
+    <main className=" w-full min-h-dvh lg:h-dvh p-12 2xl:p-24 flex flex-col landscapes:flex landscapes:flex-col landscapes:h-auto lg:grid lg:grid-cols-12 lg:grid-rows-9 gap-4 bg-darkBackground">
       <IntroCard />
       <ProjectCounter />
       <ExperienceCounter />
